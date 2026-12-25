@@ -452,6 +452,11 @@
       font-weight: 500;
     }
 
+    .breakdown-wrap {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
     .breakdown {
       width: 100%;
       border-collapse: collapse;
@@ -474,6 +479,94 @@
     .breakdown tr:last-child td {
       border-bottom: none;
       font-weight: 700;
+    }
+
+    @media (max-width: 600px) {
+      .breakdown { font-size: 11px; }
+      .breakdown th { font-size: 9.5px; padding: 5px 4px; }
+      .breakdown td { padding: 5px 4px; }
+      .breakdown td:not(:first-child) { white-space: nowrap; }
+    }
+
+    
+    /* Plumbing box corner picker & styling */
+    .corner-picker-wrap {
+      display: grid;
+      grid-template-columns: 20px 1fr 20px;
+      grid-template-rows: 16px auto 16px;
+      align-items: center;
+      justify-items: center;
+      gap: 3px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 6px 8px;
+      margin-bottom: 10px;
+    }
+    .corner-wall-lbl {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--muted);
+      user-select: none;
+    }
+    .corner-picker {
+      grid-column: 2;
+      grid-row: 2;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5px;
+      width: 100%;
+    }
+    .corner-btn {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 6px 4px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+    .corner-btn:hover {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+    .corner-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+      box-shadow: 0 1px 2px rgba(37, 99, 235, 0.25);
+    }
+    .box-hint {
+      font-size: 11.5px;
+      color: var(--muted);
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 6px 8px;
+      margin-bottom: 8px;
+      line-height: 1.35;
+    }
+    input[type="number"]:disabled {
+      background: #f1f5f9;
+      color: var(--muted);
+      cursor: not-allowed;
+    }
+    .breakdown tr.box-row td:first-child {
+      color: #1d4ed8;
+      font-weight: 600;
+    }
+    .view-tab.box-tab {
+      border-color: #c7d2fe;
+      background: #eef2ff;
+      color: #3730a3;
+    }
+    .view-tab.box-tab.active {
+      background: #4f46e5;
+      border-color: #4f46e5;
+      color: #fff;
     }
 
     .hidden { display: none !important; }
@@ -525,6 +618,68 @@
             <div class="field">
               <label for="rHei">Высота</label>
               <input id="rHei" type="number" min="50" max="500" step="1" value="250">
+            </div>
+          </div>
+        </div>
+
+        <!-- PLUMBING BOX (ROOM MODE ONLY) -->
+        <div id="panelBox" class="hidden">
+          <div class="divider"></div>
+          <div class="section-title">
+            <label class="checkbox-label">
+              <input id="enableBox" type="checkbox">
+              Сантехнический короб
+            </label>
+          </div>
+          <div id="boxFields" class="hidden">
+            <label style="margin-bottom:5px;">Угол размещения (вид сверху)</label>
+            <div class="corner-picker-wrap">
+              <span class="corner-wall-lbl" style="grid-column:2;grid-row:1;">С1 (длина)</span>
+              <span class="corner-wall-lbl" style="grid-column:1;grid-row:2;">С4</span>
+              <div class="corner-picker" id="cornerPicker">
+                <button class="corner-btn" type="button" data-corner="c41">↖ С4–С1</button>
+                <button class="corner-btn active" type="button" data-corner="c12">С1–С2 ↗</button>
+                <button class="corner-btn" type="button" data-corner="c34">↙ С3–С4</button>
+                <button class="corner-btn" type="button" data-corner="c23">С2–С3 ↘</button>
+              </div>
+              <span class="corner-wall-lbl" style="grid-column:3;grid-row:2;">С2</span>
+              <span class="corner-wall-lbl" style="grid-column:2;grid-row:3;">С3 (длина)</span>
+            </div>
+
+            <div class="field">
+              <label for="boxType">Высота / тип короба</label>
+              <select id="boxType">
+                <option value="full" selected>До потолка (стояк труб)</option>
+                <option value="partial">Инсталляция с полкой</option>
+              </select>
+            </div>
+
+            <div class="row3">
+              <div class="field">
+                <label for="boxA">Ширина A</label>
+                <input id="boxA" type="number" min="10" max="500" step="1" value="60">
+              </div>
+              <div class="field">
+                <label for="boxB">Глубина B</label>
+                <input id="boxB" type="number" min="10" max="500" step="1" value="40">
+              </div>
+              <div class="field">
+                <label for="boxH">Высота H</label>
+                <input id="boxH" type="number" min="20" max="500" step="1" value="120" disabled>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="boxFrontAlign">Выравнивание фронта короба</label>
+              <select id="boxFrontAlign">
+                <option value="center" selected>Центр плитки по центру (под люк)</option>
+                <option value="auto">Авто (без узких краёв)</option>
+                <option value="seam">Шов по центру</option>
+                <option value="bl">От левого края</option>
+              </select>
+            </div>
+            <div class="box-hint" id="boxHintText">
+              Горизонтальные швы короба синхронизированы со стенами. Пол становится Г-образным (вычет A×B).
             </div>
           </div>
         </div>
@@ -698,11 +853,14 @@
 
         <div class="card">
           <div class="view-tabs hidden" id="viewTabs">
-            <button class="view-tab active" data-view="unfold" type="button">Развёртка (4 стены)</button>
+            <button class="view-tab active" data-view="unfold" type="button" id="tabUnfold">Развёртка (4 стены)</button>
             <button class="view-tab" data-view="w1" type="button">Стена 1</button>
             <button class="view-tab" data-view="w2" type="button">Стена 2</button>
             <button class="view-tab" data-view="w3" type="button">Стена 3</button>
             <button class="view-tab" data-view="w4" type="button">Стена 4</button>
+            <button class="view-tab box-tab hidden" data-view="boxFront" type="button" id="tabBoxFront">Короб: фронт</button>
+            <button class="view-tab box-tab hidden" data-view="boxSide" type="button" id="tabBoxSide">Короб: бок</button>
+            <button class="view-tab box-tab hidden" data-view="boxTop" type="button" id="tabBoxTop">Полка короба</button>
             <button class="view-tab" data-view="floor" type="button" id="tabFloor">Пол</button>
           </div>
 
@@ -716,6 +874,7 @@
               <span class="legend-item"><span class="swatch" style="background:var(--tile-cut);border:1px solid var(--tile-cut-stroke)"></span>Подрезка</span>
               <span class="legend-item room-only hidden"><span class="swatch" style="background:var(--tile-floor-full);border:1px solid var(--tile-floor-stroke)"></span>Пол (целая)</span>
               <span class="legend-item room-only hidden"><span class="swatch" style="background:var(--cutout-fill);border:1px dashed var(--cutout-stroke)"></span>Вырез (дверь/окно/ванна)</span>
+              <span class="legend-item box-only hidden"><span class="swatch" style="background:#cbd5e1;border:1.5px solid #475569"></span>Сантехкороб</span>
             </div>
             <span id="viewInfo" style="font-weight:500;"></span>
           </div>
@@ -724,7 +883,7 @@
         <div class="card hidden" id="breakdownCard">
           <div class="section-title" style="margin-top:0;">Детализация по поверхностям</div>
           <div style="overflow-x:auto;">
-            <table class="breakdown" id="breakdownTable"></table>
+            <div class="breakdown-wrap"><table class="breakdown" id="breakdownTable"></table></div>
           </div>
         </div>
       </div>
@@ -734,7 +893,8 @@
   <script>
     const state = {
       mode: 'single', // 'single' | 'room'
-      roomView: 'unfold', // 'unfold' | 'w1' | 'w2' | 'w3' | 'w4' | 'floor'
+      roomView: 'unfold', // 'unfold' | 'w1'..'w4' | 'boxFront' | 'boxSide' | 'boxTop' | 'floor'
+      boxCorner: 'c12', // 'c41' | 'c12' | 'c23' | 'c34'
       cutouts: [
         { id: 1, type: 'door', label: 'Дверь', wall: 1, w: 70, h: 200, x: 25, y: 0 },
         { id: 2, type: 'bath', label: 'Ванна', wall: 3, w: 170, h: 60, x: 25, y: 0 }
@@ -751,6 +911,7 @@
       const v = parseFloat($(id).value);
       return Number.isFinite(v) ? v : fallback;
     };
+
     window.resetShift = function(target) {
       if (target === 'wall') {
         $('shiftX').value = 0;
@@ -762,6 +923,42 @@
       recalc();
     };
 
+    function setRoomView(view) {
+      state.roomView = view;
+      document.querySelectorAll('.view-tab').forEach(b => b.classList.toggle('active', b.dataset.view === view));
+    }
+
+    function syncBoxUI() {
+      const inRoom = state.mode === 'room';
+      const boxOn = inRoom && $('enableBox').checked;
+      const isPartial = $('boxType').value === 'partial';
+
+      $('boxFields').classList.toggle('hidden', !boxOn);
+      $('boxH').disabled = !isPartial;
+      if (!isPartial) {
+        $('boxH').value = Math.max(50, num('rHei', 250));
+      } else if (parseFloat($('boxH').value) >= Math.max(50, num('rHei', 250))) {
+        $('boxH').value = Math.min(120, Math.max(40, Math.round(num('rHei', 250) * 0.5)));
+      }
+
+      $('tabUnfold').textContent = boxOn ? 'Развёртка (стены + короб)' : 'Развёртка (4 стены)';
+      $('tabBoxFront').classList.toggle('hidden', !boxOn);
+      $('tabBoxSide').classList.toggle('hidden', !boxOn);
+      $('tabBoxTop').classList.toggle('hidden', !(boxOn && isPartial));
+      document.querySelectorAll('.box-only').forEach(el => el.classList.toggle('hidden', !boxOn));
+
+      if (!boxOn && ['boxFront', 'boxSide', 'boxTop'].includes(state.roomView)) {
+        setRoomView('unfold');
+      }
+      if (boxOn && !isPartial && state.roomView === 'boxTop') {
+        setRoomView('unfold');
+      }
+
+      $('boxHintText').textContent = isPartial
+        ? 'Стены выше полки идут на всю ширину; добавляется полка A×B (швы стыкуются с фронтом и боком). Пол — Г-образный.'
+        : 'Прилегающие стены укорачиваются на A и B; горизонтальные швы короба синхронизированы со стенами. Пол — Г-образный.';
+    }
+
     // Mode switching
     $('btnModeSingle').addEventListener('click', () => setMode('single'));
     $('btnModeRoom').addEventListener('click', () => setMode('room'));
@@ -772,12 +969,14 @@
       $('btnModeRoom').classList.toggle('active', m === 'room');
       $('panelSingleDims').classList.toggle('hidden', m !== 'single');
       $('panelRoomDims').classList.toggle('hidden', m !== 'room');
+      $('panelBox').classList.toggle('hidden', m !== 'room');
       $('panelFloor').classList.toggle('hidden', m !== 'room');
       $('panelCutouts').classList.toggle('hidden', m !== 'room');
       $('viewTabs').classList.toggle('hidden', m !== 'room');
       $('breakdownCard').classList.toggle('hidden', m !== 'room');
       $('mainTileTitle').textContent = m === 'room' ? 'Плитка для стен (см)' : 'Плитка (см) и раскладка';
       document.querySelectorAll('.room-only').forEach(el => el.classList.toggle('hidden', m !== 'room'));
+      syncBoxUI();
       renderCutoutsUI();
       recalc();
     }
@@ -786,9 +985,37 @@
     $('viewTabs').addEventListener('click', e => {
       const btn = e.target.closest('.view-tab');
       if (!btn) return;
-      state.roomView = btn.dataset.view;
-      document.querySelectorAll('.view-tab').forEach(b => b.classList.toggle('active', b === btn));
+      setRoomView(btn.dataset.view);
       recalc();
+    });
+
+    // Plumbing box corner picker
+    $('cornerPicker').addEventListener('click', e => {
+      const btn = e.target.closest('.corner-btn');
+      if (!btn) return;
+      state.boxCorner = btn.dataset.corner;
+      document.querySelectorAll('.corner-btn').forEach(b => b.classList.toggle('active', b === btn));
+      recalc();
+    });
+
+    $('enableBox').addEventListener('change', () => {
+      syncBoxUI();
+      recalc();
+    });
+
+    $('boxType').addEventListener('change', () => {
+      if ($('boxType').value === 'partial') {
+        const H = Math.max(50, num('rHei', 250));
+        $('boxH').value = Math.min(120, Math.max(40, H - 30));
+      }
+      syncBoxUI();
+      recalc();
+    });
+
+    $('rHei').addEventListener('input', () => {
+      if ($('boxType').value === 'full') {
+        $('boxH').value = Math.max(50, num('rHei', 250));
+      }
     });
 
     $('enableFloor').addEventListener('change', () => {
@@ -796,8 +1023,7 @@
       $('floorFields').classList.toggle('hidden', !on);
       $('tabFloor').classList.toggle('hidden', !on);
       if (!on && state.roomView === 'floor') {
-        state.roomView = 'unfold';
-        document.querySelectorAll('.view-tab').forEach(b => b.classList.toggle('active', b.dataset.view === 'unfold'));
+        setRoomView('unfold');
       }
       recalc();
     });
@@ -860,17 +1086,58 @@
 
     // Bind all static inputs
     document.querySelectorAll('input, select').forEach(el => {
+      if (['enableBox', 'boxType', 'enableFloor'].includes(el.id)) return;
       el.addEventListener('input', recalc);
       el.addEventListener('change', recalc);
     });
+
+    // Exact union area (m2) of axis-aligned cutout rectangles clamped to [0..W] x [0..H]
+    function unionRectArea(rects, W, H) {
+      const clamped = [];
+      const xs = new Set();
+      for (const r of rects) {
+        const x1 = Math.max(0, Math.min(W, r.x));
+        const x2 = Math.max(0, Math.min(W, r.x + r.w));
+        const y1 = Math.max(0, Math.min(H, r.y));
+        const y2 = Math.max(0, Math.min(H, r.y + r.h));
+        if (x2 > x1 && y2 > y1) {
+          clamped.push([x1, y1, x2, y2]);
+          xs.add(x1);
+          xs.add(x2);
+        }
+      }
+      if (!clamped.length) return 0;
+      const xArr = Array.from(xs).sort((a, b) => a - b);
+      let areaCm2 = 0;
+      for (let i = 0; i < xArr.length - 1; i++) {
+        const x1 = xArr[i], x2 = xArr[i + 1];
+        const intervals = [];
+        for (const r of clamped) {
+          if (r[0] <= x1 && r[2] >= x2) intervals.push([r[1], r[3]]);
+        }
+        if (!intervals.length) continue;
+        intervals.sort((a, b) => a[0] - b[0]);
+        let curS = intervals[0][0], curE = intervals[0][1], ySum = 0;
+        for (let j = 1; j < intervals.length; j++) {
+          if (intervals[j][0] <= curE) {
+            curE = Math.max(curE, intervals[j][1]);
+          } else {
+            ySum += curE - curS;
+            curS = intervals[j][0];
+            curE = intervals[j][1];
+          }
+        }
+        ySum += curE - curS;
+        areaCm2 += (x2 - x1) * ySum;
+      }
+      return areaCm2 / 10000;
+    }
 
     // Core geometry calculation for a rectangular surface (width W, height H in cm)
     // Coordinates: x from 0..W (left->right), y from 0..H (bottom->top)
     function bestSymStart(L, t, g) {
       const step = t + g;
-      // Option A: tile center at L/2
       const startTile = (L / 2) - Math.ceil((L / 2) / step) * step - t / 2;
-      // Option B: grout seam center at L/2 (classic N-1 when N is even, or N when odd)
       const startSeam = (L / 2) - Math.ceil((L / 2) / step) * step + g / 2;
 
       const minEdge = (st) => {
@@ -885,7 +1152,24 @@
       return minEdge(startSeam) >= minEdge(startTile) ? startSeam : startTile;
     }
 
-    function computeSurface({ W, H, tw, th, groutMm, pattern, align, shiftX = 0, shiftY = 0, cutouts = [] }) {
+    function computeAxisStart(L, t, g, align, shift = 0, isY = false) {
+      const step = t + g;
+      let st = 0;
+      if (align === 'auto') {
+        st = bestSymStart(L, t, g);
+      } else if (align === 'center') {
+        st = (L / 2) - Math.ceil((L / 2) / step) * step - t / 2;
+      } else if (align === 'seam') {
+        st = (L / 2) - Math.ceil((L / 2) / step) * step + g / 2;
+      } else if (align === 'tl' && isY) {
+        st = L - Math.ceil(L / step) * step;
+      } else {
+        st = 0;
+      }
+      return st + shift;
+    }
+
+    function computeSurface({ W, H, tw, th, groutMm, pattern, align, alignY = null, shiftX = 0, shiftY = 0, overrideStartY = null, cutouts = [] }) {
       const g = groutMm / 10; // cm
       const stepX = tw + g;
       const stepY = th + g;
@@ -894,7 +1178,6 @@
       let cutCount = 0;
       let minCut = Infinity;
 
-      // Helper: check if axis-aligned rect [x1,y1,x2,y2] is completely inside any cutout
       const isCoveredByCutout = (x1, y1, x2, y2) => {
         for (const c of cutouts) {
           if (x1 >= c.x - 0.05 && x2 <= c.x + c.w + 0.05 && y1 >= c.y - 0.05 && y2 <= c.y + c.h + 0.05) {
@@ -913,27 +1196,28 @@
         return false;
       };
 
-      if (pattern !== 'diag') {
-        let startX = 0;
-        let startY = 0;
-        if (align === 'auto') {
-          startX = bestSymStart(W, tw, g);
-          startY = bestSymStart(H, th, g);
-        } else if (align === 'center') {
-          startX = (W / 2) - Math.ceil((W / 2) / stepX) * stepX - tw / 2;
-          startY = (H / 2) - Math.ceil((H / 2) / stepY) * stepY - th / 2;
-        } else if (align === 'seam') {
-          startX = (W / 2) - Math.ceil((W / 2) / stepX) * stepX + g / 2;
-          startY = (H / 2) - Math.ceil((H / 2) / stepY) * stepY + g / 2;
-        } else if (align === 'tl') {
-          startX = 0;
-          startY = H - Math.ceil(H / stepY) * stepY;
-        } else {
-          startX = 0;
-          startY = 0;
+      const checkBoxSliver = (x1, y1, x2, y2) => {
+        for (const c of cutouts) {
+          if (!c.isBox) continue;
+          const ix = Math.min(x2, c.x + c.w) - Math.max(x1, c.x);
+          const iy = Math.min(y2, c.y + c.h) - Math.max(y1, c.y);
+          if (ix <= 0.1 || iy <= 0.1) continue;
+          if (y1 >= c.y - 0.05 && y2 <= c.y + c.h + 0.05) {
+            if (x1 < c.x - 0.1 && c.x - x1 < tw - 0.15) minCut = Math.min(minCut, c.x - x1);
+            if (x2 > c.x + c.w + 0.1 && x2 - (c.x + c.w) < tw - 0.15) minCut = Math.min(minCut, x2 - (c.x + c.w));
+          }
+          if (x1 >= c.x - 0.05 && x2 <= c.x + c.w + 0.05) {
+            if (y1 < c.y - 0.1 && c.y - y1 < th - 0.15) minCut = Math.min(minCut, c.y - y1);
+            if (y2 > c.y + c.h + 0.1 && y2 - (c.y + c.h) < th - 0.15) minCut = Math.min(minCut, y2 - (c.y + c.h));
+          }
         }
-        startX += shiftX;
-        startY += shiftY;
+      };
+
+      if (pattern !== 'diag') {
+        const startX = computeAxisStart(W, tw, g, align, shiftX, false);
+        const startY = overrideStartY !== null
+          ? overrideStartY
+          : computeAxisStart(H, th, g, alignY || align, shiftY, true);
 
         const shiftFrac = pattern === 'brick50' ? 0.5 : (pattern === 'brick33' ? 1 / 3 : 0);
 
@@ -959,6 +1243,9 @@
                 if (visW < tw - 0.15) minCut = Math.min(minCut, visW);
                 if (visH < th - 0.15) minCut = Math.min(minCut, visH);
               }
+              if (cutByHole) {
+                checkBoxSliver(cx1, cy1, cx2, cy2);
+              }
             } else {
               fullCount++;
             }
@@ -973,7 +1260,6 @@
         const diag = Math.hypot(W, H);
         const halfN = Math.ceil(diag / Math.min(stepX, stepY)) + 2;
         const cos45 = Math.SQRT1_2, sin45 = Math.SQRT1_2;
-
         const rot = (u, v) => [cx + u * cos45 - v * sin45, cy + u * sin45 + v * cos45];
 
         for (let i = -halfN; i <= halfN; i++) {
@@ -1005,13 +1291,7 @@
         }
       }
 
-      // Net area in m2
-      let cutoutArea = 0;
-      for (const c of cutouts) {
-        const cw = Math.max(0, Math.min(W, c.x + c.w) - Math.max(0, c.x));
-        const ch = Math.max(0, Math.min(H, c.y + c.h) - Math.max(0, c.y));
-        cutoutArea += (cw * ch) / 10000;
-      }
+      const cutoutArea = unionRectArea(cutouts, W, H);
       const grossArea = (W * H) / 10000;
       const netArea = Math.max(0, grossArea - cutoutArea);
 
@@ -1025,6 +1305,29 @@
 
     function fmtNum(n) {
       return Math.round(n).toLocaleString('ru-RU');
+    }
+
+    function getBoxGeometry(corner, L, W, H, A, B, boxH, isPartial) {
+      // Floor cutout coordinates in room floor frame: x in [0..L] (left->right), y in [0..W] (bottom=S3 -> top=S1)
+      const floorCutoutMap = {
+        c41: { x: 0,     y: W - B, w: A, h: B, label: 'Короб', isBox: true },
+        c12: { x: L - A, y: W - B, w: A, h: B, label: 'Короб', isBox: true },
+        c23: { x: L - A, y: 0,     w: A, h: B, label: 'Короб', isBox: true },
+        c34: { x: 0,     y: 0,     w: A, h: B, label: 'Короб', isBox: true }
+      };
+      // Adjacent wall attachments:
+      // Each corner touches one L-wall (1 or 3) by A, and one W-wall (2 or 4) by B.
+      // side: 'left' or 'right' edge of that wall when viewed from inside the room.
+      const wallAttachMap = {
+        c41: { lWall: 1, lSide: 'left',  wWall: 4, wSide: 'right', cornerName: 'С4–С1' },
+        c12: { lWall: 1, lSide: 'right', wWall: 2, wSide: 'left',  cornerName: 'С1–С2' },
+        c23: { lWall: 3, lSide: 'left',  wWall: 2, wSide: 'right', cornerName: 'С2–С3' },
+        c34: { lWall: 3, lSide: 'right', wWall: 4, wSide: 'left',  cornerName: 'С3–С4' }
+      };
+      return {
+        floorCutout: floorCutoutMap[corner] || floorCutoutMap.c12,
+        attach: wallAttachMap[corner] || wallAttachMap.c12
+      };
     }
 
     function recalc() {
@@ -1062,7 +1365,7 @@
 
         const warns = [];
         if (res.minCut !== null && res.minCut < 5) {
-          warns.push(`⚠️ Есть узкая подрезка шириной ${res.minCut.toFixed(1)} см — попробуйте сменить выравнивание (например, «От центра»).`);
+          warns.push(`⚠️ Есть узкая подрезка шириной ${res.minCut.toFixed(1)} см — попробуйте «Авто (без узких краёв)» или ручной сдвиг.`);
         }
         $('warningsBox').innerHTML = warns.map(w => `<div class="warn">${w}</div>`).join('');
         $('viewInfo').textContent = `Поверхность ${W} × ${H} см • плитка ${tw} × ${th} см`;
@@ -1073,32 +1376,139 @@
         const W = Math.max(50, num('rWid', 170));
         const H = Math.max(50, num('rHei', 250));
 
+        const boxOn = $('enableBox').checked;
+        const boxType = $('boxType').value; // 'full' | 'partial'
+        const isPartial = boxOn && boxType === 'partial';
+        const boxA = Math.min(Math.max(10, num('boxA', 60)), Math.max(10, L - 20));
+        const boxB = Math.min(Math.max(10, num('boxB', 40)), Math.max(10, W - 20));
+        const boxH = isPartial ? Math.min(Math.max(20, num('boxH', 120)), Math.max(20, H - 10)) : H;
+        const boxFrontAlign = $('boxFrontAlign').value;
+
+        let boxGeo = null;
+        if (boxOn) {
+          boxGeo = getBoxGeometry(state.boxCorner, L, W, H, boxA, boxB, boxH, isPartial);
+        }
+
+        // Shared vertical startY so horizontal grout seams on box match walls
+        const wallStartY = computeAxisStart(H, th, grout / 10, align, shiftY, true);
+
         const wallDefs = [
-          { key: 'w1', num: 1, name: 'Стена 1 (длина)', W: L, H },
-          { key: 'w2', num: 2, name: 'Стена 2 (ширина)', W: W, H },
-          { key: 'w3', num: 3, name: 'Стена 3 (длина)', W: L, H },
-          { key: 'w4', num: 4, name: 'Стена 4 (ширина)', W: W, H }
+          { key: 'w1', num: 1, name: 'Стена 1 (длина)', W: L, H, shortNote: '' },
+          { key: 'w2', num: 2, name: 'Стена 2 (ширина)', W: W, H, shortNote: '' },
+          { key: 'w3', num: 3, name: 'Стена 3 (длина)', W: L, H, shortNote: '' },
+          { key: 'w4', num: 4, name: 'Стена 4 (ширина)', W: W, H, shortNote: '' }
         ];
 
         const walls = wallDefs.map(wd => {
-          const cuts = state.cutouts.filter(c => c.wall === wd.num);
+          let effW = wd.W;
+          let shortNote = '';
+          const cuts = state.cutouts.filter(c => c.wall === wd.num).map(c => ({ ...c }));
+
+          if (boxOn && boxGeo) {
+            const { attach } = boxGeo;
+            if (wd.num === attach.lWall) {
+              if (!isPartial) {
+                effW = L - boxA;
+                shortNote = `укороч. −${boxA}`;
+              } else {
+                const bx = attach.lSide === 'left' ? 0 : (L - boxA);
+                cuts.push({ x: bx, y: 0, w: boxA, h: boxH, label: 'Короб', isBox: true });
+                shortNote = 'вычет короба';
+              }
+            } else if (wd.num === attach.wWall) {
+              if (!isPartial) {
+                effW = W - boxB;
+                shortNote = `укороч. −${boxB}`;
+              } else {
+                const bx = attach.wSide === 'left' ? 0 : (W - boxB);
+                cuts.push({ x: bx, y: 0, w: boxB, h: boxH, label: 'Короб', isBox: true });
+                shortNote = 'вычет короба';
+              }
+            }
+          }
+
           return {
             ...wd,
-            res: computeSurface({ W: wd.W, H: wd.H, tw, th, groutMm: grout, pattern, align, shiftX, shiftY, cutouts: cuts })
+            W: effW,
+            shortNote,
+            res: computeSurface({
+              W: effW, H: wd.H, tw, th, groutMm: grout,
+              pattern, align, shiftX, shiftY,
+              overrideStartY: pattern !== 'diag' ? wallStartY : null,
+              cutouts: cuts
+            })
           };
         });
 
-        const wallArea = walls.reduce((s, w) => s + w.res.netArea, 0);
-        const wallFull = walls.reduce((s, w) => s + w.res.fullCount, 0);
-        const wallCut = walls.reduce((s, w) => s + w.res.cutCount, 0);
+        // Plumbing box surfaces (tiled with wall tile)
+        const boxSurfaces = [];
+        let boxFront = null, boxSide = null, boxTop = null;
+        if (boxOn) {
+          boxFront = {
+            key: 'boxFront',
+            shortLabel: 'Фронт',
+            name: boxFrontAlign === 'center' ? 'Короб: фронт (под люк)' : 'Короб: фронт',
+            W: boxA,
+            H: boxH,
+            isBoxFace: true,
+            res: computeSurface({
+              W: boxA, H: boxH, tw, th, groutMm: grout,
+              pattern, align: boxFrontAlign,
+              shiftX: 0, shiftY: 0,
+              overrideStartY: pattern !== 'diag' ? wallStartY : null,
+              cutouts: []
+            })
+          };
+          boxSide = {
+            key: 'boxSide',
+            shortLabel: 'Бок',
+            name: 'Короб: бок',
+            W: boxB,
+            H: boxH,
+            isBoxFace: true,
+            res: computeSurface({
+              W: boxB, H: boxH, tw, th, groutMm: grout,
+              pattern, align,
+              shiftX: 0, shiftY: 0,
+              overrideStartY: pattern !== 'diag' ? wallStartY : null,
+              cutouts: []
+            })
+          };
+          boxSurfaces.push(boxFront, boxSide);
+
+          if (isPartial) {
+            boxTop = {
+              key: 'boxTop',
+              shortLabel: 'Полка',
+              name: 'Короб: полка (верх)',
+              W: boxA,
+              H: boxB,
+              isBoxFace: true,
+              isShelf: true,
+              res: computeSurface({
+                W: boxA, H: boxB, tw, th, groutMm: grout,
+                pattern, align: boxFrontAlign, alignY: align,
+                shiftX: 0, shiftY: 0,
+                cutouts: []
+              })
+            };
+            boxSurfaces.push(boxTop);
+          }
+        }
+
+        const allWallSurfaces = [...walls, ...boxSurfaces];
+        const wallArea = allWallSurfaces.reduce((s, w) => s + w.res.netArea, 0);
+        const wallFull = allWallSurfaces.reduce((s, w) => s + w.res.fullCount, 0);
+        const wallCut = allWallSurfaces.reduce((s, w) => s + w.res.cutCount, 0);
         const wallBase = wallFull + wallCut;
         const wallWithRes = Math.ceil(wallBase * (1 + reserve / 100));
         const wallPacks = Math.ceil(wallWithRes / perPack);
         const wallCost = wallPacks * packPrice;
 
-        // Floor
+        // Floor (L-shaped when plumbing box is enabled)
         const floorOn = $('enableFloor').checked;
         let floorRes = null, floorWithRes = 0, floorPacks = 0, floorCost = 0;
+        const floorCutouts = (boxOn && boxGeo) ? [boxGeo.floorCutout] : [];
         if (floorOn) {
           const ftw = Math.max(2, num('ftWidth', 45));
           const fth = Math.max(2, num('ftHeight', 45));
@@ -1109,7 +1519,11 @@
           const fPerPack = Math.max(1, num('fPerPack', 8));
           const fPrice = num('fPackPrice', 0);
 
-          floorRes = computeSurface({ W: L, H: W, tw: ftw, th: fth, groutMm: fg, pattern: fp, align: fa, shiftX: fShiftX, shiftY: fShiftY, cutouts: [] });
+          floorRes = computeSurface({
+            W: L, H: W, tw: ftw, th: fth, groutMm: fg,
+            pattern: fp, align: fa, shiftX: fShiftX, shiftY: fShiftY,
+            cutouts: floorCutouts
+          });
           floorWithRes = Math.ceil(floorRes.totalBase * (1 + fResPct / 100));
           floorPacks = Math.ceil(floorWithRes / fPerPack);
           floorCost = floorPacks * fPrice;
@@ -1117,12 +1531,13 @@
 
         const totalArea = wallArea + (floorRes ? floorRes.netArea : 0);
         const totalCost = wallCost + floorCost;
+        const wallLabelSub = boxOn ? `стены+короб ${wallArea.toFixed(2)}` : `стены ${wallArea.toFixed(2)}`;
 
         $('statsGrid').innerHTML = `
-          <div class="stat"><div class="k">Общая площадь</div><div class="v">${totalArea.toFixed(2)} м²</div><div class="sub">стены ${wallArea.toFixed(2)}${floorRes ? ` + пол ${floorRes.netArea.toFixed(2)}` : ''}</div></div>
-          <div class="stat"><div class="k">Стены (с запасом)</div><div class="v">${wallWithRes} шт.</div><div class="sub">${wallPacks} уп. (цел. ${wallFull} + рез. ${wallCut})</div></div>
+          <div class="stat"><div class="k">Общая площадь</div><div class="v">${totalArea.toFixed(2)} м²</div><div class="sub">${wallLabelSub}${floorRes ? ` + пол ${floorRes.netArea.toFixed(2)}` : ''}</div></div>
+          <div class="stat"><div class="k">${boxOn ? 'Стены + короб' : 'Стены'} (запас ${reserve}%)</div><div class="v">${wallWithRes} шт.</div><div class="sub">${wallPacks} уп. (цел. ${wallFull} + рез. ${wallCut})</div></div>
           <div class="stat"><div class="k">Пол (с запасом)</div><div class="v">${floorRes ? floorWithRes + ' шт.' : 'выкл.'}</div><div class="sub">${floorRes ? `${floorPacks} уп. (цел. ${floorRes.fullCount} + рез. ${floorRes.cutCount})` : 'только стены'}</div></div>
-          <div class="stat highlight"><div class="k">Итого смета</div><div class="v">${totalCost > 0 ? fmtNum(totalCost) + ' ₽' : '—'}</div><div class="sub">стены ${fmtNum(wallCost)} ₽${floorRes ? ` + пол ${fmtNum(floorCost)} ₽` : ''}</div></div>
+          <div class="stat highlight"><div class="k">Итого смета</div><div class="v">${totalCost > 0 ? fmtNum(totalCost) + ' ₽' : '—'}</div><div class="sub">${boxOn ? 'стены+короб' : 'стены'} ${fmtNum(wallCost)} ₽${floorRes ? ` + пол ${fmtNum(floorCost)} ₽` : ''}</div></div>
         `;
 
         // Warnings
@@ -1132,25 +1547,53 @@
             warns.push(`⚠️ ${w.name}: узкая подрезка ${w.res.minCut.toFixed(1)} см.`);
           }
         });
+        if (boxFront && boxFront.res.minCut !== null && boxFront.res.minCut < 5) {
+          const extra = boxFrontAlign === 'center'
+            ? ' (режим «под люк» держит целую плитку в центре; можно чуть увеличить ширину A или сменить выравнивание)'
+            : '';
+          warns.push(`⚠️ Короб (фронт): узкая подрезка ${boxFront.res.minCut.toFixed(1)} см${extra}.`);
+        }
+        if (boxSide && boxSide.res.minCut !== null && boxSide.res.minCut < 5) {
+          warns.push(`⚠️ Короб (бок): узкая подрезка ${boxSide.res.minCut.toFixed(1)} см — при необходимости чуть увеличьте глубину B.`);
+        }
+        if (boxTop && boxTop.res.minCut !== null && boxTop.res.minCut < 5) {
+          warns.push(`⚠️ Короб (полка): узкая подрезка ${boxTop.res.minCut.toFixed(1)} см.`);
+        }
         if (floorRes && floorRes.minCut !== null && floorRes.minCut < 5) {
-          warns.push(`⚠️ Пол: узкая подрезка ${floorRes.minCut.toFixed(1)} см.`);
+          warns.push(`⚠️ Пол: узкая подрезка ${floorRes.minCut.toFixed(1)} см${boxOn ? ' (попробуйте сдвиг пола X/Y, чтобы убрать полоску у короба)' : ''}.`);
         }
         $('warningsBox').innerHTML = warns.map(w => `<div class="warn">${w}</div>`).join('');
 
         // Breakdown table
         let rows = walls.map(w => `
           <tr>
-            <td>${w.name} (${w.W}×${w.H})</td>
+            <td>${w.name} (${w.W}×${w.H}${w.shortNote ? ', ' + w.shortNote : ''})</td>
             <td>${w.res.netArea.toFixed(2)} м²</td>
             <td>${w.res.fullCount}</td>
             <td>${w.res.cutCount}</td>
             <td>${w.res.totalBase} шт.</td>
           </tr>
         `).join('');
+
+        if (boxSurfaces.length) {
+          rows += boxSurfaces.map(bs => `
+            <tr class="box-row">
+              <td>${bs.name} (${bs.W}×${bs.H})</td>
+              <td>${bs.res.netArea.toFixed(2)} м²</td>
+              <td>${bs.res.fullCount}</td>
+              <td>${bs.res.cutCount}</td>
+              <td>${bs.res.totalBase} шт.</td>
+            </tr>
+          `).join('');
+        }
+
         if (floorRes) {
+          const floorTitle = boxOn
+            ? `Пол Г-образный (${L}×${W} − ${boxA}×${boxB})`
+            : `Пол (${L}×${W})`;
           rows += `
             <tr>
-              <td>Пол (${L}×${W})</td>
+              <td>${floorTitle}</td>
               <td>${floorRes.netArea.toFixed(2)} м²</td>
               <td>${floorRes.fullCount}</td>
               <td>${floorRes.cutCount}</td>
@@ -1174,20 +1617,38 @@
 
         // Draw SVG based on active tab
         if (state.roomView === 'unfold') {
-          $('viewInfo').textContent = `Развёртка 4 стен • периметр ${2 * (L + W)} см × высота ${H} см`;
-          drawUnfoldSVG(walls, H);
+          if (boxOn) {
+            const boxDesc = isPartial
+              ? `короб-инсталляция ${boxA}×${boxB}×${boxH} см (угол ${boxGeo.attach.cornerName})`
+              : `короб до потолка ${boxA}×${boxB}×${H} см (угол ${boxGeo.attach.cornerName})`;
+            $('viewInfo').textContent = `Развёртка стен • ${boxDesc}`;
+          } else {
+            $('viewInfo').textContent = `Развёртка 4 стен • периметр ${2 * (L + W)} см × высота ${H} см`;
+          }
+          drawUnfoldSVG(walls, H, boxOn ? { corner: state.boxCorner, isPartial, boxFront, boxSide, boxTop, boxH } : null);
         } else if (state.roomView === 'floor' && floorRes) {
-          $('viewInfo').textContent = `Пол ${L} × ${W} см`;
-          drawSingleSVG(floorRes, true, 'Пол');
+          $('viewInfo').textContent = boxOn
+            ? `Г-образный пол ${L} × ${W} см (вычет короба ${boxA} × ${boxB} см в углу ${boxGeo.attach.cornerName})`
+            : `Пол ${L} × ${W} см`;
+          drawSingleSVG(floorRes, true, 'Пол', { isFloorRoom: true, boxCutout: boxOn ? boxGeo.floorCutout : null });
+        } else if (state.roomView === 'boxFront' && boxFront) {
+          $('viewInfo').textContent = `${boxFront.name} • ${boxFront.W} × ${boxFront.H} см`;
+          drawSingleSVG(boxFront.res, false, boxFront.name);
+        } else if (state.roomView === 'boxSide' && boxSide) {
+          $('viewInfo').textContent = `${boxSide.name} • ${boxSide.W} × ${boxSide.H} см`;
+          drawSingleSVG(boxSide.res, false, boxSide.name);
+        } else if (state.roomView === 'boxTop' && boxTop) {
+          $('viewInfo').textContent = `${boxTop.name} • ${boxTop.W} × ${boxTop.H} см`;
+          drawSingleSVG(boxTop.res, false, boxTop.name);
         } else {
           const w = walls.find(x => x.key === state.roomView) || walls[0];
-          $('viewInfo').textContent = `${w.name} • ${w.W} × ${w.H} см`;
+          $('viewInfo').textContent = `${w.name} • ${w.W} × ${w.H} см${w.shortNote ? ' (' + w.shortNote + ')' : ''}`;
           drawSingleSVG(w.res, false, w.name);
         }
       }
     }
 
-    function renderTilesMarkup(res, offsetX, offsetY, isFloor, clipId) {
+    function renderTilesMarkup(res, offsetX, offsetY, isFloor, clipId, skipBoxOverlay = false) {
       const fillFull = isFloor ? 'var(--tile-floor-full)' : 'var(--tile-full)';
       const strokeFull = isFloor ? 'var(--tile-floor-stroke)' : 'var(--tile-full-stroke)';
       const fillCut = isFloor ? 'var(--tile-floor-cut)' : 'var(--tile-cut)';
@@ -1208,10 +1669,17 @@
       }
       // Cutouts overlay
       for (const c of res.cutouts) {
+        if (c.isBox && skipBoxOverlay) continue;
         const cx = offsetX + c.x;
         const cy = offsetY + (res.H - c.y - c.h);
-        out += `<rect x="${cx.toFixed(2)}" y="${cy.toFixed(2)}" width="${c.w.toFixed(2)}" height="${c.h.toFixed(2)}" fill="url(#hatch)" stroke="var(--cutout-stroke)" stroke-width="1.5" stroke-dasharray="4 3"/>`;
-        out += `<text x="${(cx + c.w / 2).toFixed(1)}" y="${(cy + c.h / 2).toFixed(1)}" text-anchor="middle" dominant-baseline="middle" font-size="11" font-weight="600" fill="#334155">${c.label} ${c.w}×${c.h}</text>`;
+        if (c.isBox) {
+          out += `<rect x="${cx.toFixed(2)}" y="${cy.toFixed(2)}" width="${c.w.toFixed(2)}" height="${c.h.toFixed(2)}" fill="url(#boxHatch)" stroke="#475569" stroke-width="1.6"/>`;
+          const fs = Math.max(7.5, Math.min(11, Math.min(c.w, c.h) * 0.2));
+          out += `<text x="${(cx + c.w / 2).toFixed(1)}" y="${(cy + c.h / 2).toFixed(1)}" text-anchor="middle" dominant-baseline="middle" font-size="${fs.toFixed(1)}" font-weight="700" fill="#1e293b">${c.label}</text>`;
+        } else {
+          out += `<rect x="${cx.toFixed(2)}" y="${cy.toFixed(2)}" width="${c.w.toFixed(2)}" height="${c.h.toFixed(2)}" fill="url(#hatch)" stroke="var(--cutout-stroke)" stroke-width="1.5" stroke-dasharray="4 3"/>`;
+          out += `<text x="${(cx + c.w / 2).toFixed(1)}" y="${(cy + c.h / 2).toFixed(1)}" text-anchor="middle" dominant-baseline="middle" font-size="11" font-weight="600" fill="#334155">${c.label} ${c.w}×${c.h}</text>`;
+        }
       }
       out += `</g>`;
       return out;
@@ -1223,56 +1691,192 @@
           <rect width="8" height="8" fill="#e2e8f0" fill-opacity="0.88"/>
           <line x1="0" y1="0" x2="0" y2="8" stroke="#94a3b8" stroke-width="2"/>
         </pattern>
+        <pattern id="boxHatch" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)">
+          <rect width="9" height="9" fill="#cbd5e1" fill-opacity="0.92"/>
+          <line x1="0" y1="0" x2="0" y2="9" stroke="#64748b" stroke-width="2"/>
+        </pattern>
       `;
     }
 
-    function drawSingleSVG(res, isFloor, title) {
-      const pad = 28;
+    function getLShapeFloorPoints(pad, L, W, bc) {
+      // SVG coords: top-left=(pad, pad) corresponds to math (0, W); bottom-right=(pad+L, pad+W) -> math (L, 0)
+      const x0 = pad, y0 = pad, x1 = pad + L, y1 = pad + W;
+      const bx0 = pad + bc.x;
+      const bx1 = pad + bc.x + bc.w;
+      const by0 = pad + (W - bc.y - bc.h);
+      const by1 = pad + (W - bc.y);
+
+      if (bc.x === 0 && bc.y > 0) {
+        // c41: top-left cutout
+        return `${bx1},${y0} ${x1},${y0} ${x1},${y1} ${x0},${y1} ${x0},${by1} ${bx1},${by1}`;
+      } else if (bc.x > 0 && bc.y > 0) {
+        // c12: top-right cutout
+        return `${x0},${y0} ${bx0},${y0} ${bx0},${by1} ${x1},${by1} ${x1},${y1} ${x0},${y1}`;
+      } else if (bc.x > 0 && bc.y === 0) {
+        // c23: bottom-right cutout
+        return `${x0},${y0} ${x1},${y0} ${x1},${by0} ${bx0},${by0} ${bx0},${y1} ${x0},${y1}`;
+      } else {
+        // c34: bottom-left cutout
+        return `${x0},${y0} ${x1},${y0} ${x1},${y1} ${bx1},${y1} ${bx1},${by0} ${x0},${by0}`;
+      }
+    }
+
+    function drawSingleSVG(res, isFloor, title, opts = {}) {
+      const pad = 32;
       const vw = res.W + pad * 2;
       const vh = res.H + pad * 2;
       const svg = $('scheme');
       svg.setAttribute('viewBox', `0 0 ${vw} ${vh}`);
 
       const clipId = 'clipSingle';
-      let html = `<defs>${svgDefs()}<clipPath id="${clipId}"><rect x="${pad}" y="${pad}" width="${res.W}" height="${res.H}"/></clipPath></defs>`;
-      html += `<rect x="${pad}" y="${pad}" width="${res.W}" height="${res.H}" fill="#fff" stroke="#334155" stroke-width="1.6"/>`;
-      html += renderTilesMarkup(res, pad, pad, isFloor, clipId);
-      html += `<rect x="${pad}" y="${pad}" width="${res.W}" height="${res.H}" fill="none" stroke="#1e293b" stroke-width="1.8"/>`;
+      const bc = opts.boxCutout || null;
+      const fs = Math.max(9, Math.min(13.5, Math.max(res.W, res.H) * 0.042));
 
-      // Dimension labels
-      const fs = Math.max(9, Math.min(14, Math.max(res.W, res.H) * 0.04));
-      html += `<text x="${pad + res.W / 2}" y="${pad - 8}" text-anchor="middle" font-size="${fs}" font-weight="600" fill="#334155">${title}: ${res.W} см</text>`;
-      html += `<text x="${pad - 8}" y="${pad + res.H / 2}" text-anchor="middle" font-size="${fs}" font-weight="600" fill="#334155" transform="rotate(-90 ${pad - 8} ${pad + res.H / 2})">${res.H} см</text>`;
+      let html = '';
+      if (isFloor && bc) {
+        const polyPts = getLShapeFloorPoints(pad, res.W, res.H, bc);
+        html += `<defs>${svgDefs()}<clipPath id="${clipId}"><polygon points="${polyPts}"/></clipPath></defs>`;
+        // Architectural box footprint
+        const bx = pad + bc.x;
+        const by = pad + (res.H - bc.y - bc.h);
+        html += `<rect x="${bx.toFixed(2)}" y="${by.toFixed(2)}" width="${bc.w.toFixed(2)}" height="${bc.h.toFixed(2)}" fill="url(#boxHatch)" stroke="#64748b" stroke-width="1.2" stroke-dasharray="4 3"/>`;
+        // L-shape floor base + tiles
+        html += `<polygon points="${polyPts}" fill="#fff"/>`;
+        html += renderTilesMarkup(res, pad, pad, true, clipId, true);
+        html += `<polygon points="${polyPts}" fill="none" stroke="#1e293b" stroke-width="2"/>`;
+        // Box label inside cutout
+        const bfs = Math.max(7.5, Math.min(11.5, Math.min(bc.w, bc.h) * 0.22));
+        html += `<text x="${(bx + bc.w / 2).toFixed(1)}" y="${(by + bc.h / 2 - bfs * 0.55).toFixed(1)}" text-anchor="middle" dominant-baseline="middle" font-size="${bfs.toFixed(1)}" font-weight="700" fill="#1e293b">Короб</text>`;
+        html += `<text x="${(bx + bc.w / 2).toFixed(1)}" y="${(by + bc.h / 2 + bfs * 0.65).toFixed(1)}" text-anchor="middle" dominant-baseline="middle" font-size="${(bfs * 0.9).toFixed(1)}" font-weight="600" fill="#475569">${bc.w}×${bc.h}</text>`;
+      } else {
+        html += `<defs>${svgDefs()}<clipPath id="${clipId}"><rect x="${pad}" y="${pad}" width="${res.W}" height="${res.H}"/></clipPath></defs>`;
+        html += `<rect x="${pad}" y="${pad}" width="${res.W}" height="${res.H}" fill="#fff" stroke="#334155" stroke-width="1.6"/>`;
+        html += renderTilesMarkup(res, pad, pad, isFloor, clipId, false);
+        html += `<rect x="${pad}" y="${pad}" width="${res.W}" height="${res.H}" fill="none" stroke="#1e293b" stroke-width="1.8"/>`;
+      }
+
+      if (opts.isFloorRoom) {
+        html += `<text x="${pad + res.W / 2}" y="${pad - 10}" text-anchor="middle" font-size="${fs}" font-weight="700" fill="#334155">Стена 1: ${res.W} см</text>`;
+        html += `<text x="${pad + res.W / 2}" y="${pad + res.H + 16}" text-anchor="middle" font-size="${fs}" font-weight="600" fill="#64748b">Стена 3: ${res.W} см</text>`;
+        html += `<text x="${pad - 10}" y="${pad + res.H / 2}" text-anchor="middle" font-size="${fs}" font-weight="600" fill="#64748b" transform="rotate(-90 ${pad - 10} ${pad + res.H / 2})">Стена 4: ${res.H} см</text>`;
+        html += `<text x="${pad + res.W + 12}" y="${pad + res.H / 2}" text-anchor="middle" font-size="${fs}" font-weight="600" fill="#64748b" transform="rotate(90 ${pad + res.W + 12} ${pad + res.H / 2})">Стена 2: ${res.H} см</text>`;
+      } else {
+        html += `<text x="${pad + res.W / 2}" y="${pad - 10}" text-anchor="middle" font-size="${fs}" font-weight="600" fill="#334155">${title}: ${res.W} см</text>`;
+        html += `<text x="${pad - 10}" y="${pad + res.H / 2}" text-anchor="middle" font-size="${fs}" font-weight="600" fill="#334155" transform="rotate(-90 ${pad - 10} ${pad + res.H / 2})">${res.H} см</text>`;
+      }
 
       svg.innerHTML = html;
     }
 
-    function drawUnfoldSVG(walls, H) {
+    function drawUnfoldSVG(walls, H, boxInfo) {
       const gap = 14;
+      const boxGroupGap = 28;
       const padX = 28;
-      const padTop = 34;
+      const padTop = 44;
       const padBot = 24;
-      const totalW = walls.reduce((s, w) => s + w.W, 0) + gap * (walls.length - 1);
+
+      // Build ordered list of panels to render
+      // Each panel: { title, sub, W, H, res, isBoxFace, extraGapBefore }
+      const panels = [];
+      const wByNum = Object.fromEntries(walls.map(w => [w.num, w]));
+
+      if (boxInfo && !boxInfo.isPartial) {
+        // Full-height box: insert Front & Side at the exact clockwise corner in the perimeter
+        const fPanel = { title: 'Фронт', sub: `${boxInfo.boxFront.W} см`, W: boxInfo.boxFront.W, H, res: boxInfo.boxFront.res, isBoxFace: true };
+        const sPanel = { title: 'Бок',   sub: `${boxInfo.boxSide.W} см`,  W: boxInfo.boxSide.W,  H, res: boxInfo.boxSide.res,  isBoxFace: true };
+        const mkW = (n) => ({ title: `Стена ${n}`, shortTitle: `С${n}`, sub: `${wByNum[n].W} см`, W: wByNum[n].W, H, res: wByNum[n].res, isBoxFace: false });
+
+        if (boxInfo.corner === 'c41') {
+          panels.push(fPanel, sPanel, mkW(1), mkW(2), mkW(3), mkW(4));
+        } else if (boxInfo.corner === 'c12') {
+          panels.push(mkW(1), sPanel, fPanel, mkW(2), mkW(3), mkW(4));
+        } else if (boxInfo.corner === 'c23') {
+          panels.push(mkW(1), mkW(2), fPanel, sPanel, mkW(3), mkW(4));
+        } else {
+          panels.push(mkW(1), mkW(2), mkW(3), sPanel, fPanel, mkW(4));
+        }
+      } else {
+        // No box or partial-height box (installation with shelf)
+        walls.forEach(w => {
+          panels.push({ title: `Стена ${w.num}`, shortTitle: `С${w.num}`, sub: `${w.W} см`, W: w.W, H, res: w.res, isBoxFace: false });
+        });
+        if (boxInfo && boxInfo.isPartial) {
+          panels.push({
+            title: 'Фронт', sub: `${boxInfo.boxFront.W}×${boxInfo.boxH}`,
+            W: boxInfo.boxFront.W, H: boxInfo.boxH, res: boxInfo.boxFront.res,
+            isBoxFace: true, extraGapBefore: boxGroupGap
+          });
+          panels.push({
+            title: 'Бок', sub: `${boxInfo.boxSide.W}×${boxInfo.boxH}`,
+            W: boxInfo.boxSide.W, H: boxInfo.boxH, res: boxInfo.boxSide.res,
+            isBoxFace: true
+          });
+          if (boxInfo.boxTop) {
+            panels.push({
+              title: 'Полка', sub: `${boxInfo.boxTop.W}×${boxInfo.boxTop.H}`,
+              W: boxInfo.boxTop.W, H: boxInfo.boxTop.H, res: boxInfo.boxTop.res,
+              isBoxFace: true
+            });
+          }
+        }
+      }
+
+      let totalW = 0;
+      panels.forEach((p, idx) => {
+        if (idx > 0) totalW += p.extraGapBefore || gap;
+        totalW += p.W;
+      });
+
       const vw = totalW + padX * 2;
       const vh = H + padTop + padBot;
-
       const svg = $('scheme');
       svg.setAttribute('viewBox', `0 0 ${vw} ${vh}`);
 
       let defs = svgDefs();
       let body = '';
       let curX = padX;
-      const fs = Math.max(10, Math.min(16, totalW * 0.017));
+      const fs = Math.max(10, Math.min(15, totalW * 0.0155));
+      const fsSub = fs * 0.82;
 
-      walls.forEach((w, idx) => {
-        const clipId = `clipW${idx}`;
-        defs += `<clipPath id="${clipId}"><rect x="${curX}" y="${padTop}" width="${w.W}" height="${H}"/></clipPath>`;
-        body += `<rect x="${curX}" y="${padTop}" width="${w.W}" height="${H}" fill="#fff"/>`;
-        body += renderTilesMarkup(w.res, curX, padTop, false, clipId);
-        body += `<rect x="${curX}" y="${padTop}" width="${w.W}" height="${H}" fill="none" stroke="#1e293b" stroke-width="2"/>`;
-        body += `<text x="${curX + w.W / 2}" y="${padTop - 10}" text-anchor="middle" font-size="${fs}" font-weight="700" fill="#1e293b">Стена ${w.num} (${w.W} см)</text>`;
-        curX += w.W + gap;
+      let partialBoxStartX = null;
+      let partialBoxEndX = null;
+
+      panels.forEach((p, idx) => {
+        if (idx > 0) {
+          if (p.extraGapBefore) {
+            const divX = curX + p.extraGapBefore / 2;
+            body += `<line x1="${divX.toFixed(1)}" y1="${padTop - 8}" x2="${divX.toFixed(1)}" y2="${padTop + H + 6}" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="5 4"/>`;
+            curX += p.extraGapBefore;
+            partialBoxStartX = curX;
+          } else {
+            curX += gap;
+          }
+        }
+        const topY = padTop + (H - p.H);
+        const clipId = `clipU${idx}`;
+        defs += `<clipPath id="${clipId}"><rect x="${curX}" y="${topY}" width="${p.W}" height="${p.H}"/></clipPath>`;
+        body += `<rect x="${curX}" y="${topY}" width="${p.W}" height="${p.H}" fill="#fff"/>`;
+        body += renderTilesMarkup(p.res, curX, topY, false, clipId, false);
+        body += `<rect x="${curX}" y="${topY}" width="${p.W}" height="${p.H}" fill="none" stroke="${p.isBoxFace ? '#4f46e5' : '#1e293b'}" stroke-width="${p.isBoxFace ? 2.2 : 2}"/>`;
+
+        // Adaptive non-overlapping header label
+        const lbl = (p.shortTitle && p.W < fs * 5.2) ? p.shortTitle : p.title;
+        const lblColor = p.isBoxFace ? '#4338ca' : '#1e293b';
+        const lblFs = p.W < fs * 3.6 ? Math.max(8, p.W / 3.8) : fs;
+        const subFs = Math.min(fsSub, lblFs * 0.88);
+        const labelBaseY = p.H < H ? (topY - 6) : (padTop - 8);
+
+        body += `<text x="${(curX + p.W / 2).toFixed(1)}" y="${(labelBaseY - subFs - 2).toFixed(1)}" text-anchor="middle" font-size="${lblFs.toFixed(1)}" font-weight="700" fill="${lblColor}">${lbl}</text>`;
+        body += `<text x="${(curX + p.W / 2).toFixed(1)}" y="${labelBaseY.toFixed(1)}" text-anchor="middle" font-size="${subFs.toFixed(1)}" font-weight="600" fill="#64748b">${p.sub}</text>`;
+
+        curX += p.W;
+        if (partialBoxStartX !== null) partialBoxEndX = curX;
       });
+
+      if (partialBoxStartX !== null && partialBoxEndX !== null) {
+        const midBoxX = (partialBoxStartX + partialBoxEndX) / 2;
+        body += `<text x="${midBoxX.toFixed(1)}" y="${padTop - 16}" text-anchor="middle" font-size="${fs.toFixed(1)}" font-weight="700" fill="#4338ca">Короб / инсталляция</text>`;
+      }
 
       body += `<text x="${padX - 10}" y="${padTop + H / 2}" text-anchor="middle" font-size="${fs}" font-weight="600" fill="#334155" transform="rotate(-90 ${padX - 10} ${padTop + H / 2})">${H} см</text>`;
 
