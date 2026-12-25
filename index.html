@@ -569,6 +569,104 @@
       color: #fff;
     }
 
+    .view-tab.tab-3d {
+      border-color: #99f6e4;
+      background: #f0fdfa;
+      color: #0f766e;
+    }
+    .view-tab.tab-3d.active {
+      background: #0d9488;
+      border-color: #0d9488;
+      color: #fff;
+    }
+    .canvas-box.mode-3d {
+      padding: 8px;
+      border-style: solid;
+      background: #f8fafc;
+      overflow-x: visible;
+    }
+    .view3d-wrap {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .view3d-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .view3d-group {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      align-items: center;
+    }
+    .v3d-btn {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 4px 8px;
+      border-radius: 7px;
+      cursor: pointer;
+      line-height: 1.25;
+      transition: background 0.12s ease, border-color 0.12s ease, color 0.12s ease;
+    }
+    .v3d-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: var(--accent-soft);
+    }
+    .v3d-btn.active {
+      background: #0f172a;
+      border-color: #0f172a;
+      color: #fff;
+    }
+    .view3d-stage {
+      position: relative;
+      width: 100%;
+      height: 440px;
+      background: radial-gradient(circle at 50% 35%, #ffffff 0%, #f1f5f9 100%);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      overflow: hidden;
+    }
+    #canvas3d {
+      width: 100%;
+      height: 100%;
+      display: block;
+      cursor: grab;
+      touch-action: none;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    #canvas3d.dragging {
+      cursor: grabbing;
+    }
+    .view3d-hint {
+      position: absolute;
+      left: 10px;
+      bottom: 8px;
+      font-size: 11px;
+      color: #64748b;
+      background: rgba(255, 255, 255, 0.84);
+      backdrop-filter: blur(4px);
+      padding: 3px 8px;
+      border-radius: 6px;
+      border: 1px solid rgba(203, 213, 225, 0.7);
+      pointer-events: none;
+      user-select: none;
+    }
+    @media (max-width: 600px) {
+      .view3d-stage { height: 350px; }
+      .v3d-btn { font-size: 11px; padding: 4px 7px; }
+      .view3d-hint { font-size: 10px; left: 6px; bottom: 6px; }
+    }
+
     .hidden { display: none !important; }
   </style>
 </head>
@@ -854,6 +952,7 @@
         <div class="card">
           <div class="view-tabs hidden" id="viewTabs">
             <button class="view-tab active" data-view="unfold" type="button" id="tabUnfold">Развёртка (4 стены)</button>
+            <button class="view-tab tab-3d" data-view="view3d" type="button" id="tab3d">3D-вид</button>
             <button class="view-tab" data-view="w1" type="button">Стена 1</button>
             <button class="view-tab" data-view="w2" type="button">Стена 2</button>
             <button class="view-tab" data-view="w3" type="button">Стена 3</button>
@@ -864,8 +963,31 @@
             <button class="view-tab" data-view="floor" type="button" id="tabFloor">Пол</button>
           </div>
 
-          <div class="canvas-box">
+          <div class="canvas-box" id="canvasBox">
             <svg id="scheme" xmlns="http://www.w3.org/2000/svg"></svg>
+            <div class="view3d-wrap hidden" id="view3dWrap">
+              <div class="view3d-toolbar">
+                <div class="view3d-group">
+                  <button type="button" class="v3d-btn active" id="v3dPersp" title="Перспективная проекция">Перспектива</button>
+                  <button type="button" class="v3d-btn" id="v3dIso" title="Изометрическая проекция">Изометрия</button>
+                </div>
+                <div class="view3d-group">
+                  <button type="button" class="v3d-btn" id="v3dRotL" title="Повернуть влево на 90°">⟲ 90°</button>
+                  <button type="button" class="v3d-btn" id="v3dRotR" title="Повернуть вправо на 90°">⟳ 90°</button>
+                  <button type="button" class="v3d-btn" id="v3dTop" title="Вид сверху">Сверху</button>
+                  <button type="button" class="v3d-btn" id="v3dReset" title="Сбросить ракурс">Сброс</button>
+                </div>
+                <div class="view3d-group">
+                  <button type="button" class="v3d-btn active" id="v3dWire" title="Показать контур скрытых стен">Каркас</button>
+                  <button type="button" class="v3d-btn" id="v3dZoomOut" title="Уменьшить">−</button>
+                  <button type="button" class="v3d-btn" id="v3dZoomIn" title="Увеличить">+</button>
+                </div>
+              </div>
+              <div class="view3d-stage" id="view3dStage">
+                <canvas id="canvas3d"></canvas>
+                <div class="view3d-hint">Тяните для вращения • колёсико / щипок для зума</div>
+              </div>
+            </div>
           </div>
 
           <div class="legend">
@@ -893,7 +1015,9 @@
   <script>
     const state = {
       mode: 'single', // 'single' | 'room'
-      roomView: 'unfold', // 'unfold' | 'w1'..'w4' | 'boxFront' | 'boxSide' | 'boxTop' | 'floor'
+      roomView: 'unfold', // 'unfold' | 'view3d' | 'w1'..'w4' | 'boxFront' | 'boxSide' | 'boxTop' | 'floor'
+      cam3d: { yaw: -0.66, pitch: 0.48, zoom: 1.0, proj: 'persp', wire: true, userMoved: false },
+      scene3d: null,
       boxCorner: 'c12', // 'c41' | 'c12' | 'c23' | 'c34'
       cutouts: [
         { id: 1, type: 'door', label: 'Дверь', wall: 1, w: 70, h: 200, x: 25, y: 0 },
@@ -1369,6 +1493,7 @@
         }
         $('warningsBox').innerHTML = warns.map(w => `<div class="warn">${w}</div>`).join('');
         $('viewInfo').textContent = `Поверхность ${W} × ${H} см • плитка ${tw} × ${th} см`;
+        syncCanvasVisibility(false);
         drawSingleSVG(res, false, 'Поверхность');
       } else {
         // ROOM MODE
@@ -1615,8 +1740,32 @@
           <tbody>${rows}</tbody>
         `;
 
-        // Draw SVG based on active tab
-        if (state.roomView === 'unfold') {
+        // Build 3D scene data (reuses exact computed tiles, cutouts, floor, and plumbing box)
+        state.scene3d = buildScene3D({
+          L, W, H, walls, floorRes, floorOn,
+          boxOn, isPartial, boxA, boxB, boxH, corner: state.boxCorner,
+          boxGeo, boxFront, boxSide, boxTop
+        });
+
+        const is3D = state.roomView === 'view3d';
+        syncCanvasVisibility(is3D);
+
+        // Draw SVG or 3D canvas based on active tab
+        if (is3D) {
+          if (!state.cam3d.userMoved) {
+            state.cam3d.yaw = getDefaultYawForCorner(boxOn ? state.boxCorner : 'c12');
+          }
+          const projLbl = state.cam3d.proj === 'iso' ? 'изометрия' : 'перспектива';
+          if (boxOn) {
+            const boxDesc = isPartial
+              ? `инсталляция ${boxA}×${boxB}×${boxH} см`
+              : `короб ${boxA}×${boxB}×${H} см`;
+            $('viewInfo').textContent = `3D-вид (${projLbl}) • ${L}×${W}×${H} см • ${boxDesc}`;
+          } else {
+            $('viewInfo').textContent = `3D-вид (${projLbl}) • комната ${L}×${W}×${H} см`;
+          }
+          render3D();
+        } else if (state.roomView === 'unfold') {
           if (boxOn) {
             const boxDesc = isPartial
               ? `короб-инсталляция ${boxA}×${boxB}×${boxH} см (угол ${boxGeo.attach.cornerName})`
@@ -1882,6 +2031,781 @@
 
       svg.innerHTML = `<defs>${defs}</defs>${body}`;
     }
+
+    // ==================== LIGHTWEIGHT 3D CANVAS ENGINE (0 deps) ====================
+    function syncCanvasVisibility(is3D) {
+      $('scheme').classList.toggle('hidden', is3D);
+      $('view3dWrap').classList.toggle('hidden', !is3D);
+      $('canvasBox').classList.toggle('mode-3d', is3D);
+    }
+
+    function getDefaultYawForCorner(corner) {
+      // Camera angle looking straight into the chosen corner (2 adjacent walls visible)
+      const map = {
+        c12: -0.66,             // ~ -38 deg: Wall 1 + Wall 2
+        c41:  0.66,             // ~ +38 deg: Wall 1 + Wall 4
+        c34:  Math.PI - 0.66,   // ~ +142 deg: Wall 3 + Wall 4
+        c23: -Math.PI + 0.66    // ~ -142 deg: Wall 2 + Wall 3
+      };
+      return map[corner] !== undefined ? map[corner] : -0.66;
+    }
+
+    function buildScene3D({ L, W, H, walls, floorRes, floorOn, boxOn, isPartial, boxA, boxB, boxH, corner, boxGeo, boxFront, boxSide, boxTop }) {
+      const wByNum = Object.fromEntries(walls.map(w => [w.num, w]));
+      const facesWalls = [];
+
+      // Helper: wall boundary in local (u, v) coords (rectangular or L-shaped around partial box)
+      const makeWallClip = (wObj) => {
+        const uw = wObj.W, uh = wObj.H;
+        const boxCut = wObj.res.cutouts.find(c => c.isBox);
+        if (!boxCut) {
+          return [[0, 0], [uw, 0], [uw, uh], [0, uh]];
+        }
+        if (boxCut.x <= 0.05) {
+          // Box on left edge [0..boxCut.w] x [0..boxCut.h]
+          return [[boxCut.w, 0], [uw, 0], [uw, uh], [0, uh], [0, boxCut.h], [boxCut.w, boxCut.h]];
+        }
+        // Box on right edge [boxCut.x..uw] x [0..boxCut.h]
+        return [[0, 0], [boxCut.x, 0], [boxCut.x, boxCut.h], [uw, boxCut.h], [uw, uh], [0, uh]];
+      };
+
+      // Wall 1 (Z = 0, inward normal +Z, u runs +X)
+      const off1 = (boxOn && !isPartial && corner === 'c41') ? boxA : 0;
+      facesWalls.push({
+        id: 'w1', label: 'С1', res: wByNum[1].res, isFloor: false, isBoxFace: false,
+        origin: [off1, 0, 0], uVec: [1, 0, 0], vVec: [0, 1, 0], normal: [0, 0, 1],
+        center: [L / 2, H / 2, 0], clipPoly: makeWallClip(wByNum[1]),
+        badgePos: [L / 2, H + 12, 0], floorBadgePos: [L / 2, 0, -14]
+      });
+
+      // Wall 2 (X = L, inward normal -X, u runs +Z)
+      const off2 = (boxOn && !isPartial && corner === 'c12') ? boxB : 0;
+      facesWalls.push({
+        id: 'w2', label: 'С2', res: wByNum[2].res, isFloor: false, isBoxFace: false,
+        origin: [L, 0, off2], uVec: [0, 0, 1], vVec: [0, 1, 0], normal: [-1, 0, 0],
+        center: [L, H / 2, W / 2], clipPoly: makeWallClip(wByNum[2]),
+        badgePos: [L, H + 12, W / 2], floorBadgePos: [L + 14, 0, W / 2]
+      });
+
+      // Wall 3 (Z = W, inward normal -Z, u runs -X)
+      const off3 = (boxOn && !isPartial && corner === 'c23') ? boxA : 0;
+      facesWalls.push({
+        id: 'w3', label: 'С3', res: wByNum[3].res, isFloor: false, isBoxFace: false,
+        origin: [L - off3, 0, W], uVec: [-1, 0, 0], vVec: [0, 1, 0], normal: [0, 0, -1],
+        center: [L / 2, H / 2, W], clipPoly: makeWallClip(wByNum[3]),
+        badgePos: [L / 2, H + 12, W], floorBadgePos: [L / 2, 0, W + 14]
+      });
+
+      // Wall 4 (X = 0, inward normal +X, u runs -Z)
+      const off4 = (boxOn && !isPartial && corner === 'c34') ? boxB : 0;
+      facesWalls.push({
+        id: 'w4', label: 'С4', res: wByNum[4].res, isFloor: false, isBoxFace: false,
+        origin: [0, 0, W - off4], uVec: [0, 0, -1], vVec: [0, 1, 0], normal: [1, 0, 0],
+        center: [0, H / 2, W / 2], clipPoly: makeWallClip(wByNum[4]),
+        badgePos: [0, H + 12, W / 2], floorBadgePos: [-14, 0, W / 2]
+      });
+
+      // Floor (Y = 0, normal +Y, u = fx in [0..L] -> +X, v = fy in [0..W] -> -Z from Z=W to Z=0)
+      let floorClip = [[0, 0], [L, 0], [L, W], [0, W]];
+      if (boxOn && boxGeo) {
+        const bc = boxGeo.floorCutout;
+        if (corner === 'c41') {
+          floorClip = [[0, 0], [L, 0], [L, W], [bc.w, W], [bc.w, W - bc.h], [0, W - bc.h]];
+        } else if (corner === 'c12') {
+          floorClip = [[0, 0], [L, 0], [L, W - bc.h], [L - bc.w, W - bc.h], [L - bc.w, W], [0, W]];
+        } else if (corner === 'c23') {
+          floorClip = [[0, 0], [L - bc.w, 0], [L - bc.w, bc.h], [L, bc.h], [L, W], [0, W]];
+        } else {
+          floorClip = [[bc.w, 0], [L, 0], [L, W], [0, W], [0, bc.h], [bc.w, bc.h]];
+        }
+      }
+      const floorFace = {
+        id: 'floor', label: 'Пол', res: floorOn ? floorRes : null, isFloor: true, isBoxFace: false,
+        origin: [0, 0, W], uVec: [1, 0, 0], vVec: [0, 0, -1], normal: [0, 1, 0],
+        center: [L / 2, 0, W / 2], clipPoly: floorClip
+      };
+
+      // Plumbing box faces (convex prism [bx0..bx1] x [0..boxH] x [bz0..bz1])
+      const boxFaces = [];
+      let boxBounds = null;
+      if (boxOn && boxFront && boxSide) {
+        const bx0 = (corner === 'c41' || corner === 'c34') ? 0 : (L - boxA);
+        const bx1 = bx0 + boxA;
+        const bz0 = (corner === 'c41' || corner === 'c12') ? 0 : (W - boxB);
+        const bz1 = bz0 + boxB;
+        boxBounds = { x0: bx0, x1: bx1, y0: 0, y1: boxH, z0: bz0, z1: bz1 };
+
+        // 1) Tiled Front (width A) & Side (width B) + cutaway opposite caps
+        if (corner === 'c41') {
+          boxFaces.push({
+            id: 'boxFront', label: 'Фронт', res: boxFront.res, isBoxFace: true,
+            origin: [0, 0, boxB], uVec: [1, 0, 0], vVec: [0, 1, 0], normal: [0, 0, 1],
+            center: [boxA / 2, boxH / 2, boxB], clipPoly: [[0, 0], [boxA, 0], [boxA, boxH], [0, boxH]]
+          });
+          boxFaces.push({
+            id: 'boxSide', label: 'Бок', res: boxSide.res, isBoxFace: true,
+            origin: [boxA, 0, boxB], uVec: [0, 0, -1], vVec: [0, 1, 0], normal: [1, 0, 0],
+            center: [boxA, boxH / 2, boxB / 2], clipPoly: [[0, 0], [boxB, 0], [boxB, boxH], [0, boxH]]
+          });
+          // Architectural cutaway back caps (visible when Wall 1 or Wall 4 is cut away)
+          boxFaces.push({
+            id: 'boxCapZ', isCutCap: true, normal: [0, 0, -1], center: [boxA / 2, boxH / 2, 0],
+            pts3d: [[0, 0, 0], [boxA, 0, 0], [boxA, boxH, 0], [0, boxH, 0]]
+          });
+          boxFaces.push({
+            id: 'boxCapX', isCutCap: true, normal: [-1, 0, 0], center: [0, boxH / 2, boxB / 2],
+            pts3d: [[0, 0, 0], [0, 0, boxB], [0, boxH, boxB], [0, boxH, 0]]
+          });
+        } else if (corner === 'c12') {
+          boxFaces.push({
+            id: 'boxFront', label: 'Фронт', res: boxFront.res, isBoxFace: true,
+            origin: [L - boxA, 0, boxB], uVec: [1, 0, 0], vVec: [0, 1, 0], normal: [0, 0, 1],
+            center: [L - boxA / 2, boxH / 2, boxB], clipPoly: [[0, 0], [boxA, 0], [boxA, boxH], [0, boxH]]
+          });
+          boxFaces.push({
+            id: 'boxSide', label: 'Бок', res: boxSide.res, isBoxFace: true,
+            origin: [L - boxA, 0, 0], uVec: [0, 0, 1], vVec: [0, 1, 0], normal: [-1, 0, 0],
+            center: [L - boxA, boxH / 2, boxB / 2], clipPoly: [[0, 0], [boxB, 0], [boxB, boxH], [0, boxH]]
+          });
+          boxFaces.push({
+            id: 'boxCapZ', isCutCap: true, normal: [0, 0, -1], center: [L - boxA / 2, boxH / 2, 0],
+            pts3d: [[L - boxA, 0, 0], [L, 0, 0], [L, boxH, 0], [L - boxA, boxH, 0]]
+          });
+          boxFaces.push({
+            id: 'boxCapX', isCutCap: true, normal: [1, 0, 0], center: [L, boxH / 2, boxB / 2],
+            pts3d: [[L, 0, 0], [L, 0, boxB], [L, boxH, boxB], [L, boxH, 0]]
+          });
+        } else if (corner === 'c23') {
+          boxFaces.push({
+            id: 'boxFront', label: 'Фронт', res: boxFront.res, isBoxFace: true,
+            origin: [L, 0, W - boxB], uVec: [-1, 0, 0], vVec: [0, 1, 0], normal: [0, 0, -1],
+            center: [L - boxA / 2, boxH / 2, W - boxB], clipPoly: [[0, 0], [boxA, 0], [boxA, boxH], [0, boxH]]
+          });
+          boxFaces.push({
+            id: 'boxSide', label: 'Бок', res: boxSide.res, isBoxFace: true,
+            origin: [L - boxA, 0, W - boxB], uVec: [0, 0, 1], vVec: [0, 1, 0], normal: [-1, 0, 0],
+            center: [L - boxA, boxH / 2, W - boxB / 2], clipPoly: [[0, 0], [boxB, 0], [boxB, boxH], [0, boxH]]
+          });
+          boxFaces.push({
+            id: 'boxCapZ', isCutCap: true, normal: [0, 0, 1], center: [L - boxA / 2, boxH / 2, W],
+            pts3d: [[L - boxA, 0, W], [L, 0, W], [L, boxH, W], [L - boxA, boxH, W]]
+          });
+          boxFaces.push({
+            id: 'boxCapX', isCutCap: true, normal: [1, 0, 0], center: [L, boxH / 2, W - boxB / 2],
+            pts3d: [[L, 0, W - boxB], [L, 0, W], [L, boxH, W], [L, boxH, W - boxB]]
+          });
+        } else {
+          // c34
+          boxFaces.push({
+            id: 'boxFront', label: 'Фронт', res: boxFront.res, isBoxFace: true,
+            origin: [boxA, 0, W - boxB], uVec: [-1, 0, 0], vVec: [0, 1, 0], normal: [0, 0, -1],
+            center: [boxA / 2, boxH / 2, W - boxB], clipPoly: [[0, 0], [boxA, 0], [boxA, boxH], [0, boxH]]
+          });
+          boxFaces.push({
+            id: 'boxSide', label: 'Бок', res: boxSide.res, isBoxFace: true,
+            origin: [boxA, 0, W], uVec: [0, 0, -1], vVec: [0, 1, 0], normal: [1, 0, 0],
+            center: [boxA, boxH / 2, W - boxB / 2], clipPoly: [[0, 0], [boxB, 0], [boxB, boxH], [0, boxH]]
+          });
+          boxFaces.push({
+            id: 'boxCapZ', isCutCap: true, normal: [0, 0, 1], center: [boxA / 2, boxH / 2, W],
+            pts3d: [[0, 0, W], [boxA, 0, W], [boxA, boxH, W], [0, boxH, W]]
+          });
+          boxFaces.push({
+            id: 'boxCapX', isCutCap: true, normal: [-1, 0, 0], center: [0, boxH / 2, W - boxB / 2],
+            pts3d: [[0, 0, W - boxB], [0, 0, W], [0, boxH, W], [0, boxH, W - boxB]]
+          });
+        }
+
+        // 2) Top face: tiled shelf (partial) or architectural cut cap (full-height)
+        if (isPartial && boxTop) {
+          let topOrigin, topU, topV;
+          if (corner === 'c41') {
+            topOrigin = [0, boxH, boxB]; topU = [1, 0, 0]; topV = [0, 0, -1];
+          } else if (corner === 'c12') {
+            topOrigin = [L - boxA, boxH, boxB]; topU = [1, 0, 0]; topV = [0, 0, -1];
+          } else if (corner === 'c23') {
+            topOrigin = [L, boxH, W - boxB]; topU = [-1, 0, 0]; topV = [0, 0, 1];
+          } else {
+            topOrigin = [boxA, boxH, W - boxB]; topU = [-1, 0, 0]; topV = [0, 0, 1];
+          }
+          boxFaces.push({
+            id: 'boxTop', label: 'Полка', res: boxTop.res, isBoxFace: true, isShelf: true,
+            origin: topOrigin, uVec: topU, vVec: topV, normal: [0, 1, 0],
+            center: [(bx0 + bx1) / 2, boxH, (bz0 + bz1) / 2],
+            clipPoly: [[0, 0], [boxA, 0], [boxA, boxB], [0, boxB]]
+          });
+        } else {
+          boxFaces.push({
+            id: 'boxCapTop', isCutCap: true, normal: [0, 1, 0],
+            center: [(bx0 + bx1) / 2, boxH, (bz0 + bz1) / 2],
+            pts3d: [[bx0, boxH, bz0], [bx1, boxH, bz0], [bx1, boxH, bz1], [bx0, boxH, bz1]]
+          });
+        }
+      }
+
+      return { L, W, H, facesWalls, floorFace, boxFaces, boxBounds, boxOn, isPartial };
+    }
+
+    function shadeHex(hex, factor) {
+      const n = parseInt(hex.slice(1), 16);
+      const r = Math.min(255, Math.max(0, Math.round(((n >> 16) & 255) * factor)));
+      const g = Math.min(255, Math.max(0, Math.round(((n >> 8) & 255) * factor)));
+      const b = Math.min(255, Math.max(0, Math.round((n & 255) * factor)));
+      return `rgb(${r},${g},${b})`;
+    }
+
+    function computeFaceShade(normal) {
+      // Soft architectural studio directional light (overhead + slightly angled)
+      const lx = 0.34, ly = 0.86, lz = 0.38;
+      const dot = normal[0] * lx + normal[1] * ly + normal[2] * lz;
+      // Distinct shading per face orientation so 90-deg corners read crisply
+      if (normal[1] > 0.9) return 1.02;
+      return 0.90 + (dot + 1) * 0.055; // range ~ [0.87 .. 1.01]
+    }
+
+    let raf3dId = 0;
+    function scheduleRender3D() {
+      if (raf3dId) return;
+      raf3dId = requestAnimationFrame(() => {
+        raf3dId = 0;
+        render3D();
+      });
+    }
+
+    function render3D() {
+      const sc = state.scene3d;
+      if (!sc || state.mode !== 'room' || state.roomView !== 'view3d') return;
+      const canvas = $('canvas3d');
+      const stage = $('view3dStage');
+      if (!canvas || !stage) return;
+
+      const rect = stage.getBoundingClientRect();
+      const cssW = Math.max(200, Math.round(rect.width));
+      const cssH = Math.max(200, Math.round(rect.height));
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const bufW = Math.round(cssW * dpr);
+      const bufH = Math.round(cssH * dpr);
+      if (canvas.width !== bufW || canvas.height !== bufH) {
+        canvas.width = bufW;
+        canvas.height = bufH;
+      }
+
+      const ctx = canvas.getContext('2d');
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, cssW, cssH);
+
+      const { L, W, H } = sc;
+      const cam = state.cam3d;
+      const tx = L / 2, ty = H * 0.44, tz = W / 2;
+      const diag = Math.hypot(L, W, H);
+      const R = diag * 1.65;
+
+      const cp = Math.cos(cam.pitch), sp = Math.sin(cam.pitch);
+      const sy = Math.sin(cam.yaw), cy = Math.cos(cam.yaw);
+      const cx3 = tx + R * cp * sy;
+      const cy3 = ty + R * sp;
+      const cz3 = tz + R * cp * cy;
+
+      // Camera basis (right-handed lookAt)
+      let fx = tx - cx3, fy = ty - cy3, fz = tz - cz3;
+      const fLen = Math.hypot(fx, fy, fz) || 1;
+      fx /= fLen; fy /= fLen; fz /= fLen;
+
+      // right = normalize(f x worldUp)
+      let rx = -fz, ry = 0, rz = fx;
+      const rLen = Math.hypot(rx, ry, rz) || 1;
+      rx /= rLen; rz /= rLen;
+
+      // up = right x forward
+      const ux = ry * fz - rz * fy;
+      const uy = rz * fx - rx * fz;
+      const uz = rx * fy - ry * fx;
+
+      const minDim = Math.min(cssW, cssH);
+      const isIso = cam.proj === 'iso';
+      const fl = minDim * 1.48 * cam.zoom;
+      const isoScale = (minDim * 0.80 / diag) * cam.zoom;
+      const ox2 = cssW * 0.5;
+      const oy2 = cssH * 0.51;
+
+      const proj = (px, py, pz) => {
+        const dx = px - cx3, dy = py - cy3, dz = pz - cz3;
+        const xCam = dx * rx + dy * ry + dz * rz;
+        const yCam = dx * ux + dy * uy + dz * uz;
+        if (isIso) {
+          return [ox2 + xCam * isoScale, oy2 - yCam * isoScale];
+        }
+        const zCam = Math.max(10, dx * fx + dy * fy + dz * fz);
+        const s = fl / zCam;
+        return [ox2 + xCam * s, oy2 - yCam * s];
+      };
+
+      const isFaceVisible = (normal, center) => {
+        if (isIso) {
+          // View direction toward camera is -f
+          return (normal[0] * (-fx) + normal[1] * (-fy) + normal[2] * (-fz)) > 0.015;
+        }
+        const vx = cx3 - center[0], vy = cy3 - center[1], vz = cz3 - center[2];
+        return (normal[0] * vx + normal[1] * vy + normal[2] * vz) > 0.01;
+      };
+
+      const tracePts2D = (pts2d) => {
+        ctx.beginPath();
+        ctx.moveTo(pts2d[0][0], pts2d[0][1]);
+        for (let i = 1; i < pts2d.length; i++) ctx.lineTo(pts2d[i][0], pts2d[i][1]);
+        ctx.closePath();
+      };
+
+      const localTo3D = (face, u, v) => [
+        face.origin[0] + u * face.uVec[0] + v * face.vVec[0],
+        face.origin[1] + u * face.uVec[1] + v * face.vVec[1],
+        face.origin[2] + u * face.uVec[2] + v * face.vVec[2]
+      ];
+
+      const drawTiledSurface = (face) => {
+        const shade = computeFaceShade(face.normal);
+        const clip2d = face.clipPoly.map(([u, v]) => {
+          const p = localTo3D(face, u, v);
+          return proj(p[0], p[1], p[2]);
+        });
+
+        // Base surface fill (acts as grout background or blank floor slab)
+        ctx.save();
+        tracePts2D(clip2d);
+        ctx.fillStyle = face.res ? shadeHex('#f8fafc', shade) : shadeHex('#eef2f6', shade);
+        ctx.fill();
+        ctx.clip();
+
+        if (face.res) {
+          const fillFull = shadeHex(face.isFloor ? '#d1fae5' : '#dce8ff', shade);
+          const strokeFull = shadeHex(face.isFloor ? '#059669' : '#3b82f6', Math.min(1, shade));
+          const fillCut = shadeHex(face.isFloor ? '#fef08a' : '#fde68a', shade);
+          const strokeCut = shadeHex(face.isFloor ? '#ca8a04' : '#d97706', Math.min(1, shade));
+
+          const ox = face.origin[0], oy = face.origin[1], oz = face.origin[2];
+          const uvx = face.uVec[0], uvy = face.uVec[1], uvz = face.uVec[2];
+          const vvx = face.vVec[0], vvy = face.vVec[1], vvz = face.vVec[2];
+
+          ctx.lineWidth = 0.8;
+          ctx.lineJoin = 'round';
+
+          const tiles = face.res.tiles;
+          for (let i = 0; i < tiles.length; i++) {
+            const t = tiles[i];
+            ctx.beginPath();
+            if (t.kind === 'rect') {
+              const u0 = t.x, v0 = t.y, u1 = t.x + t.w, v1 = t.y + t.h;
+              const p0 = proj(ox + u0 * uvx + v0 * vvx, oy + u0 * uvy + v0 * vvy, oz + u0 * uvz + v0 * vvz);
+              const p1 = proj(ox + u1 * uvx + v0 * vvx, oy + u1 * uvy + v0 * vvy, oz + u1 * uvz + v0 * vvz);
+              const p2 = proj(ox + u1 * uvx + v1 * vvx, oy + u1 * uvy + v1 * vvy, oz + u1 * uvz + v1 * vvz);
+              const p3 = proj(ox + u0 * uvx + v1 * vvx, oy + u0 * uvy + v1 * vvy, oz + u0 * uvz + v1 * vvz);
+              ctx.moveTo(p0[0], p0[1]);
+              ctx.lineTo(p1[0], p1[1]);
+              ctx.lineTo(p2[0], p2[1]);
+              ctx.lineTo(p3[0], p3[1]);
+            } else {
+              const pts = t.pts;
+              for (let k = 0; k < pts.length; k++) {
+                const u = pts[k][0], v = pts[k][1];
+                const p = proj(ox + u * uvx + v * vvx, oy + u * uvy + v * vvy, oz + u * uvz + v * vvz);
+                if (k === 0) ctx.moveTo(p[0], p[1]); else ctx.lineTo(p[0], p[1]);
+              }
+            }
+            ctx.closePath();
+            ctx.fillStyle = t.isCut ? fillCut : fillFull;
+            ctx.fill();
+            ctx.strokeStyle = t.isCut ? strokeCut : strokeFull;
+            ctx.stroke();
+          }
+
+          // Cutouts (doors, windows, bathtub) — skip box cutouts since real 3D box occludes them
+          const cutouts = face.res.cutouts;
+          for (let i = 0; i < cutouts.length; i++) {
+            const c = cutouts[i];
+            if (c.isBox) continue;
+            const u0 = c.x, v0 = c.y, u1 = c.x + c.w, v1 = c.y + c.h;
+            const q0 = proj(ox + u0 * uvx + v0 * vvx, oy + u0 * uvy + v0 * vvy, oz + u0 * uvz + v0 * vvz);
+            const q1 = proj(ox + u1 * uvx + v0 * vvx, oy + u1 * uvy + v0 * vvy, oz + u1 * uvz + v0 * vvz);
+            const q2 = proj(ox + u1 * uvx + v1 * vvx, oy + u1 * uvy + v1 * vvy, oz + u1 * uvz + v1 * vvz);
+            const q3 = proj(ox + u0 * uvx + v1 * vvx, oy + u0 * uvy + v1 * vvy, oz + u0 * uvz + v1 * vvz);
+            ctx.save();
+            ctx.beginPath();
+            ctx.moveTo(q0[0], q0[1]); ctx.lineTo(q1[0], q1[1]); ctx.lineTo(q2[0], q2[1]); ctx.lineTo(q3[0], q3[1]);
+            ctx.closePath();
+            ctx.fillStyle = shadeHex('#e2e8f0', shade);
+            ctx.fill();
+            ctx.setLineDash([4, 3]);
+            ctx.strokeStyle = '#64748b';
+            ctx.lineWidth = 1.25;
+            ctx.stroke();
+            ctx.setLineDash([]);
+
+            // Subtle cross lines for architectural cutout feel
+            ctx.strokeStyle = 'rgba(100, 116, 139, 0.28)';
+            ctx.lineWidth = 0.8;
+            ctx.beginPath();
+            ctx.moveTo(q0[0], q0[1]); ctx.lineTo(q2[0], q2[1]);
+            ctx.moveTo(q1[0], q1[1]); ctx.lineTo(q3[0], q3[1]);
+            ctx.stroke();
+
+            // Label if big enough on screen
+            const spanX = Math.hypot(q1[0] - q0[0], q1[1] - q0[1]);
+            const spanY = Math.hypot(q3[0] - q0[0], q3[1] - q0[1]);
+            if (spanX > 36 && spanY > 18) {
+              const mx = (q0[0] + q1[0] + q2[0] + q3[0]) / 4;
+              const my = (q0[1] + q1[1] + q2[1] + q3[1]) / 4;
+              ctx.font = '600 10.5px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
+              ctx.textAlign = 'center';
+              ctx.textBaseline = 'middle';
+              const txt = `${c.label}`;
+              const twPx = ctx.measureText(txt).width + 8;
+              ctx.fillStyle = 'rgba(255,255,255,0.82)';
+              ctx.fillRect(mx - twPx / 2, my - 8, twPx, 16);
+              ctx.fillStyle = '#334155';
+              ctx.fillText(txt, mx, my + 0.5);
+            }
+            ctx.restore();
+          }
+        }
+        ctx.restore();
+
+        // Crisp surface border
+        tracePts2D(clip2d);
+        ctx.strokeStyle = face.isBoxFace ? '#4f46e5' : '#1e293b';
+        ctx.lineWidth = face.isBoxFace ? 1.85 : 1.5;
+        ctx.lineJoin = 'round';
+        ctx.stroke();
+      };
+
+      const drawCutCap = (face) => {
+        const shade = computeFaceShade(face.normal);
+        const pts2d = face.pts3d.map(p => proj(p[0], p[1], p[2]));
+        ctx.save();
+        tracePts2D(pts2d);
+        ctx.fillStyle = shadeHex('#e2e8f0', shade);
+        ctx.fill();
+        ctx.save();
+        ctx.clip();
+        let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+        for (const [x, y] of pts2d) {
+          if (x < minX) minX = x; if (x > maxX) maxX = x;
+          if (y < minY) minY = y; if (y > maxY) maxY = y;
+        }
+        ctx.strokeStyle = 'rgba(100, 116, 139, 0.22)';
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        const step = 9;
+        for (let d = minX - (maxY - minY); d <= maxX + (maxY - minY); d += step) {
+          ctx.moveTo(d, minY);
+          ctx.lineTo(d + (maxY - minY), maxY);
+        }
+        ctx.stroke();
+        ctx.restore();
+        tracePts2D(pts2d);
+        ctx.strokeStyle = '#64748b';
+        ctx.lineWidth = 1.35;
+        ctx.lineJoin = 'round';
+        ctx.stroke();
+        ctx.restore();
+      };
+
+      // Subtle floor drop shadow under the room footprint
+      ctx.save();
+      const shadowPts = [[0, 0, 0], [L, 0, 0], [L, 0, W], [0, 0, W]].map(p => proj(p[0], p[1], p[2]));
+      ctx.shadowColor = 'rgba(15, 23, 42, 0.12)';
+      ctx.shadowBlur = 18;
+      ctx.shadowOffsetY = 6;
+      tracePts2D(shadowPts);
+      ctx.fillStyle = 'rgba(148, 163, 184, 0.14)';
+      ctx.fill();
+      ctx.restore();
+
+      // LAYER 1: Floor + Visible Back Walls (exact non-overlapping inner shell)
+      if (isFaceVisible(sc.floorFace.normal, sc.floorFace.center)) {
+        drawTiledSurface(sc.floorFace);
+      }
+
+      const visibleWalls = [];
+      const hiddenWalls = [];
+      for (const wf of sc.facesWalls) {
+        if (isFaceVisible(wf.normal, wf.center)) {
+          visibleWalls.push(wf);
+          drawTiledSurface(wf);
+        } else {
+          hiddenWalls.push(wf);
+        }
+      }
+
+      // LAYER 2: Plumbing Box (convex prism strictly inside room => always in front of floor & back walls)
+      for (const bf of sc.boxFaces) {
+        if (!isFaceVisible(bf.normal, bf.center)) continue;
+        if (bf.isCutCap) {
+          drawCutCap(bf);
+        } else {
+          drawTiledSurface(bf);
+        }
+      }
+
+      // Optional architectural wireframe of ONLY the cutaway hidden walls
+      if (cam.wire) {
+        const hiddenIds = new Set(hiddenWalls.map(w => w.id));
+        const cornersBot = [[0, 0, 0], [L, 0, 0], [L, 0, W], [0, 0, W]].map(p => proj(p[0], p[1], p[2]));
+        const cornersTop = [[0, H, 0], [L, H, 0], [L, H, W], [0, H, W]].map(p => proj(p[0], p[1], p[2]));
+        // Top edges: 0->1 is w1, 1->2 is w2, 2->3 is w3, 3->0 is w4
+        const wallByEdge = ['w1', 'w2', 'w3', 'w4'];
+        // Vertical corner posts: corner i touches wallByEdge[(i+3)%4] and wallByEdge[i]
+        ctx.save();
+        ctx.strokeStyle = 'rgba(100, 116, 139, 0.26)';
+        ctx.lineWidth = 1.05;
+        ctx.setLineDash([5, 4]);
+        ctx.beginPath();
+        for (let i = 0; i < 4; i++) {
+          const j = (i + 1) % 4;
+          if (hiddenIds.has(wallByEdge[i])) {
+            ctx.moveTo(cornersTop[i][0], cornersTop[i][1]);
+            ctx.lineTo(cornersTop[j][0], cornersTop[j][1]);
+          }
+          // Draw vertical post only if BOTH walls meeting at corner i are hidden
+          if (hiddenIds.has(wallByEdge[(i + 3) % 4]) && hiddenIds.has(wallByEdge[i])) {
+            ctx.moveTo(cornersBot[i][0], cornersBot[i][1]);
+            ctx.lineTo(cornersTop[i][0], cornersTop[i][1]);
+          }
+        }
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      // Floating Wall Badges (С1..С4) for instant orientation while rotating
+      const drawPill = (x, y, text, active) => {
+        ctx.save();
+        ctx.font = active
+          ? '700 11px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif'
+          : '600 10px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
+        const w = ctx.measureText(text).width + 12;
+        const h = active ? 20 : 18;
+        const r = 6;
+        const x0 = x - w / 2, y0 = y - h / 2;
+        ctx.beginPath();
+        ctx.moveTo(x0 + r, y0);
+        ctx.lineTo(x0 + w - r, y0);
+        ctx.quadraticCurveTo(x0 + w, y0, x0 + w, y0 + r);
+        ctx.lineTo(x0 + w, y0 + h - r);
+        ctx.quadraticCurveTo(x0 + w, y0 + h, x0 + w - r, y0 + h);
+        ctx.lineTo(x0 + r, y0 + h);
+        ctx.quadraticCurveTo(x0, y0 + h, x0, y0 + h - r);
+        ctx.lineTo(x0, y0 + r);
+        ctx.quadraticCurveTo(x0, y0, x0 + r, y0);
+        ctx.closePath();
+        ctx.fillStyle = active ? 'rgba(255, 255, 255, 0.94)' : 'rgba(248, 250, 252, 0.78)';
+        ctx.fill();
+        ctx.strokeStyle = active ? 'rgba(30, 41, 59, 0.35)' : 'rgba(148, 163, 184, 0.45)';
+        ctx.lineWidth = 1;
+        ctx.stroke();
+        ctx.fillStyle = active ? '#0f172a' : '#64748b';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(text, x, y + 0.5);
+        ctx.restore();
+      };
+
+      for (const wf of visibleWalls) {
+        const bp = proj(wf.badgePos[0], wf.badgePos[1], wf.badgePos[2]);
+        drawPill(bp[0], bp[1], wf.label, true);
+      }
+      if (cam.wire) {
+        for (const wf of hiddenWalls) {
+          const bp = proj(wf.floorBadgePos[0], wf.floorBadgePos[1], wf.floorBadgePos[2]);
+          drawPill(bp[0], bp[1], wf.label, false);
+        }
+      }
+
+      // Subtle plumbing box badge anchored above the box's wall-corner so tiled shelf stays unobstructed
+      if (sc.boxOn && sc.boxBounds) {
+        const b = sc.boxBounds;
+        const bxAnchor = b.x0 === 0 ? b.x0 + (b.x1 - b.x0) * 0.28 : b.x1 - (b.x1 - b.x0) * 0.28;
+        const bzAnchor = b.z0 === 0 ? b.z0 + (b.z1 - b.z0) * 0.28 : b.z1 - (b.z1 - b.z0) * 0.28;
+        const bp = proj(bxAnchor, b.y1 + (sc.isPartial ? 18 : 11), bzAnchor);
+        ctx.save();
+        ctx.font = '700 10.5px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
+        const txt = sc.isPartial ? 'Инсталляция' : 'Короб';
+        const w = ctx.measureText(txt).width + 12;
+        const h = 19;
+        ctx.fillStyle = 'rgba(238, 242, 255, 0.94)';
+        ctx.strokeStyle = '#6366f1';
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.roundRect ? ctx.roundRect(bp[0] - w / 2, bp[1] - h / 2, w, h, 5) : ctx.rect(bp[0] - w / 2, bp[1] - h / 2, w, h);
+        ctx.fill();
+        ctx.stroke();
+        ctx.fillStyle = '#3730a3';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(txt, bp[0], bp[1] + 0.5);
+        ctx.restore();
+      }
+    }
+
+    // Smooth camera tween for toolbar presets
+    let camAnimId = 0;
+    function animateCameraTo(targetYaw, targetPitch, targetZoom) {
+      if (camAnimId) cancelAnimationFrame(camAnimId);
+      const startYaw = state.cam3d.yaw;
+      const startPitch = state.cam3d.pitch;
+      const startZoom = state.cam3d.zoom;
+      const dur = 240;
+      const t0 = performance.now();
+      const step = (now) => {
+        const p = Math.min(1, (now - t0) / dur);
+        const e = 1 - Math.pow(1 - p, 3);
+        state.cam3d.yaw = startYaw + (targetYaw - startYaw) * e;
+        state.cam3d.pitch = startPitch + (targetPitch - startPitch) * e;
+        state.cam3d.zoom = startZoom + (targetZoom - startZoom) * e;
+        render3D();
+        if (p < 1) {
+          camAnimId = requestAnimationFrame(step);
+        } else {
+          camAnimId = 0;
+        }
+      };
+      camAnimId = requestAnimationFrame(step);
+    }
+
+    function setup3DControls() {
+      const canvas = $('canvas3d');
+      if (!canvas) return;
+
+      let dragging = false;
+      let lastX = 0, lastY = 0;
+      let pinchDist = 0;
+      const activePointers = new Map();
+
+      const stopAnim = () => {
+        if (camAnimId) { cancelAnimationFrame(camAnimId); camAnimId = 0; }
+      };
+
+      canvas.addEventListener('pointerdown', e => {
+        stopAnim();
+        canvas.setPointerCapture(e.pointerId);
+        activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+        if (activePointers.size === 1) {
+          dragging = true;
+          lastX = e.clientX;
+          lastY = e.clientY;
+          canvas.classList.add('dragging');
+        } else if (activePointers.size === 2) {
+          dragging = false;
+          const pts = [...activePointers.values()];
+          pinchDist = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
+        }
+      });
+
+      canvas.addEventListener('pointermove', e => {
+        if (!activePointers.has(e.pointerId)) return;
+        activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+
+        if (activePointers.size === 2) {
+          const pts = [...activePointers.values()];
+          const dist = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
+          if (pinchDist > 10 && dist > 10) {
+            state.cam3d.zoom = Math.max(0.55, Math.min(2.4, state.cam3d.zoom * (dist / pinchDist)));
+            pinchDist = dist;
+            scheduleRender3D();
+          }
+          return;
+        }
+
+        if (!dragging) return;
+        const dx = e.clientX - lastX;
+        const dy = e.clientY - lastY;
+        lastX = e.clientX;
+        lastY = e.clientY;
+        state.cam3d.userMoved = true;
+        state.cam3d.yaw -= dx * 0.0095;
+        state.cam3d.pitch = Math.max(0.12, Math.min(1.42, state.cam3d.pitch + dy * 0.0085));
+        scheduleRender3D();
+      });
+
+      const endPointer = e => {
+        activePointers.delete(e.pointerId);
+        if (activePointers.size < 2) pinchDist = 0;
+        if (activePointers.size === 1) {
+          const only = [...activePointers.values()][0];
+          dragging = true;
+          lastX = only.x;
+          lastY = only.y;
+        } else if (activePointers.size === 0) {
+          dragging = false;
+          canvas.classList.remove('dragging');
+        }
+      };
+      canvas.addEventListener('pointerup', endPointer);
+      canvas.addEventListener('pointercancel', endPointer);
+
+      canvas.addEventListener('wheel', e => {
+        e.preventDefault();
+        stopAnim();
+        const factor = e.deltaY > 0 ? 0.92 : 1.09;
+        state.cam3d.zoom = Math.max(0.55, Math.min(2.4, state.cam3d.zoom * factor));
+        scheduleRender3D();
+      }, { passive: false });
+
+      // Toolbar buttons
+      const syncProjBtns = () => {
+        $('v3dPersp').classList.toggle('active', state.cam3d.proj === 'persp');
+        $('v3dIso').classList.toggle('active', state.cam3d.proj === 'iso');
+      };
+      $('v3dPersp').addEventListener('click', () => {
+        state.cam3d.proj = 'persp';
+        syncProjBtns();
+        recalc();
+      });
+      $('v3dIso').addEventListener('click', () => {
+        state.cam3d.proj = 'iso';
+        syncProjBtns();
+        recalc();
+      });
+      $('v3dRotL').addEventListener('click', () => {
+        state.cam3d.userMoved = true;
+        animateCameraTo(state.cam3d.yaw - Math.PI / 2, state.cam3d.pitch, state.cam3d.zoom);
+      });
+      $('v3dRotR').addEventListener('click', () => {
+        state.cam3d.userMoved = true;
+        animateCameraTo(state.cam3d.yaw + Math.PI / 2, state.cam3d.pitch, state.cam3d.zoom);
+      });
+      $('v3dTop').addEventListener('click', () => {
+        state.cam3d.userMoved = true;
+        animateCameraTo(state.cam3d.yaw, 1.32, state.cam3d.zoom);
+      });
+      $('v3dReset').addEventListener('click', () => {
+        state.cam3d.userMoved = false;
+        const boxOn = $('enableBox').checked;
+        const targetYaw = getDefaultYawForCorner(boxOn ? state.boxCorner : 'c12');
+        animateCameraTo(targetYaw, 0.48, 1.0);
+      });
+      $('v3dWire').addEventListener('click', () => {
+        state.cam3d.wire = !state.cam3d.wire;
+        $('v3dWire').classList.toggle('active', state.cam3d.wire);
+        render3D();
+      });
+      $('v3dZoomIn').addEventListener('click', () => {
+        animateCameraTo(state.cam3d.yaw, state.cam3d.pitch, Math.min(2.4, state.cam3d.zoom * 1.2));
+      });
+      $('v3dZoomOut').addEventListener('click', () => {
+        animateCameraTo(state.cam3d.yaw, state.cam3d.pitch, Math.max(0.55, state.cam3d.zoom / 1.2));
+      });
+
+      if (typeof ResizeObserver !== 'undefined') {
+        new ResizeObserver(() => {
+          if (state.mode === 'room' && state.roomView === 'view3d') scheduleRender3D();
+        }).observe($('view3dStage'));
+      } else {
+        window.addEventListener('resize', () => {
+          if (state.mode === 'room' && state.roomView === 'view3d') scheduleRender3D();
+        });
+      }
+    }
+
+    setup3DControls();
 
     // Init
     recalc();
