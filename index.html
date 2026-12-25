@@ -3,22 +3,31 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Калькулятор раскладки плитки</title>
+  <title>Калькулятор раскладки плитки — одна стена и вся комната</title>
   <style>
     :root {
-      --bg: #f5f6f8;
+      --bg: #f4f6f9;
       --card: #ffffff;
       --text: #181a1f;
       --muted: #646b78;
       --border: #dfe3ea;
       --accent: #2563eb;
+      --accent-hover: #1d4ed8;
       --accent-soft: #eff6ff;
       --tile-full: #dce8ff;
       --tile-full-stroke: #3b82f6;
       --tile-cut: #fde68a;
       --tile-cut-stroke: #d97706;
+      --tile-floor-full: #d1fae5;
+      --tile-floor-stroke: #059669;
+      --tile-floor-cut: #fef08a;
+      --tile-floor-cut-stroke: #ca8a04;
+      --cutout-fill: #e2e8f0;
+      --cutout-stroke: #64748b;
       --warn-bg: #fef3c7;
       --warn-text: #92400e;
+      --danger: #dc2626;
+      --danger-soft: #fef2f2;
     }
 
     * { box-sizing: border-box; }
@@ -32,35 +41,67 @@
     }
 
     .wrap {
-      max-width: 1120px;
+      max-width: 1200px;
       margin: 0 auto;
-      padding: 20px;
+      padding: 18px 16px 36px;
     }
 
     header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
       margin-bottom: 18px;
     }
 
-    header h1 {
-      margin: 0 0 4px;
-      font-size: 22px;
+    .title-block h1 {
+      margin: 0 0 2px;
+      font-size: 23px;
       font-weight: 700;
+      letter-spacing: -0.02em;
     }
 
-    header p {
+    .title-block p {
       margin: 0;
       color: var(--muted);
-      font-size: 14px;
+      font-size: 13.5px;
+    }
+
+    .mode-switch {
+      display: inline-flex;
+      background: #e5e9f0;
+      padding: 4px;
+      border-radius: 10px;
+      gap: 4px;
+    }
+
+    .mode-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 13.5px;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .mode-btn.active {
+      background: var(--card);
+      color: var(--text);
+      box-shadow: 0 1px 3px rgba(0,0,0,0.08);
     }
 
     .grid {
       display: grid;
-      grid-template-columns: 340px 1fr;
-      gap: 20px;
+      grid-template-columns: 350px 1fr;
+      gap: 18px;
       align-items: start;
     }
 
-    @media (max-width: 860px) {
+    @media (max-width: 900px) {
       .grid { grid-template-columns: 1fr; }
     }
 
@@ -68,268 +109,537 @@
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 18px;
+      padding: 16px;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.03);
     }
 
     .section-title {
       font-size: 12px;
       font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.05em;
+      letter-spacing: 0.04em;
       color: var(--muted);
-      margin: 16px 0 10px;
+      margin: 14px 0 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
     }
 
     .section-title:first-child { margin-top: 0; }
 
-    .row-2 {
+    .row2 {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 10px;
     }
 
+    .row3 {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 8px;
+    }
+
+    .field {
+      margin-bottom: 10px;
+    }
+
     label {
       display: block;
-      font-size: 13px;
-      color: var(--muted);
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--text);
       margin-bottom: 4px;
     }
 
     input[type="number"], select {
       width: 100%;
-      padding: 8px 10px;
+      padding: 7px 9px;
       border: 1px solid var(--border);
       border-radius: 8px;
       font-size: 14px;
-      color: var(--text);
       background: #fff;
+      color: var(--text);
       outline: none;
     }
 
     input[type="number"]:focus, select:focus {
       border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
     }
 
-    .field { margin-bottom: 10px; }
+    .checkbox-label {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
+      cursor: pointer;
+      user-select: none;
+    }
 
-    .presets {
+    .checkbox-label input {
+      width: 16px;
+      height: 16px;
+      accent-color: var(--accent);
+      margin: 0;
+    }
+
+    .divider {
+      height: 1px;
+      background: var(--border);
+      margin: 12px 0;
+    }
+
+    .cutout-actions {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    .btn-small {
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 9px;
+      border-radius: 7px;
+      cursor: pointer;
+    }
+
+    .btn-small:hover {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .cutout-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .cutout-item {
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 9px;
+      background: #fafbfc;
+    }
+
+    .cutout-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 7px;
+      gap: 6px;
+    }
+
+    .cutout-head strong {
+      font-size: 12.5px;
+    }
+
+    .btn-del {
+      border: none;
+      background: var(--danger-soft);
+      color: var(--danger);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 3px 7px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .cutout-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+    }
+
+    .cutout-grid label {
+      font-size: 11px;
+      color: var(--muted);
+      margin-bottom: 2px;
+    }
+
+    .cutout-grid input, .cutout-grid select {
+      padding: 5px 7px;
+      font-size: 12.5px;
+    }
+
+    .card, .right-col, .stat { min-width: 0; }
+
+    .right-col {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+
+    @media (max-width: 720px) {
+      .stats { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    .stat {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 11px 13px;
+    }
+
+    .stat.highlight {
+      border-color: #bfdbfe;
+      background: #f8fbff;
+    }
+
+    .stat .k {
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-bottom: 3px;
+    }
+
+    .stat .v {
+      font-size: 19px;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+
+    .stat .sub {
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .view-tabs {
       display: flex;
       flex-wrap: wrap;
       gap: 6px;
       margin-bottom: 12px;
     }
 
-    .preset-btn {
+    .view-tab {
       border: 1px solid var(--border);
-      background: var(--bg);
-      color: var(--text);
-      border-radius: 6px;
-      padding: 4px 8px;
-      font-size: 12px;
+      background: #f8fafc;
+      color: var(--muted);
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 6px 11px;
+      border-radius: 8px;
       cursor: pointer;
     }
 
-    .preset-btn:hover {
+    .view-tab.active {
+      background: var(--accent);
       border-color: var(--accent);
-      background: var(--accent-soft);
-    }
-
-    .stats {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
-      gap: 10px;
-      margin-bottom: 16px;
-    }
-
-    .stat {
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 10px 12px;
-    }
-
-    .stat .k {
-      font-size: 12px;
-      color: var(--muted);
-    }
-
-    .stat .v {
-      font-size: 20px;
-      font-weight: 700;
-      margin-top: 2px;
-    }
-
-    .stat .sub {
-      font-size: 11px;
-      color: var(--muted);
-      margin-top: 2px;
-    }
-
-    .warn {
-      display: none;
-      background: var(--warn-bg);
-      color: var(--warn-text);
-      border-radius: 8px;
-      padding: 10px 12px;
-      font-size: 13px;
-      margin-bottom: 14px;
+      color: #fff;
     }
 
     .canvas-box {
-      background: #fafbfc;
-      border: 1px solid var(--border);
+      background: #fbfcfe;
+      border: 1px dashed var(--border);
       border-radius: 10px;
-      padding: 16px;
+      padding: 12px;
       display: flex;
       flex-direction: column;
       align-items: center;
+      justify-content: center;
+      min-height: 360px;
+      overflow-x: auto;
     }
 
-    svg {
+    svg#scheme {
       width: 100%;
-      max-height: 520px;
-      height: auto;
+      max-height: 480px;
       display: block;
     }
 
     .legend {
       display: flex;
-      gap: 16px;
-      margin-top: 12px;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 10px;
       font-size: 12px;
       color: var(--muted);
-      flex-wrap: wrap;
-      justify-content: center;
+      width: 100%;
+      justify-content: space-between;
+      align-items: center;
     }
 
-    .legend span {
+    .legend-items {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .legend-item {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
     }
 
     .swatch {
-      width: 14px;
-      height: 14px;
+      width: 13px;
+      height: 13px;
       border-radius: 3px;
       display: inline-block;
     }
+
+    .warnings {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .warn {
+      background: var(--warn-bg);
+      color: var(--warn-text);
+      border-radius: 9px;
+      padding: 9px 12px;
+      font-size: 12.5px;
+      font-weight: 500;
+    }
+
+    .breakdown {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+
+    .breakdown th, .breakdown td {
+      text-align: left;
+      padding: 7px 8px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .breakdown th {
+      font-size: 11.5px;
+      color: var(--muted);
+      font-weight: 600;
+      text-transform: uppercase;
+    }
+
+    .breakdown tr:last-child td {
+      border-bottom: none;
+      font-weight: 700;
+    }
+
+    .hidden { display: none !important; }
   </style>
 </head>
 <body>
   <div class="wrap">
     <header>
-      <h1>Калькулятор раскладки плитки</h1>
-      <p>Точный расчёт целых, подрезанных плиток и визуальная схема укладки</p>
+      <div class="title-block">
+        <h1>Калькулятор раскладки плитки</h1>
+        <p>Точный расчёт целых плиток, подрезок, упаковок и визуальная схема</p>
+      </div>
+      <div class="mode-switch" role="tablist">
+        <button class="mode-btn active" id="btnModeSingle" type="button">Одна поверхность</button>
+        <button class="mode-btn" id="btnModeRoom" type="button">Вся комната (4 стены + пол)</button>
+      </div>
     </header>
 
     <div class="grid">
+      <!-- LEFT PANEL: INPUTS -->
       <div class="card">
-        <div class="section-title">Поверхность (см)</div>
-        <div class="row-2">
-          <div class="field">
-            <label for="roomW">Ширина</label>
-            <input id="roomW" type="number" min="10" max="5000" step="1" value="240">
-          </div>
-          <div class="field">
-            <label for="roomH">Длина / Высота</label>
-            <input id="roomH" type="number" min="10" max="5000" step="1" value="180">
-          </div>
-        </div>
-
-        <div class="section-title">Плитка (см)</div>
-        <div class="presets">
-          <button class="preset-btn" data-w="30" data-h="30">30×30</button>
-          <button class="preset-btn" data-w="60" data-h="30">60×30</button>
-          <button class="preset-btn" data-w="60" data-h="60">60×60</button>
-          <button class="preset-btn" data-w="20" data-h="60">20×60</button>
-          <button class="preset-btn" data-w="120" data-h="60">120×60</button>
-        </div>
-        <div class="row-2">
-          <div class="field">
-            <label for="tileW">Ширина плитки</label>
-            <input id="tileW" type="number" min="2" max="300" step="0.5" value="60">
-          </div>
-          <div class="field">
-            <label for="tileH">Высота плитки</label>
-            <input id="tileH" type="number" min="2" max="300" step="0.5" value="30">
+        <!-- SINGLE SURFACE DIMENSIONS -->
+        <div id="panelSingleDims">
+          <div class="section-title">Поверхность (см)</div>
+          <div class="row2">
+            <div class="field">
+              <label for="sWidth">Ширина</label>
+              <input id="sWidth" type="number" min="20" max="2000" step="1" value="260">
+            </div>
+            <div class="field">
+              <label for="sHeight">Высота / Длина</label>
+              <input id="sHeight" type="number" min="20" max="2000" step="1" value="250">
+            </div>
           </div>
         </div>
 
-        <div class="section-title">Укладка</div>
-        <div class="row-2">
+        <!-- ROOM DIMENSIONS -->
+        <div id="panelRoomDims" class="hidden">
+          <div class="section-title">Габариты комнаты (см)</div>
+          <div class="row3">
+            <div class="field">
+              <label for="rLen">Длина (С1/С3)</label>
+              <input id="rLen" type="number" min="50" max="1500" step="1" value="220">
+            </div>
+            <div class="field">
+              <label for="rWid">Ширина (С2/С4)</label>
+              <input id="rWid" type="number" min="50" max="1500" step="1" value="170">
+            </div>
+            <div class="field">
+              <label for="rHei">Высота</label>
+              <input id="rHei" type="number" min="50" max="500" step="1" value="250">
+            </div>
+          </div>
+        </div>
+
+        <!-- WALL / MAIN TILE SETTINGS -->
+        <div class="section-title" id="mainTileTitle">Плитка (см) и раскладка</div>
+        <div class="row3">
+          <div class="field">
+            <label for="tWidth">Ширина</label>
+            <input id="tWidth" type="number" min="2" max="300" step="0.5" value="60">
+          </div>
+          <div class="field">
+            <label for="tHeight">Высота</label>
+            <input id="tHeight" type="number" min="2" max="300" step="0.5" value="30">
+          </div>
           <div class="field">
             <label for="grout">Шов (мм)</label>
             <input id="grout" type="number" min="0" max="20" step="0.5" value="2">
           </div>
+        </div>
+
+        <div class="row2">
+          <div class="field">
+            <label for="pattern">Схема укладки</label>
+            <select id="pattern">
+              <option value="straight">Прямая</option>
+              <option value="brick50">Разбежка 1/2</option>
+              <option value="brick33">Разбежка 1/3</option>
+              <option value="diag">Диагональ 45°</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="align">Выравнивание</label>
+            <select id="align">
+              <option value="center">От центра</option>
+              <option value="bl">От левого низа</option>
+              <option value="tl">От левого верха</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="row3">
           <div class="field">
             <label for="reserve">Запас (%)</label>
             <input id="reserve" type="number" min="0" max="50" step="1" value="10">
           </div>
-        </div>
-
-        <div class="field">
-          <label for="pattern">Способ укладки</label>
-          <select id="pattern">
-            <option value="straight">Прямая (шов в шов)</option>
-            <option value="half">В разбежку (1/2)</option>
-            <option value="third">В разбежку (1/3)</option>
-            <option value="diag">Диагональная (45°)</option>
-          </select>
-        </div>
-
-        <div class="field">
-          <label for="align">Выравнивание сетки</label>
-          <select id="align">
-            <option value="center">От центра (симметрично)</option>
-            <option value="corner">От левого верхнего угла</option>
-          </select>
-        </div>
-
-        <div class="section-title">Упаковка (необязательно)</div>
-        <div class="row-2">
           <div class="field">
-            <label for="perPack">Штук в упаковке</label>
-            <input id="perPack" type="number" min="1" max="500" step="1" value="6">
+            <label for="perPack">Шт. в упак.</label>
+            <input id="perPack" type="number" min="1" max="200" step="1" value="6">
           </div>
           <div class="field">
-            <label for="priceSqm">Цена за м²</label>
-            <input id="priceSqm" type="number" min="0" step="10" value="0" placeholder="0">
+            <label for="packPrice">Цена упак.</label>
+            <input id="packPrice" type="number" min="0" max="1000000" step="10" value="1800">
           </div>
+        </div>
+
+        <!-- FLOOR SETTINGS (ROOM MODE ONLY) -->
+        <div id="panelFloor" class="hidden">
+          <div class="divider"></div>
+          <div class="section-title">
+            <label class="checkbox-label">
+              <input id="enableFloor" type="checkbox" checked>
+              Плитка на пол
+            </label>
+          </div>
+          <div id="floorFields">
+            <div class="row3">
+              <div class="field">
+                <label for="ftWidth">Ширина</label>
+                <input id="ftWidth" type="number" min="2" max="300" step="0.5" value="45">
+              </div>
+              <div class="field">
+                <label for="ftHeight">Длина</label>
+                <input id="ftHeight" type="number" min="2" max="300" step="0.5" value="45">
+              </div>
+              <div class="field">
+                <label for="fGrout">Шов (мм)</label>
+                <input id="fGrout" type="number" min="0" max="20" step="0.5" value="2">
+              </div>
+            </div>
+            <div class="row2">
+              <div class="field">
+                <label for="fPattern">Схема пола</label>
+                <select id="fPattern">
+                  <option value="straight">Прямая</option>
+                  <option value="brick50">Разбежка 1/2</option>
+                  <option value="diag">Диагональ 45°</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="fAlign">Выравнивание</label>
+                <select id="fAlign">
+                  <option value="center">От центра</option>
+                  <option value="bl">От угла</option>
+                </select>
+              </div>
+            </div>
+            <div class="row3">
+              <div class="field">
+                <label for="fReserve">Запас (%)</label>
+                <input id="fReserve" type="number" min="0" max="50" step="1" value="10">
+              </div>
+              <div class="field">
+                <label for="fPerPack">Шт. в упак.</label>
+                <input id="fPerPack" type="number" min="1" max="200" step="1" value="8">
+              </div>
+              <div class="field">
+                <label for="fPackPrice">Цена упак.</label>
+                <input id="fPackPrice" type="number" min="0" max="1000000" step="10" value="2100">
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- CUTOUTS (ROOM MODE ONLY) -->
+        <div id="panelCutouts" class="hidden">
+          <div class="divider"></div>
+          <div class="section-title">Вырезы на стенах (дверь, окно, ванна)</div>
+          <div class="cutout-actions">
+            <button class="btn-small" type="button" onclick="addCutout('door')">+ Дверь</button>
+            <button class="btn-small" type="button" onclick="addCutout('window')">+ Окно</button>
+            <button class="btn-small" type="button" onclick="addCutout('bath')">+ Ванна / экран</button>
+          </div>
+          <div class="cutout-list" id="cutoutList"></div>
         </div>
       </div>
 
-      <div class="card">
-        <div class="stats">
-          <div class="stat">
-            <div class="k">Площадь</div>
-            <div class="v" id="outArea">—</div>
-            <div class="sub">поверхности</div>
+      <!-- RIGHT PANEL: RESULTS + SVG -->
+      <div class="right-col">
+        <div class="stats" id="statsGrid"></div>
+
+        <div class="warnings" id="warningsBox"></div>
+
+        <div class="card">
+          <div class="view-tabs hidden" id="viewTabs">
+            <button class="view-tab active" data-view="unfold" type="button">Развёртка (4 стены)</button>
+            <button class="view-tab" data-view="w1" type="button">Стена 1</button>
+            <button class="view-tab" data-view="w2" type="button">Стена 2</button>
+            <button class="view-tab" data-view="w3" type="button">Стена 3</button>
+            <button class="view-tab" data-view="w4" type="button">Стена 4</button>
+            <button class="view-tab" data-view="floor" type="button" id="tabFloor">Пол</button>
           </div>
-          <div class="stat">
-            <div class="k">Всего плиток</div>
-            <div class="v" id="outTotal">—</div>
-            <div class="sub" id="outBreakdown">—</div>
+
+          <div class="canvas-box">
+            <svg id="scheme" xmlns="http://www.w3.org/2000/svg"></svg>
           </div>
-          <div class="stat">
-            <div class="k">С запасом</div>
-            <div class="v" id="outWithReserve">—</div>
-            <div class="sub" id="outPacks">—</div>
-          </div>
-          <div class="stat" id="costBox" style="display:none;">
-            <div class="k">Ориентир. цена</div>
-            <div class="v" id="outCost">—</div>
-            <div class="sub">с учётом запаса</div>
+
+          <div class="legend">
+            <div class="legend-items">
+              <span class="legend-item"><span class="swatch" style="background:var(--tile-full);border:1px solid var(--tile-full-stroke)"></span>Целая (стена)</span>
+              <span class="legend-item"><span class="swatch" style="background:var(--tile-cut);border:1px solid var(--tile-cut-stroke)"></span>Подрезка</span>
+              <span class="legend-item room-only hidden"><span class="swatch" style="background:var(--tile-floor-full);border:1px solid var(--tile-floor-stroke)"></span>Пол (целая)</span>
+              <span class="legend-item room-only hidden"><span class="swatch" style="background:var(--cutout-fill);border:1px dashed var(--cutout-stroke)"></span>Вырез (дверь/окно/ванна)</span>
+            </div>
+            <span id="viewInfo" style="font-weight:500;"></span>
           </div>
         </div>
 
-        <div class="warn" id="warnBox"></div>
-
-        <div class="canvas-box">
-          <svg id="svg" viewBox="0 0 800 600" xmlns="http://www.w3.org/2000/svg"></svg>
-          <div class="legend">
-            <span><i class="swatch" style="background:var(--tile-full);border:1px solid var(--tile-full-stroke)"></i> Целая плитка</span>
-            <span><i class="swatch" style="background:var(--tile-cut);border:1px solid var(--tile-cut-stroke)"></i> Подрезка</span>
+        <div class="card hidden" id="breakdownCard">
+          <div class="section-title" style="margin-top:0;">Детализация по поверхностям</div>
+          <div style="overflow-x:auto;">
+            <table class="breakdown" id="breakdownTable"></table>
           </div>
         </div>
       </div>
@@ -337,258 +647,506 @@
   </div>
 
   <script>
-    const els = {
-      roomW: document.getElementById('roomW'),
-      roomH: document.getElementById('roomH'),
-      tileW: document.getElementById('tileW'),
-      tileH: document.getElementById('tileH'),
-      grout: document.getElementById('grout'),
-      reserve: document.getElementById('reserve'),
-      pattern: document.getElementById('pattern'),
-      align: document.getElementById('align'),
-      perPack: document.getElementById('perPack'),
-      priceSqm: document.getElementById('priceSqm'),
-      outArea: document.getElementById('outArea'),
-      outTotal: document.getElementById('outTotal'),
-      outBreakdown: document.getElementById('outBreakdown'),
-      outWithReserve: document.getElementById('outWithReserve'),
-      outPacks: document.getElementById('outPacks'),
-      costBox: document.getElementById('costBox'),
-      outCost: document.getElementById('outCost'),
-      warnBox: document.getElementById('warnBox'),
-      svg: document.getElementById('svg')
+    const state = {
+      mode: 'single', // 'single' | 'room'
+      roomView: 'unfold', // 'unfold' | 'w1' | 'w2' | 'w3' | 'w4' | 'floor'
+      cutouts: [
+        { id: 1, type: 'door', label: 'Дверь', wall: 1, w: 70, h: 200, x: 25, y: 0 },
+        { id: 2, type: 'bath', label: 'Ванна', wall: 3, w: 170, h: 60, x: 25, y: 0 }
+      ],
+      nextCutoutId: 3
     };
 
-    document.querySelectorAll('.preset-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        els.tileW.value = btn.dataset.w;
-        els.tileH.value = btn.dataset.h;
-        calc();
-      });
-    });
+    const $ = id => document.getElementById(id);
+    const num = (id, fallback = 0) => {
+      const v = parseFloat($(id).value);
+      return Number.isFinite(v) && v >= 0 ? v : fallback;
+    };
 
-    Object.values(els).forEach(el => {
-      if (el && (el.tagName === 'INPUT' || el.tagName === 'SELECT')) {
-        el.addEventListener('input', calc);
-        el.addEventListener('change', calc);
-      }
-    });
+    // Mode switching
+    $('btnModeSingle').addEventListener('click', () => setMode('single'));
+    $('btnModeRoom').addEventListener('click', () => setMode('room'));
 
-    function polygonsIntersect(a, b) {
-      const polys = [a, b];
-      for (let p = 0; p < 2; p++) {
-        const poly = polys[p];
-        for (let i = 0; i < poly.length; i++) {
-          const p1 = poly[i];
-          const p2 = poly[(i + 1) % poly.length];
-          const nx = -(p2.y - p1.y);
-          const ny = p2.x - p1.x;
-          let minA = Infinity, maxA = -Infinity;
-          for (const pt of a) {
-            const proj = nx * pt.x + ny * pt.y;
-            if (proj < minA) minA = proj;
-            if (proj > maxA) maxA = proj;
-          }
-          let minB = Infinity, maxB = -Infinity;
-          for (const pt of b) {
-            const proj = nx * pt.x + ny * pt.y;
-            if (proj < minB) minB = proj;
-            if (proj > maxB) maxB = proj;
-          }
-          if (maxA <= minB + 1e-6 || maxB <= minA + 1e-6) return false;
-        }
-      }
-      return true;
+    function setMode(m) {
+      state.mode = m;
+      $('btnModeSingle').classList.toggle('active', m === 'single');
+      $('btnModeRoom').classList.toggle('active', m === 'room');
+      $('panelSingleDims').classList.toggle('hidden', m !== 'single');
+      $('panelRoomDims').classList.toggle('hidden', m !== 'room');
+      $('panelFloor').classList.toggle('hidden', m !== 'room');
+      $('panelCutouts').classList.toggle('hidden', m !== 'room');
+      $('viewTabs').classList.toggle('hidden', m !== 'room');
+      $('breakdownCard').classList.toggle('hidden', m !== 'room');
+      $('mainTileTitle').textContent = m === 'room' ? 'Плитка для стен (см)' : 'Плитка (см) и раскладка';
+      document.querySelectorAll('.room-only').forEach(el => el.classList.toggle('hidden', m !== 'room'));
+      renderCutoutsUI();
+      recalc();
     }
 
-    function calc() {
-      const roomW = Math.max(10, parseFloat(els.roomW.value) || 100) * 10; // mm
-      const roomH = Math.max(10, parseFloat(els.roomH.value) || 100) * 10; // mm
-      const tileW = Math.max(2, parseFloat(els.tileW.value) || 30) * 10;   // mm
-      const tileH = Math.max(2, parseFloat(els.tileH.value) || 30) * 10;   // mm
-      const grout = Math.max(0, parseFloat(els.grout.value) || 0);         // mm
-      const reserve = Math.max(0, parseFloat(els.reserve.value) || 0);
-      const pattern = els.pattern.value;
-      const align = els.align.value;
-      const perPack = Math.max(1, parseInt(els.perPack.value, 10) || 1);
-      const priceSqm = Math.max(0, parseFloat(els.priceSqm.value) || 0);
+    // Room view tabs
+    $('viewTabs').addEventListener('click', e => {
+      const btn = e.target.closest('.view-tab');
+      if (!btn) return;
+      state.roomView = btn.dataset.view;
+      document.querySelectorAll('.view-tab').forEach(b => b.classList.toggle('active', b === btn));
+      recalc();
+    });
 
-      const stepX = tileW + grout;
-      const stepY = tileH + grout;
+    $('enableFloor').addEventListener('change', () => {
+      const on = $('enableFloor').checked;
+      $('floorFields').classList.toggle('hidden', !on);
+      $('tabFloor').classList.toggle('hidden', !on);
+      if (!on && state.roomView === 'floor') {
+        state.roomView = 'unfold';
+        document.querySelectorAll('.view-tab').forEach(b => b.classList.toggle('active', b.dataset.view === 'unfold'));
+      }
+      recalc();
+    });
 
-      const roomPoly = [
-        { x: 0, y: 0 },
-        { x: roomW, y: 0 },
-        { x: roomW, y: roomH },
-        { x: 0, y: roomH }
-      ];
+    // Cutouts CRUD
+    window.addCutout = function(type) {
+      const presets = {
+        door: { label: 'Дверь', wall: 1, w: 70, h: 200, x: 20, y: 0 },
+        window: { label: 'Окно', wall: 2, w: 80, h: 100, x: 45, y: 110 },
+        bath: { label: 'Ванна', wall: 3, w: 170, h: 60, x: 0, y: 0 }
+      };
+      const p = presets[type] || presets.door;
+      state.cutouts.push({ id: state.nextCutoutId++, type, ...p });
+      renderCutoutsUI();
+      recalc();
+    };
 
+    window.removeCutout = function(id) {
+      state.cutouts = state.cutouts.filter(c => c.id !== id);
+      renderCutoutsUI();
+      recalc();
+    };
+
+    window.updateCutout = function(id, field, val) {
+      const c = state.cutouts.find(x => x.id === id);
+      if (!c) return;
+      c[field] = Math.max(0, parseFloat(val) || 0);
+      recalc();
+    };
+
+    function renderCutoutsUI() {
+      const box = $('cutoutList');
+      if (!state.cutouts.length) {
+        box.innerHTML = '<div style="font-size:12px;color:var(--muted);">Вырезов нет — все стены считаются сплошными.</div>';
+        return;
+      }
+      box.innerHTML = state.cutouts.map(c => `
+        <div class="cutout-item">
+          <div class="cutout-head">
+            <strong>${c.label}</strong>
+            <div style="display:flex;gap:6px;align-items:center;">
+              <select style="width:auto;padding:3px 6px;font-size:12px;" onchange="updateCutout(${c.id},'wall',this.value)">
+                <option value="1" ${c.wall===1?'selected':''}>Стена 1</option>
+                <option value="2" ${c.wall===2?'selected':''}>Стена 2</option>
+                <option value="3" ${c.wall===3?'selected':''}>Стена 3</option>
+                <option value="4" ${c.wall===4?'selected':''}>Стена 4</option>
+              </select>
+              <button class="btn-del" type="button" onclick="removeCutout(${c.id})">✕</button>
+            </div>
+          </div>
+          <div class="cutout-grid">
+            <div><label>Ширина (см)</label><input type="number" min="10" max="1000" value="${c.w}" oninput="updateCutout(${c.id},'w',this.value)"></div>
+            <div><label>Высота (см)</label><input type="number" min="10" max="500" value="${c.h}" oninput="updateCutout(${c.id},'h',this.value)"></div>
+            <div><label>Отступ слева</label><input type="number" min="0" max="1000" value="${c.x}" oninput="updateCutout(${c.id},'x',this.value)"></div>
+            <div><label>Отступ от пола</label><input type="number" min="0" max="500" value="${c.y}" oninput="updateCutout(${c.id},'y',this.value)"></div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // Bind all static inputs
+    document.querySelectorAll('input, select').forEach(el => {
+      el.addEventListener('input', recalc);
+      el.addEventListener('change', recalc);
+    });
+
+    // Core geometry calculation for a rectangular surface (width W, height H in cm)
+    // Coordinates: x from 0..W (left->right), y from 0..H (bottom->top)
+    function computeSurface({ W, H, tw, th, groutMm, pattern, align, cutouts = [] }) {
+      const g = groutMm / 10; // cm
+      const stepX = tw + g;
+      const stepY = th + g;
       const tiles = [];
       let fullCount = 0;
       let cutCount = 0;
-      let minCutRatio = 1;
+      let minCut = Infinity;
 
-      if (pattern === 'diag') {
-        const cx = roomW / 2;
-        const cy = roomH / 2;
-        const diag = Math.hypot(roomW, roomH);
-        const cols = Math.ceil(diag / stepX) + 4;
-        const rows = Math.ceil(diag / stepY) + 4;
-        const cos = Math.SQRT1_2;
-        const sin = Math.SQRT1_2;
-
-        const startC = -Math.ceil(cols / 2);
-        const endC = Math.ceil(cols / 2);
-        const startR = -Math.ceil(rows / 2);
-        const endR = Math.ceil(rows / 2);
-
-        for (let r = startR; r <= endR; r++) {
-          for (let c = startC; c <= endC; c++) {
-            const lx = c * stepX - (align === 'center' ? tileW / 2 : 0);
-            const ly = r * stepY - (align === 'center' ? tileH / 2 : 0);
-            const localPts = [
-              { x: lx, y: ly },
-              { x: lx + tileW, y: ly },
-              { x: lx + tileW, y: ly + tileH },
-              { x: lx, y: ly + tileH }
-            ];
-            const worldPts = localPts.map(pt => ({
-              x: cx + pt.x * cos - pt.y * sin,
-              y: cy + pt.x * sin + pt.y * cos
-            }));
-
-            if (!polygonsIntersect(worldPts, roomPoly)) continue;
-
-            const isFull = worldPts.every(pt =>
-              pt.x >= -0.5 && pt.x <= roomW + 0.5 && pt.y >= -0.5 && pt.y <= roomH + 0.5
-            );
-
-            if (isFull) fullCount++; else cutCount++;
-            tiles.push({ pts: worldPts, isFull });
+      // Helper: check if axis-aligned rect [x1,y1,x2,y2] is completely inside any cutout
+      const isCoveredByCutout = (x1, y1, x2, y2) => {
+        for (const c of cutouts) {
+          if (x1 >= c.x - 0.05 && x2 <= c.x + c.w + 0.05 && y1 >= c.y - 0.05 && y2 <= c.y + c.h + 0.05) {
+            return true;
           }
         }
-      } else {
-        const offsetFrac = pattern === 'half' ? 0.5 : (pattern === 'third' ? 1 / 3 : 0);
+        return false;
+      };
 
-        let originX = 0;
-        let originY = 0;
+      const intersectsCutout = (x1, y1, x2, y2) => {
+        for (const c of cutouts) {
+          const ix = Math.min(x2, c.x + c.w) - Math.max(x1, c.x);
+          const iy = Math.min(y2, c.y + c.h) - Math.max(y1, c.y);
+          if (ix > 0.1 && iy > 0.1) return true;
+        }
+        return false;
+      };
+
+      if (pattern !== 'diag') {
+        let startX = 0;
+        let startY = 0;
         if (align === 'center') {
-          originX = (roomW / 2 - tileW / 2) % stepX;
-          if (originX > 0) originX -= stepX;
-          originY = (roomH / 2 - tileH / 2) % stepY;
-          if (originY > 0) originY -= stepY;
+          startX = (W / 2) - Math.ceil((W / 2) / stepX) * stepX - tw / 2;
+          startY = (H / 2) - Math.ceil((H / 2) / stepY) * stepY - th / 2;
+        } else if (align === 'tl') {
+          startX = 0;
+          startY = H - Math.ceil(H / stepY) * stepY;
+        } else {
+          startX = 0;
+          startY = 0;
         }
 
-        const maxCols = Math.ceil((roomW - originX) / stepX) + 3;
-        const maxRows = Math.ceil((roomH - originY) / stepY) + 2;
+        const shiftFrac = pattern === 'brick50' ? 0.5 : (pattern === 'brick33' ? 1 / 3 : 0);
 
-        for (let r = 0; r < maxRows; r++) {
-          const y = originY + r * stepY;
-          if (y >= roomH - 0.5) break;
-          if (y + tileH <= 0.5) continue;
+        let rowIdx = 0;
+        for (let y = startY - stepY; y < H + stepY; y += stepY) {
+          const rowShift = shiftFrac ? ((rowIdx % (shiftFrac === 0.5 ? 2 : 3)) * stepX * shiftFrac) : 0;
+          for (let x = startX - stepX * 2 + rowShift; x < W + stepX; x += stepX) {
+            const x1 = x, y1 = y, x2 = x + tw, y2 = y + th;
+            const cx1 = Math.max(0, x1), cy1 = Math.max(0, y1);
+            const cx2 = Math.min(W, x2), cy2 = Math.min(H, y2);
+            const visW = cx2 - cx1;
+            const visH = cy2 - cy1;
+            if (visW <= 0.1 || visH <= 0.1) continue;
+            if (isCoveredByCutout(cx1, cy1, cx2, cy2)) continue;
 
-          const rowShift = offsetFrac ? ((r * offsetFrac * stepX) % stepX) : 0;
+            const cutByEdge = (visW < tw - 0.15) || (visH < th - 0.15);
+            const cutByHole = intersectsCutout(cx1, cy1, cx2, cy2);
+            const isCut = cutByEdge || cutByHole;
 
-          for (let c = -2; c < maxCols; c++) {
-            const x = originX + c * stepX + rowShift;
-            if (x >= roomW - 0.5) break;
-            if (x + tileW <= 0.5) continue;
-
-            const visW = Math.min(x + tileW, roomW) - Math.max(x, 0);
-            const visH = Math.min(y + tileH, roomH) - Math.max(y, 0);
-            if (visW <= 0.5 || visH <= 0.5) continue;
-
-            const isFull = (x >= -0.5 && x + tileW <= roomW + 0.5 && y >= -0.5 && y + tileH <= roomH + 0.5);
-            if (isFull) {
-              fullCount++;
-            } else {
+            if (isCut) {
               cutCount++;
-              const ratio = Math.min(visW / tileW, visH / tileH);
-              if (ratio < minCutRatio) minCutRatio = ratio;
+              if (cutByEdge) {
+                if (visW < tw - 0.15) minCut = Math.min(minCut, visW);
+                if (visH < th - 0.15) minCut = Math.min(minCut, visH);
+              }
+            } else {
+              fullCount++;
             }
 
-            tiles.push({
-              pts: [
-                { x, y },
-                { x: x + tileW, y },
-                { x: x + tileW, y: y + tileH },
-                { x, y: y + tileH }
-              ],
-              isFull
-            });
+            tiles.push({ kind: 'rect', x: cx1, y: cy1, w: visW, h: visH, isCut });
+          }
+          rowIdx++;
+        }
+      } else {
+        // Diagonal 45 deg
+        const cx = W / 2, cy = H / 2;
+        const diag = Math.hypot(W, H);
+        const halfN = Math.ceil(diag / Math.min(stepX, stepY)) + 2;
+        const cos45 = Math.SQRT1_2, sin45 = Math.SQRT1_2;
+
+        const rot = (u, v) => [cx + u * cos45 - v * sin45, cy + u * sin45 + v * cos45];
+
+        for (let i = -halfN; i <= halfN; i++) {
+          for (let j = -halfN; j <= halfN; j++) {
+            const u0 = i * stepX - tw / 2;
+            const v0 = j * stepY - th / 2;
+            const pts = [
+              rot(u0, v0),
+              rot(u0 + tw, v0),
+              rot(u0 + tw, v0 + th),
+              rot(u0, v0 + th)
+            ];
+            const xs = pts.map(p => p[0]);
+            const ys = pts.map(p => p[1]);
+            const bx1 = Math.min(...xs), bx2 = Math.max(...xs);
+            const by1 = Math.min(...ys), by2 = Math.max(...ys);
+            if (bx2 <= 0.1 || bx1 >= W - 0.1 || by2 <= 0.1 || by1 >= H - 0.1) continue;
+
+            const cx1 = Math.max(0, bx1), cy1 = Math.max(0, by1);
+            const cx2 = Math.min(W, bx2), cy2 = Math.min(H, by2);
+            if (isCoveredByCutout(cx1, cy1, cx2, cy2)) continue;
+
+            const allInside = pts.every(p => p[0] >= -0.05 && p[0] <= W + 0.05 && p[1] >= -0.05 && p[1] <= H + 0.05);
+            const cutByHole = intersectsCutout(cx1, cy1, cx2, cy2);
+            const isCut = !allInside || cutByHole;
+            if (isCut) cutCount++; else fullCount++;
+            tiles.push({ kind: 'poly', pts, isCut });
           }
         }
       }
 
-      const areaSqm = (roomW * roomH) / 1e6;
-      const total = fullCount + cutCount;
-      const withReserve = Math.ceil(total * (1 + reserve / 100));
-      const packs = Math.ceil(withReserve / perPack);
-      const tileAreaSqm = (tileW * tileH) / 1e6;
-
-      els.outArea.textContent = areaSqm.toFixed(2) + ' м²';
-      els.outTotal.textContent = total + ' шт.';
-      els.outBreakdown.textContent = `целых: ${fullCount}, подрезка: ${cutCount}`;
-      els.outWithReserve.textContent = withReserve + ' шт.';
-      els.outPacks.textContent = `${packs} уп. (по ${perPack} шт.)`;
-
-      if (priceSqm > 0) {
-        const totalCost = Math.round(withReserve * tileAreaSqm * priceSqm);
-        els.costBox.style.display = 'block';
-        els.outCost.textContent = totalCost.toLocaleString('ru-RU');
-      } else {
-        els.costBox.style.display = 'none';
+      // Net area in m2
+      let cutoutArea = 0;
+      for (const c of cutouts) {
+        const cw = Math.max(0, Math.min(W, c.x + c.w) - Math.max(0, c.x));
+        const ch = Math.max(0, Math.min(H, c.y + c.h) - Math.max(0, c.y));
+        cutoutArea += (cw * ch) / 10000;
       }
+      const grossArea = (W * H) / 10000;
+      const netArea = Math.max(0, grossArea - cutoutArea);
 
-      if (pattern !== 'diag' && cutCount > 0 && minCutRatio < 0.2) {
-        els.warnBox.style.display = 'block';
-        els.warnBox.textContent = `Внимание: у краёв получаются узкие подрезки (менее 20% ширины плитки). Попробуй переключить выравнивание сетки.`;
-      } else {
-        els.warnBox.style.display = 'none';
-      }
-
-      renderSVG(roomW, roomH, tiles);
+      return {
+        W, H, tiles, fullCount, cutCount,
+        totalBase: fullCount + cutCount,
+        minCut: Number.isFinite(minCut) ? minCut : null,
+        grossArea, netArea, cutouts
+      };
     }
 
-    function renderSVG(roomW, roomH, tiles) {
-      const pad = 42;
-      const maxW = 760;
-      const maxH = 480;
-      const scale = Math.min((maxW - pad * 2) / roomW, (maxH - pad * 2) / roomH);
-      const drawW = roomW * scale;
-      const drawH = roomH * scale;
-      const svgW = drawW + pad * 2;
-      const svgH = drawH + pad * 2;
-
-      els.svg.setAttribute('viewBox', `0 0 ${svgW.toFixed(1)} ${svgH.toFixed(1)}`);
-
-      let html = `
-        <defs>
-          <clipPath id="roomClip">
-            <rect x="${pad}" y="${pad}" width="${drawW}" height="${drawH}" />
-          </clipPath>
-        </defs>
-        <rect x="${pad}" y="${pad}" width="${drawW}" height="${drawH}" fill="#ffffff" />
-        <g clip-path="url(#roomClip)">
-      `;
-
-      for (const t of tiles) {
-        const ptsStr = t.pts.map(p => `${(pad + p.x * scale).toFixed(1)},${(pad + p.y * scale).toFixed(1)}`).join(' ');
-        const fill = t.isFull ? '#dce8ff' : '#fde68a';
-        const stroke = t.isFull ? '#3b82f6' : '#d97706';
-        html += `<polygon points="${ptsStr}" fill="${fill}" stroke="${stroke}" stroke-width="1" />`;
-      }
-
-      html += `</g>
-        <rect x="${pad}" y="${pad}" width="${drawW}" height="${drawH}" fill="none" stroke="#181a1f" stroke-width="2" />
-        <text x="${pad + drawW / 2}" y="${pad - 12}" text-anchor="middle" font-size="13" fill="#4b5563">${(roomW / 10).toFixed(0)} см</text>
-        <text x="${pad - 14}" y="${pad + drawH / 2}" text-anchor="middle" font-size="13" fill="#4b5563" transform="rotate(-90 ${pad - 14} ${pad + drawH / 2})">${(roomH / 10).toFixed(0)} см</text>
-      `;
-
-      els.svg.innerHTML = html;
+    function fmtNum(n) {
+      return Math.round(n).toLocaleString('ru-RU');
     }
 
-    calc();
+    function recalc() {
+      const tw = Math.max(2, num('tWidth', 60));
+      const th = Math.max(2, num('tHeight', 30));
+      const grout = num('grout', 2);
+      const pattern = $('pattern').value;
+      const align = $('align').value;
+      const reserve = num('reserve', 10);
+      const perPack = Math.max(1, num('perPack', 6));
+      const packPrice = num('packPrice', 0);
+
+      if (state.mode === 'single') {
+        const W = Math.max(20, num('sWidth', 260));
+        const H = Math.max(20, num('sHeight', 250));
+        const res = computeSurface({ W, H, tw, th, groutMm: grout, pattern, align, cutouts: [] });
+        const withReserve = Math.ceil(res.totalBase * (1 + reserve / 100));
+        const packs = Math.ceil(withReserve / perPack);
+        const cost = packs * packPrice;
+
+        $('statsGrid').innerHTML = `
+          <div class="stat"><div class="k">Площадь</div><div class="v">${res.netArea.toFixed(2)} м²</div><div class="sub">${W} × ${H} см</div></div>
+          <div class="stat"><div class="k">Плиток (с запасом ${reserve}%)</div><div class="v">${withReserve} шт.</div><div class="sub">целых ${res.fullCount} + подрезка ${res.cutCount}</div></div>
+          <div class="stat"><div class="k">Упаковок</div><div class="v">${packs} уп.</div><div class="sub">по ${perPack} шт. (${packs * perPack} шт.)</div></div>
+          <div class="stat highlight"><div class="k">Ориентировочно</div><div class="v">${cost > 0 ? fmtNum(cost) + ' ₽' : '—'}</div><div class="sub">${packPrice > 0 ? fmtNum(packPrice) + ' ₽ / упак.' : 'укажите цену'}</div></div>
+        `;
+
+        const warns = [];
+        if (res.minCut !== null && res.minCut < 5) {
+          warns.push(`⚠️ Есть узкая подрезка шириной ${res.minCut.toFixed(1)} см — попробуйте сменить выравнивание (например, «От центра»).`);
+        }
+        $('warningsBox').innerHTML = warns.map(w => `<div class="warn">${w}</div>`).join('');
+        $('viewInfo').textContent = `Поверхность ${W} × ${H} см • плитка ${tw} × ${th} см`;
+        drawSingleSVG(res, false, 'Поверхность');
+      } else {
+        // ROOM MODE
+        const L = Math.max(50, num('rLen', 220));
+        const W = Math.max(50, num('rWid', 170));
+        const H = Math.max(50, num('rHei', 250));
+
+        const wallDefs = [
+          { key: 'w1', num: 1, name: 'Стена 1 (длина)', W: L, H },
+          { key: 'w2', num: 2, name: 'Стена 2 (ширина)', W: W, H },
+          { key: 'w3', num: 3, name: 'Стена 3 (длина)', W: L, H },
+          { key: 'w4', num: 4, name: 'Стена 4 (ширина)', W: W, H }
+        ];
+
+        const walls = wallDefs.map(wd => {
+          const cuts = state.cutouts.filter(c => c.wall === wd.num);
+          return {
+            ...wd,
+            res: computeSurface({ W: wd.W, H: wd.H, tw, th, groutMm: grout, pattern, align, cutouts: cuts })
+          };
+        });
+
+        const wallArea = walls.reduce((s, w) => s + w.res.netArea, 0);
+        const wallFull = walls.reduce((s, w) => s + w.res.fullCount, 0);
+        const wallCut = walls.reduce((s, w) => s + w.res.cutCount, 0);
+        const wallBase = wallFull + wallCut;
+        const wallWithRes = Math.ceil(wallBase * (1 + reserve / 100));
+        const wallPacks = Math.ceil(wallWithRes / perPack);
+        const wallCost = wallPacks * packPrice;
+
+        // Floor
+        const floorOn = $('enableFloor').checked;
+        let floorRes = null, floorWithRes = 0, floorPacks = 0, floorCost = 0;
+        if (floorOn) {
+          const ftw = Math.max(2, num('ftWidth', 45));
+          const fth = Math.max(2, num('ftHeight', 45));
+          const fg = num('fGrout', 2);
+          const fp = $('fPattern').value;
+          const fa = $('fAlign').value;
+          const fResPct = num('fReserve', 10);
+          const fPerPack = Math.max(1, num('fPerPack', 8));
+          const fPrice = num('fPackPrice', 0);
+
+          floorRes = computeSurface({ W: L, H: W, tw: ftw, th: fth, groutMm: fg, pattern: fp, align: fa, cutouts: [] });
+          floorWithRes = Math.ceil(floorRes.totalBase * (1 + fResPct / 100));
+          floorPacks = Math.ceil(floorWithRes / fPerPack);
+          floorCost = floorPacks * fPrice;
+        }
+
+        const totalArea = wallArea + (floorRes ? floorRes.netArea : 0);
+        const totalCost = wallCost + floorCost;
+
+        $('statsGrid').innerHTML = `
+          <div class="stat"><div class="k">Общая площадь</div><div class="v">${totalArea.toFixed(2)} м²</div><div class="sub">стены ${wallArea.toFixed(2)}${floorRes ? ` + пол ${floorRes.netArea.toFixed(2)}` : ''}</div></div>
+          <div class="stat"><div class="k">Стены (с запасом)</div><div class="v">${wallWithRes} шт.</div><div class="sub">${wallPacks} уп. (цел. ${wallFull} + рез. ${wallCut})</div></div>
+          <div class="stat"><div class="k">Пол (с запасом)</div><div class="v">${floorRes ? floorWithRes + ' шт.' : 'выкл.'}</div><div class="sub">${floorRes ? `${floorPacks} уп. (цел. ${floorRes.fullCount} + рез. ${floorRes.cutCount})` : 'только стены'}</div></div>
+          <div class="stat highlight"><div class="k">Итого смета</div><div class="v">${totalCost > 0 ? fmtNum(totalCost) + ' ₽' : '—'}</div><div class="sub">стены ${fmtNum(wallCost)} ₽${floorRes ? ` + пол ${fmtNum(floorCost)} ₽` : ''}</div></div>
+        `;
+
+        // Warnings
+        const warns = [];
+        walls.forEach(w => {
+          if (w.res.minCut !== null && w.res.minCut < 5) {
+            warns.push(`⚠️ ${w.name}: узкая подрезка ${w.res.minCut.toFixed(1)} см.`);
+          }
+        });
+        if (floorRes && floorRes.minCut !== null && floorRes.minCut < 5) {
+          warns.push(`⚠️ Пол: узкая подрезка ${floorRes.minCut.toFixed(1)} см.`);
+        }
+        $('warningsBox').innerHTML = warns.map(w => `<div class="warn">${w}</div>`).join('');
+
+        // Breakdown table
+        let rows = walls.map(w => `
+          <tr>
+            <td>${w.name} (${w.W}×${w.H})</td>
+            <td>${w.res.netArea.toFixed(2)} м²</td>
+            <td>${w.res.fullCount}</td>
+            <td>${w.res.cutCount}</td>
+            <td>${w.res.totalBase} шт.</td>
+          </tr>
+        `).join('');
+        if (floorRes) {
+          rows += `
+            <tr>
+              <td>Пол (${L}×${W})</td>
+              <td>${floorRes.netArea.toFixed(2)} м²</td>
+              <td>${floorRes.fullCount}</td>
+              <td>${floorRes.cutCount}</td>
+              <td>${floorRes.totalBase} шт.</td>
+            </tr>
+          `;
+        }
+        rows += `
+          <tr>
+            <td>Итого (без запаса)</td>
+            <td>${totalArea.toFixed(2)} м²</td>
+            <td>${wallFull + (floorRes ? floorRes.fullCount : 0)}</td>
+            <td>${wallCut + (floorRes ? floorRes.cutCount : 0)}</td>
+            <td>${wallBase + (floorRes ? floorRes.totalBase : 0)} шт.</td>
+          </tr>
+        `;
+        $('breakdownTable').innerHTML = `
+          <thead><tr><th>Поверхность</th><th>Площадь</th><th>Целых</th><th>Подрезок</th><th>Всего</th></tr></thead>
+          <tbody>${rows}</tbody>
+        `;
+
+        // Draw SVG based on active tab
+        if (state.roomView === 'unfold') {
+          $('viewInfo').textContent = `Развёртка 4 стен • периметр ${2 * (L + W)} см × высота ${H} см`;
+          drawUnfoldSVG(walls, H);
+        } else if (state.roomView === 'floor' && floorRes) {
+          $('viewInfo').textContent = `Пол ${L} × ${W} см`;
+          drawSingleSVG(floorRes, true, 'Пол');
+        } else {
+          const w = walls.find(x => x.key === state.roomView) || walls[0];
+          $('viewInfo').textContent = `${w.name} • ${w.W} × ${w.H} см`;
+          drawSingleSVG(w.res, false, w.name);
+        }
+      }
+    }
+
+    function renderTilesMarkup(res, offsetX, offsetY, isFloor, clipId) {
+      const fillFull = isFloor ? 'var(--tile-floor-full)' : 'var(--tile-full)';
+      const strokeFull = isFloor ? 'var(--tile-floor-stroke)' : 'var(--tile-full-stroke)';
+      const fillCut = isFloor ? 'var(--tile-floor-cut)' : 'var(--tile-cut)';
+      const strokeCut = isFloor ? 'var(--tile-floor-cut-stroke)' : 'var(--tile-cut-stroke)';
+
+      let out = `<g clip-path="url(#${clipId})">`;
+      for (const t of res.tiles) {
+        const fill = t.isCut ? fillCut : fillFull;
+        const stroke = t.isCut ? strokeCut : strokeFull;
+        if (t.kind === 'rect') {
+          const sx = offsetX + t.x;
+          const sy = offsetY + (res.H - t.y - t.h);
+          out += `<rect x="${sx.toFixed(2)}" y="${sy.toFixed(2)}" width="${t.w.toFixed(2)}" height="${t.h.toFixed(2)}" fill="${fill}" stroke="${stroke}" stroke-width="0.9"/>`;
+        } else {
+          const ptsStr = t.pts.map(p => `${(offsetX + p[0]).toFixed(2)},${(offsetY + (res.H - p[1])).toFixed(2)}`).join(' ');
+          out += `<polygon points="${ptsStr}" fill="${fill}" stroke="${stroke}" stroke-width="0.9"/>`;
+        }
+      }
+      // Cutouts overlay
+      for (const c of res.cutouts) {
+        const cx = offsetX + c.x;
+        const cy = offsetY + (res.H - c.y - c.h);
+        out += `<rect x="${cx.toFixed(2)}" y="${cy.toFixed(2)}" width="${c.w.toFixed(2)}" height="${c.h.toFixed(2)}" fill="url(#hatch)" stroke="var(--cutout-stroke)" stroke-width="1.5" stroke-dasharray="4 3"/>`;
+        out += `<text x="${(cx + c.w / 2).toFixed(1)}" y="${(cy + c.h / 2).toFixed(1)}" text-anchor="middle" dominant-baseline="middle" font-size="11" font-weight="600" fill="#334155">${c.label} ${c.w}×${c.h}</text>`;
+      }
+      out += `</g>`;
+      return out;
+    }
+
+    function svgDefs() {
+      return `
+        <pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+          <rect width="8" height="8" fill="#e2e8f0" fill-opacity="0.88"/>
+          <line x1="0" y1="0" x2="0" y2="8" stroke="#94a3b8" stroke-width="2"/>
+        </pattern>
+      `;
+    }
+
+    function drawSingleSVG(res, isFloor, title) {
+      const pad = 28;
+      const vw = res.W + pad * 2;
+      const vh = res.H + pad * 2;
+      const svg = $('scheme');
+      svg.setAttribute('viewBox', `0 0 ${vw} ${vh}`);
+
+      const clipId = 'clipSingle';
+      let html = `<defs>${svgDefs()}<clipPath id="${clipId}"><rect x="${pad}" y="${pad}" width="${res.W}" height="${res.H}"/></clipPath></defs>`;
+      html += `<rect x="${pad}" y="${pad}" width="${res.W}" height="${res.H}" fill="#fff" stroke="#334155" stroke-width="1.6"/>`;
+      html += renderTilesMarkup(res, pad, pad, isFloor, clipId);
+      html += `<rect x="${pad}" y="${pad}" width="${res.W}" height="${res.H}" fill="none" stroke="#1e293b" stroke-width="1.8"/>`;
+
+      // Dimension labels
+      const fs = Math.max(9, Math.min(14, Math.max(res.W, res.H) * 0.04));
+      html += `<text x="${pad + res.W / 2}" y="${pad - 8}" text-anchor="middle" font-size="${fs}" font-weight="600" fill="#334155">${title}: ${res.W} см</text>`;
+      html += `<text x="${pad - 8}" y="${pad + res.H / 2}" text-anchor="middle" font-size="${fs}" font-weight="600" fill="#334155" transform="rotate(-90 ${pad - 8} ${pad + res.H / 2})">${res.H} см</text>`;
+
+      svg.innerHTML = html;
+    }
+
+    function drawUnfoldSVG(walls, H) {
+      const gap = 14;
+      const padX = 28;
+      const padTop = 34;
+      const padBot = 24;
+      const totalW = walls.reduce((s, w) => s + w.W, 0) + gap * (walls.length - 1);
+      const vw = totalW + padX * 2;
+      const vh = H + padTop + padBot;
+
+      const svg = $('scheme');
+      svg.setAttribute('viewBox', `0 0 ${vw} ${vh}`);
+
+      let defs = svgDefs();
+      let body = '';
+      let curX = padX;
+      const fs = Math.max(10, Math.min(16, totalW * 0.017));
+
+      walls.forEach((w, idx) => {
+        const clipId = `clipW${idx}`;
+        defs += `<clipPath id="${clipId}"><rect x="${curX}" y="${padTop}" width="${w.W}" height="${H}"/></clipPath>`;
+        body += `<rect x="${curX}" y="${padTop}" width="${w.W}" height="${H}" fill="#fff"/>`;
+        body += renderTilesMarkup(w.res, curX, padTop, false, clipId);
+        body += `<rect x="${curX}" y="${padTop}" width="${w.W}" height="${H}" fill="none" stroke="#1e293b" stroke-width="2"/>`;
+        body += `<text x="${curX + w.W / 2}" y="${padTop - 10}" text-anchor="middle" font-size="${fs}" font-weight="700" fill="#1e293b">Стена ${w.num} (${w.W} см)</text>`;
+        curX += w.W + gap;
+      });
+
+      body += `<text x="${padX - 10}" y="${padTop + H / 2}" text-anchor="middle" font-size="${fs}" font-weight="600" fill="#334155" transform="rotate(-90 ${padX - 10} ${padTop + H / 2})">${H} см</text>`;
+
+      svg.innerHTML = `<defs>${defs}</defs>${body}`;
+    }
+
+    // Init
+    recalc();
   </script>
 </body>
 </html>
