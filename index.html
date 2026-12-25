@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Калькулятор раскладки плитки</title>
+  <style>
+    :root {
+      --bg: #f5f6f8;
+      --card: #ffffff;
+      --text: #181a1f;
+      --muted: #646b78;
+      --border: #dfe3ea;
+      --accent: #2563eb;
+      --accent-soft: #eff6ff;
+      --tile-full: #dce8ff;
+      --tile-full-stroke: #3b82f6;
+      --tile-cut: #fde68a;
+      --tile-cut-stroke: #d97706;
+      --warn-bg: #fef3c7;
+      --warn-text: #92400e;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+    }
+
+    .wrap {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+
+    header {
+      margin-bottom: 18px;
+    }
+
+    header h1 {
+      margin: 0 0 4px;
+      font-size: 22px;
+      font-weight: 700;
+    }
+
+    header p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 340px 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    @media (max-width: 860px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+    }
+
+    .section-title {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      margin: 16px 0 10px;
+    }
+
+    .section-title:first-child { margin-top: 0; }
+
+    .row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    label {
+      display: block;
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    input[type="number"], select {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 14px;
+      color: var(--text);
+      background: #fff;
+      outline: none;
+    }
+
+    input[type="number"]:focus, select:focus {
+      border-color: var(--accent);
+    }
+
+    .field { margin-bottom: 10px; }
+
+    .presets {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .preset-btn {
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      border-radius: 6px;
+      padding: 4px 8px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+
+    .preset-btn:hover {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .stat {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+
+    .stat .k {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .stat .v {
+      font-size: 20px;
+      font-weight: 700;
+      margin-top: 2px;
+    }
+
+    .stat .sub {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .warn {
+      display: none;
+      background: var(--warn-bg);
+      color: var(--warn-text);
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 13px;
+      margin-bottom: 14px;
+    }
+
+    .canvas-box {
+      background: #fafbfc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    svg {
+      width: 100%;
+      max-height: 520px;
+      height: auto;
+      display: block;
+    }
+
+    .legend {
+      display: flex;
+      gap: 16px;
+      margin-top: 12px;
+      font-size: 12px;
+      color: var(--muted);
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .legend span {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .swatch {
+      width: 14px;
+      height: 14px;
+      border-radius: 3px;
+      display: inline-block;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1>Калькулятор раскладки плитки</h1>
+      <p>Точный расчёт целых, подрезанных плиток и визуальная схема укладки</p>
+    </header>
+
+    <div class="grid">
+      <div class="card">
+        <div class="section-title">Поверхность (см)</div>
+        <div class="row-2">
+          <div class="field">
+            <label for="roomW">Ширина</label>
+            <input id="roomW" type="number" min="10" max="5000" step="1" value="240">
+          </div>
+          <div class="field">
+            <label for="roomH">Длина / Высота</label>
+            <input id="roomH" type="number" min="10" max="5000" step="1" value="180">
+          </div>
+        </div>
+
+        <div class="section-title">Плитка (см)</div>
+        <div class="presets">
+          <button class="preset-btn" data-w="30" data-h="30">30×30</button>
+          <button class="preset-btn" data-w="60" data-h="30">60×30</button>
+          <button class="preset-btn" data-w="60" data-h="60">60×60</button>
+          <button class="preset-btn" data-w="20" data-h="60">20×60</button>
+          <button class="preset-btn" data-w="120" data-h="60">120×60</button>
+        </div>
+        <div class="row-2">
+          <div class="field">
+            <label for="tileW">Ширина плитки</label>
+            <input id="tileW" type="number" min="2" max="300" step="0.5" value="60">
+          </div>
+          <div class="field">
+            <label for="tileH">Высота плитки</label>
+            <input id="tileH" type="number" min="2" max="300" step="0.5" value="30">
+          </div>
+        </div>
+
+        <div class="section-title">Укладка</div>
+        <div class="row-2">
+          <div class="field">
+            <label for="grout">Шов (мм)</label>
+            <input id="grout" type="number" min="0" max="20" step="0.5" value="2">
+          </div>
+          <div class="field">
+            <label for="reserve">Запас (%)</label>
+            <input id="reserve" type="number" min="0" max="50" step="1" value="10">
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="pattern">Способ укладки</label>
+          <select id="pattern">
+            <option value="straight">Прямая (шов в шов)</option>
+            <option value="half">В разбежку (1/2)</option>
+            <option value="third">В разбежку (1/3)</option>
+            <option value="diag">Диагональная (45°)</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="align">Выравнивание сетки</label>
+          <select id="align">
+            <option value="center">От центра (симметрично)</option>
+            <option value="corner">От левого верхнего угла</option>
+          </select>
+        </div>
+
+        <div class="section-title">Упаковка (необязательно)</div>
+        <div class="row-2">
+          <div class="field">
+            <label for="perPack">Штук в упаковке</label>
+            <input id="perPack" type="number" min="1" max="500" step="1" value="6">
+          </div>
+          <div class="field">
+            <label for="priceSqm">Цена за м²</label>
+            <input id="priceSqm" type="number" min="0" step="10" value="0" placeholder="0">
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="stats">
+          <div class="stat">
+            <div class="k">Площадь</div>
+            <div class="v" id="outArea">—</div>
+            <div class="sub">поверхности</div>
+          </div>
+          <div class="stat">
+            <div class="k">Всего плиток</div>
+            <div class="v" id="outTotal">—</div>
+            <div class="sub" id="outBreakdown">—</div>
+          </div>
+          <div class="stat">
+            <div class="k">С запасом</div>
+            <div class="v" id="outWithReserve">—</div>
+            <div class="sub" id="outPacks">—</div>
+          </div>
+          <div class="stat" id="costBox" style="display:none;">
+            <div class="k">Ориентир. цена</div>
+            <div class="v" id="outCost">—</div>
+            <div class="sub">с учётом запаса</div>
+          </div>
+        </div>
+
+        <div class="warn" id="warnBox"></div>
+
+        <div class="canvas-box">
+          <svg id="svg" viewBox="0 0 800 600" xmlns="http://www.w3.org/2000/svg"></svg>
+          <div class="legend">
+            <span><i class="swatch" style="background:var(--tile-full);border:1px solid var(--tile-full-stroke)"></i> Целая плитка</span>
+            <span><i class="swatch" style="background:var(--tile-cut);border:1px solid var(--tile-cut-stroke)"></i> Подрезка</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const els = {
+      roomW: document.getElementById('roomW'),
+      roomH: document.getElementById('roomH'),
+      tileW: document.getElementById('tileW'),
+      tileH: document.getElementById('tileH'),
+      grout: document.getElementById('grout'),
+      reserve: document.getElementById('reserve'),
+      pattern: document.getElementById('pattern'),
+      align: document.getElementById('align'),
+      perPack: document.getElementById('perPack'),
+      priceSqm: document.getElementById('priceSqm'),
+      outArea: document.getElementById('outArea'),
+      outTotal: document.getElementById('outTotal'),
+      outBreakdown: document.getElementById('outBreakdown'),
+      outWithReserve: document.getElementById('outWithReserve'),
+      outPacks: document.getElementById('outPacks'),
+      costBox: document.getElementById('costBox'),
+      outCost: document.getElementById('outCost'),
+      warnBox: document.getElementById('warnBox'),
+      svg: document.getElementById('svg')
+    };
+
+    document.querySelectorAll('.preset-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        els.tileW.value = btn.dataset.w;
+        els.tileH.value = btn.dataset.h;
+        calc();
+      });
+    });
+
+    Object.values(els).forEach(el => {
+      if (el && (el.tagName === 'INPUT' || el.tagName === 'SELECT')) {
+        el.addEventListener('input', calc);
+        el.addEventListener('change', calc);
+      }
+    });
+
+    function polygonsIntersect(a, b) {
+      const polys = [a, b];
+      for (let p = 0; p < 2; p++) {
+        const poly = polys[p];
+        for (let i = 0; i < poly.length; i++) {
+          const p1 = poly[i];
+          const p2 = poly[(i + 1) % poly.length];
+          const nx = -(p2.y - p1.y);
+          const ny = p2.x - p1.x;
+          let minA = Infinity, maxA = -Infinity;
+          for (const pt of a) {
+            const proj = nx * pt.x + ny * pt.y;
+            if (proj < minA) minA = proj;
+            if (proj > maxA) maxA = proj;
+          }
+          let minB = Infinity, maxB = -Infinity;
+          for (const pt of b) {
+            const proj = nx * pt.x + ny * pt.y;
+            if (proj < minB) minB = proj;
+            if (proj > maxB) maxB = proj;
+          }
+          if (maxA <= minB + 1e-6 || maxB <= minA + 1e-6) return false;
+        }
+      }
+      return true;
+    }
+
+    function calc() {
+      const roomW = Math.max(10, parseFloat(els.roomW.value) || 100) * 10; // mm
+      const roomH = Math.max(10, parseFloat(els.roomH.value) || 100) * 10; // mm
+      const tileW = Math.max(2, parseFloat(els.tileW.value) || 30) * 10;   // mm
+      const tileH = Math.max(2, parseFloat(els.tileH.value) || 30) * 10;   // mm
+      const grout = Math.max(0, parseFloat(els.grout.value) || 0);         // mm
+      const reserve = Math.max(0, parseFloat(els.reserve.value) || 0);
+      const pattern = els.pattern.value;
+      const align = els.align.value;
+      const perPack = Math.max(1, parseInt(els.perPack.value, 10) || 1);
+      const priceSqm = Math.max(0, parseFloat(els.priceSqm.value) || 0);
+
+      const stepX = tileW + grout;
+      const stepY = tileH + grout;
+
+      const roomPoly = [
+        { x: 0, y: 0 },
+        { x: roomW, y: 0 },
+        { x: roomW, y: roomH },
+        { x: 0, y: roomH }
+      ];
+
+      const tiles = [];
+      let fullCount = 0;
+      let cutCount = 0;
+      let minCutRatio = 1;
+
+      if (pattern === 'diag') {
+        const cx = roomW / 2;
+        const cy = roomH / 2;
+        const diag = Math.hypot(roomW, roomH);
+        const cols = Math.ceil(diag / stepX) + 4;
+        const rows = Math.ceil(diag / stepY) + 4;
+        const cos = Math.SQRT1_2;
+        const sin = Math.SQRT1_2;
+
+        const startC = -Math.ceil(cols / 2);
+        const endC = Math.ceil(cols / 2);
+        const startR = -Math.ceil(rows / 2);
+        const endR = Math.ceil(rows / 2);
+
+        for (let r = startR; r <= endR; r++) {
+          for (let c = startC; c <= endC; c++) {
+            const lx = c * stepX - (align === 'center' ? tileW / 2 : 0);
+            const ly = r * stepY - (align === 'center' ? tileH / 2 : 0);
+            const localPts = [
+              { x: lx, y: ly },
+              { x: lx + tileW, y: ly },
+              { x: lx + tileW, y: ly + tileH },
+              { x: lx, y: ly + tileH }
+            ];
+            const worldPts = localPts.map(pt => ({
+              x: cx + pt.x * cos - pt.y * sin,
+              y: cy + pt.x * sin + pt.y * cos
+            }));
+
+            if (!polygonsIntersect(worldPts, roomPoly)) continue;
+
+            const isFull = worldPts.every(pt =>
+              pt.x >= -0.5 && pt.x <= roomW + 0.5 && pt.y >= -0.5 && pt.y <= roomH + 0.5
+            );
+
+            if (isFull) fullCount++; else cutCount++;
+            tiles.push({ pts: worldPts, isFull });
+          }
+        }
+      } else {
+        const offsetFrac = pattern === 'half' ? 0.5 : (pattern === 'third' ? 1 / 3 : 0);
+
+        let originX = 0;
+        let originY = 0;
+        if (align === 'center') {
+          originX = (roomW / 2 - tileW / 2) % stepX;
+          if (originX > 0) originX -= stepX;
+          originY = (roomH / 2 - tileH / 2) % stepY;
+          if (originY > 0) originY -= stepY;
+        }
+
+        const maxCols = Math.ceil((roomW - originX) / stepX) + 3;
+        const maxRows = Math.ceil((roomH - originY) / stepY) + 2;
+
+        for (let r = 0; r < maxRows; r++) {
+          const y = originY + r * stepY;
+          if (y >= roomH - 0.5) break;
+          if (y + tileH <= 0.5) continue;
+
+          const rowShift = offsetFrac ? ((r * offsetFrac * stepX) % stepX) : 0;
+
+          for (let c = -2; c < maxCols; c++) {
+            const x = originX + c * stepX + rowShift;
+            if (x >= roomW - 0.5) break;
+            if (x + tileW <= 0.5) continue;
+
+            const visW = Math.min(x + tileW, roomW) - Math.max(x, 0);
+            const visH = Math.min(y + tileH, roomH) - Math.max(y, 0);
+            if (visW <= 0.5 || visH <= 0.5) continue;
+
+            const isFull = (x >= -0.5 && x + tileW <= roomW + 0.5 && y >= -0.5 && y + tileH <= roomH + 0.5);
+            if (isFull) {
+              fullCount++;
+            } else {
+              cutCount++;
+              const ratio = Math.min(visW / tileW, visH / tileH);
+              if (ratio < minCutRatio) minCutRatio = ratio;
+            }
+
+            tiles.push({
+              pts: [
+                { x, y },
+                { x: x + tileW, y },
+                { x: x + tileW, y: y + tileH },
+                { x, y: y + tileH }
+              ],
+              isFull
+            });
+          }
+        }
+      }
+
+      const areaSqm = (roomW * roomH) / 1e6;
+      const total = fullCount + cutCount;
+      const withReserve = Math.ceil(total * (1 + reserve / 100));
+      const packs = Math.ceil(withReserve / perPack);
+      const tileAreaSqm = (tileW * tileH) / 1e6;
+
+      els.outArea.textContent = areaSqm.toFixed(2) + ' м²';
+      els.outTotal.textContent = total + ' шт.';
+      els.outBreakdown.textContent = `целых: ${fullCount}, подрезка: ${cutCount}`;
+      els.outWithReserve.textContent = withReserve + ' шт.';
+      els.outPacks.textContent = `${packs} уп. (по ${perPack} шт.)`;
+
+      if (priceSqm > 0) {
+        const totalCost = Math.round(withReserve * tileAreaSqm * priceSqm);
+        els.costBox.style.display = 'block';
+        els.outCost.textContent = totalCost.toLocaleString('ru-RU');
+      } else {
+        els.costBox.style.display = 'none';
+      }
+
+      if (pattern !== 'diag' && cutCount > 0 && minCutRatio < 0.2) {
+        els.warnBox.style.display = 'block';
+        els.warnBox.textContent = `Внимание: у краёв получаются узкие подрезки (менее 20% ширины плитки). Попробуй переключить выравнивание сетки.`;
+      } else {
+        els.warnBox.style.display = 'none';
+      }
+
+      renderSVG(roomW, roomH, tiles);
+    }
+
+    function renderSVG(roomW, roomH, tiles) {
+      const pad = 42;
+      const maxW = 760;
+      const maxH = 480;
+      const scale = Math.min((maxW - pad * 2) / roomW, (maxH - pad * 2) / roomH);
+      const drawW = roomW * scale;
+      const drawH = roomH * scale;
+      const svgW = drawW + pad * 2;
+      const svgH = drawH + pad * 2;
+
+      els.svg.setAttribute('viewBox', `0 0 ${svgW.toFixed(1)} ${svgH.toFixed(1)}`);
+
+      let html = `
+        <defs>
+          <clipPath id="roomClip">
+            <rect x="${pad}" y="${pad}" width="${drawW}" height="${drawH}" />
+          </clipPath>
+        </defs>
+        <rect x="${pad}" y="${pad}" width="${drawW}" height="${drawH}" fill="#ffffff" />
+        <g clip-path="url(#roomClip)">
+      `;
+
+      for (const t of tiles) {
+        const ptsStr = t.pts.map(p => `${(pad + p.x * scale).toFixed(1)},${(pad + p.y * scale).toFixed(1)}`).join(' ');
+        const fill = t.isFull ? '#dce8ff' : '#fde68a';
+        const stroke = t.isFull ? '#3b82f6' : '#d97706';
+        html += `<polygon points="${ptsStr}" fill="${fill}" stroke="${stroke}" stroke-width="1" />`;
+      }
+
+      html += `</g>
+        <rect x="${pad}" y="${pad}" width="${drawW}" height="${drawH}" fill="none" stroke="#181a1f" stroke-width="2" />
+        <text x="${pad + drawW / 2}" y="${pad - 12}" text-anchor="middle" font-size="13" fill="#4b5563">${(roomW / 10).toFixed(0)} см</text>
+        <text x="${pad - 14}" y="${pad + drawH / 2}" text-anchor="middle" font-size="13" fill="#4b5563" transform="rotate(-90 ${pad - 14} ${pad + drawH / 2})">${(roomH / 10).toFixed(0)} см</text>
+      `;
+
+      els.svg.innerHTML = html;
+    }
+
+    calc();
+  </script>
+</body>
+</html>
