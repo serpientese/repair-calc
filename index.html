@@ -569,6 +569,77 @@
       color: #fff;
     }
 
+    .bath-wall-picker {
+      display: grid;
+      grid-template-columns: 56px 1fr 56px;
+      grid-template-rows: auto auto auto;
+      gap: 4px;
+      align-items: center;
+      margin-bottom: 10px;
+      background: #f0f9ff;
+      border: 1px solid #bae6fd;
+      border-radius: 10px;
+      padding: 8px;
+    }
+    .bath-wall-btn {
+      padding: 6px 8px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 7px;
+      background: #fff;
+      color: #334155;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+      text-align: center;
+    }
+    .bath-wall-btn:hover {
+      border-color: #38bdf8;
+      background: #e0f2fe;
+    }
+    .bath-wall-btn.active {
+      background: #0284c7;
+      border-color: #0284c7;
+      color: #fff;
+    }
+    .bath-wall-center {
+      text-align: center;
+      font-size: 10.5px;
+      color: #0369a1;
+      font-weight: 600;
+      padding: 6px 2px;
+      border: 1px dashed #7dd3fc;
+      border-radius: 6px;
+      background: rgba(255,255,255,0.65);
+    }
+    .bath-hint {
+      font-size: 11.5px;
+      color: #0369a1;
+      background: #f0f9ff;
+      border: 1px solid #bae6fd;
+      border-radius: 8px;
+      padding: 7px 9px;
+      margin-top: 8px;
+      line-height: 1.4;
+    }
+    .breakdown tr.bath-row td {
+      background: #f0f9ff;
+    }
+    .breakdown tr.bath-row td:first-child {
+      color: #0369a1;
+      font-weight: 600;
+    }
+    .view-tab.bath-tab {
+      border-color: #bae6fd;
+      background: #f0f9ff;
+      color: #0369a1;
+    }
+    .view-tab.bath-tab.active {
+      background: #0284c7;
+      border-color: #0284c7;
+      color: #fff;
+    }
+
     .view-tab.tab-3d {
       border-color: #99f6e4;
       background: #f0fdfa;
@@ -782,6 +853,120 @@
           </div>
         </div>
 
+        <!-- BATH (ROOM MODE ONLY) -->
+        <div id="panelBath" class="hidden">
+          <div class="divider"></div>
+          <div class="section-title">
+            <label class="checkbox-label">
+              <input id="enableBath" type="checkbox" checked>
+              Ванна
+            </label>
+          </div>
+          <div id="bathFields">
+            <div class="field">
+              <label for="bathType">Тип установки</label>
+              <select id="bathType">
+                <option value="alcove" selected>Встроенная с экраном</option>
+                <option value="freestanding">Отдельно стоящая</option>
+              </select>
+            </div>
+            <div class="row3">
+              <div class="field">
+                <label for="bathLen">Длина L</label>
+                <input id="bathLen" type="number" min="80" max="300" step="1" value="170">
+              </div>
+              <div class="field">
+                <label for="bathWid">Ширина W</label>
+                <input id="bathWid" type="number" min="50" max="200" step="1" value="70">
+              </div>
+              <div class="field">
+                <label for="bathHei">Высота H</label>
+                <input id="bathHei" type="number" min="35" max="100" step="1" value="60">
+              </div>
+            </div>
+
+            <div id="bathAlcoveFields">
+              <label style="margin-bottom:5px;">Стена примыкания (вид сверху)</label>
+              <div class="bath-wall-picker" id="bathWallPicker">
+                <button class="bath-wall-btn" type="button" data-wall="1" style="grid-column:2;grid-row:1;">С1 (длина)</button>
+                <button class="bath-wall-btn" type="button" data-wall="4" style="grid-column:1;grid-row:2;">С4</button>
+                <div class="bath-wall-center" style="grid-column:2;grid-row:2;">Комната</div>
+                <button class="bath-wall-btn" type="button" data-wall="2" style="grid-column:3;grid-row:2;">С2</button>
+                <button class="bath-wall-btn active" type="button" data-wall="3" style="grid-column:2;grid-row:3;">С3 (длина)</button>
+              </div>
+              <div class="row">
+                <div class="field">
+                  <label for="bathPos">Позиция вдоль стены</label>
+                  <select id="bathPos">
+                    <option value="left" selected>Левый угол</option>
+                    <option value="right">Правый угол</option>
+                    <option value="center">По центру</option>
+                    <option value="offset">Отступ слева</option>
+                  </select>
+                </div>
+                <div class="field hidden" id="bathOffsetWrap">
+                  <label for="bathOffset">Отступ (см)</label>
+                  <input id="bathOffset" type="number" min="0" max="500" step="1" value="0">
+                </div>
+              </div>
+              <div class="field" style="margin-bottom:6px;">
+                <label class="checkbox-label" style="font-size:12.5px;font-weight:500;">
+                  <input id="bathTileUnder" type="checkbox">
+                  Укладывать плитку под ванной
+                </label>
+              </div>
+              <div class="field" style="margin-bottom:6px;">
+                <label class="checkbox-label" style="font-size:12.5px;font-weight:500;">
+                  <input id="bathTileScreen" type="checkbox" checked>
+                  Облицовывать экран плиткой
+                </label>
+              </div>
+              <div class="field" id="bathScreenAlignWrap">
+                <label for="bathScreenAlign">Выравнивание экрана</label>
+                <select id="bathScreenAlign">
+                  <option value="auto" selected>Авто (без узких краёв)</option>
+                  <option value="center">Центр плитки по центру (под люк)</option>
+                  <option value="seam">Шов по центру</option>
+                  <option value="bl">От левого края</option>
+                </select>
+              </div>
+              <div class="field" style="margin-bottom:4px;">
+                <label class="checkbox-label" style="font-size:12.5px;font-weight:500;">
+                  <input id="bathTileBehind" type="checkbox">
+                  Плитка за ванной (ниже борта)
+                </label>
+              </div>
+              <div class="bath-hint" id="bathHintText">
+                Экран синхронизирован по горизонтальным швам со стенами. Пол выравнивается по видимой зоне перед экраном.
+              </div>
+            </div>
+
+            <div id="bathFreeFields" class="hidden">
+              <div class="field">
+                <label for="bathOrient">Ориентация ванны</label>
+                <select id="bathOrient">
+                  <option value="alongL" selected>Вдоль длины (С1/С3)</option>
+                  <option value="alongW">Вдоль ширины (С2/С4)</option>
+                </select>
+              </div>
+              <div class="row">
+                <div class="field">
+                  <label for="bathFreeX">Отступ X (от С4)</label>
+                  <input id="bathFreeX" type="number" min="0" max="500" step="1" value="25">
+                </div>
+                <div class="field">
+                  <label for="bathFreeY">Отступ Y (от С3)</label>
+                  <input id="bathFreeY" type="number" min="0" max="500" step="1" value="50">
+                </div>
+              </div>
+              <button class="btn-small" type="button" id="btnBathCenter" style="width:100%;">По центру комнаты</button>
+              <div class="bath-hint">
+                Отдельно стоящая ванна ставится поверх готового плиточного пола (без вычетов стен и пола).
+              </div>
+            </div>
+          </div>
+        </div>
+
         <!-- WALL / MAIN TILE SETTINGS -->
         <div class="section-title" id="mainTileTitle">Плитка (см) и раскладка</div>
         <div class="row3">
@@ -933,11 +1118,10 @@
         <!-- CUTOUTS (ROOM MODE ONLY) -->
         <div id="panelCutouts" class="hidden">
           <div class="divider"></div>
-          <div class="section-title">Вырезы на стенах (дверь, окно, ванна)</div>
+          <div class="section-title">Вырезы на стенах (дверь, окно)</div>
           <div class="cutout-actions">
             <button class="btn-small" type="button" onclick="addCutout('door')">+ Дверь</button>
             <button class="btn-small" type="button" onclick="addCutout('window')">+ Окно</button>
-            <button class="btn-small" type="button" onclick="addCutout('bath')">+ Ванна / экран</button>
           </div>
           <div class="cutout-list" id="cutoutList"></div>
         </div>
@@ -960,6 +1144,7 @@
             <button class="view-tab box-tab hidden" data-view="boxFront" type="button" id="tabBoxFront">Короб: фронт</button>
             <button class="view-tab box-tab hidden" data-view="boxSide" type="button" id="tabBoxSide">Короб: бок</button>
             <button class="view-tab box-tab hidden" data-view="boxTop" type="button" id="tabBoxTop">Полка короба</button>
+            <button class="view-tab bath-tab hidden" data-view="bathScreen" type="button" id="tabBathScreen">Экран ванны</button>
             <button class="view-tab" data-view="floor" type="button" id="tabFloor">Пол</button>
           </div>
 
@@ -995,7 +1180,8 @@
               <span class="legend-item"><span class="swatch" style="background:var(--tile-full);border:1px solid var(--tile-full-stroke)"></span>Целая (стена)</span>
               <span class="legend-item"><span class="swatch" style="background:var(--tile-cut);border:1px solid var(--tile-cut-stroke)"></span>Подрезка</span>
               <span class="legend-item room-only hidden"><span class="swatch" style="background:var(--tile-floor-full);border:1px solid var(--tile-floor-stroke)"></span>Пол (целая)</span>
-              <span class="legend-item room-only hidden"><span class="swatch" style="background:var(--cutout-fill);border:1px dashed var(--cutout-stroke)"></span>Вырез (дверь/окно/ванна)</span>
+              <span class="legend-item room-only hidden"><span class="swatch" style="background:var(--cutout-fill);border:1px dashed var(--cutout-stroke)"></span>Вырез (дверь/окно)</span>
+              <span class="legend-item bath-only hidden"><span class="swatch" style="background:#e0f2fe;border:1.5px solid #0284c7"></span>Ванна</span>
               <span class="legend-item box-only hidden"><span class="swatch" style="background:#cbd5e1;border:1.5px solid #475569"></span>Сантехкороб</span>
             </div>
             <span id="viewInfo" style="font-weight:500;"></span>
@@ -1015,15 +1201,15 @@
   <script>
     const state = {
       mode: 'single', // 'single' | 'room'
-      roomView: 'unfold', // 'unfold' | 'view3d' | 'w1'..'w4' | 'boxFront' | 'boxSide' | 'boxTop' | 'floor'
+      roomView: 'unfold', // 'unfold' | 'view3d' | 'w1'..'w4' | 'boxFront' | 'boxSide' | 'boxTop' | 'bathScreen' | 'floor'
       cam3d: { yaw: -0.66, pitch: 0.48, zoom: 1.0, proj: 'persp', wire: true, userMoved: false },
       scene3d: null,
       boxCorner: 'c12', // 'c41' | 'c12' | 'c23' | 'c34'
+      bathWall: 3, // 1 | 2 | 3 | 4
       cutouts: [
-        { id: 1, type: 'door', label: 'Дверь', wall: 1, w: 70, h: 200, x: 25, y: 0 },
-        { id: 2, type: 'bath', label: 'Ванна', wall: 3, w: 170, h: 60, x: 25, y: 0 }
+        { id: 1, type: 'door', label: 'Дверь', wall: 1, w: 70, h: 200, x: 25, y: 0 }
       ],
-      nextCutoutId: 3
+      nextCutoutId: 2
     };
 
     const $ = id => document.getElementById(id);
@@ -1065,7 +1251,7 @@
         $('boxH').value = Math.min(120, Math.max(40, Math.round(num('rHei', 250) * 0.5)));
       }
 
-      $('tabUnfold').textContent = boxOn ? 'Развёртка (стены + короб)' : 'Развёртка (4 стены)';
+      updateUnfoldTabLabel();
       $('tabBoxFront').classList.toggle('hidden', !boxOn);
       $('tabBoxSide').classList.toggle('hidden', !boxOn);
       $('tabBoxTop').classList.toggle('hidden', !(boxOn && isPartial));
@@ -1094,6 +1280,7 @@
       $('panelSingleDims').classList.toggle('hidden', m !== 'single');
       $('panelRoomDims').classList.toggle('hidden', m !== 'room');
       $('panelBox').classList.toggle('hidden', m !== 'room');
+      $('panelBath').classList.toggle('hidden', m !== 'room');
       $('panelFloor').classList.toggle('hidden', m !== 'room');
       $('panelCutouts').classList.toggle('hidden', m !== 'room');
       $('viewTabs').classList.toggle('hidden', m !== 'room');
@@ -1101,6 +1288,7 @@
       $('mainTileTitle').textContent = m === 'room' ? 'Плитка для стен (см)' : 'Плитка (см) и раскладка';
       document.querySelectorAll('.room-only').forEach(el => el.classList.toggle('hidden', m !== 'room'));
       syncBoxUI();
+      syncBathUI();
       renderCutoutsUI();
       recalc();
     }
@@ -1152,12 +1340,83 @@
       recalc();
     });
 
+    function updateUnfoldTabLabel() {
+      const inRoom = state.mode === 'room';
+      const boxOn = inRoom && $('enableBox').checked;
+      const bathScreenOn = inRoom && $('enableBath').checked && $('bathType').value === 'alcove' && $('bathTileScreen').checked;
+      if (boxOn && bathScreenOn) {
+        $('tabUnfold').textContent = 'Развёртка (стены + короб + экран)';
+      } else if (boxOn) {
+        $('tabUnfold').textContent = 'Развёртка (стены + короб)';
+      } else if (bathScreenOn) {
+        $('tabUnfold').textContent = 'Развёртка (стены + экран)';
+      } else {
+        $('tabUnfold').textContent = 'Развёртка (4 стены)';
+      }
+    }
+
+    function syncBathUI() {
+      const inRoom = state.mode === 'room';
+      const bathOn = inRoom && $('enableBath').checked;
+      const isAlcove = $('bathType').value === 'alcove';
+      const tileScreen = $('bathTileScreen').checked;
+      const pos = $('bathPos').value;
+
+      $('bathFields').classList.toggle('hidden', !bathOn);
+      $('bathAlcoveFields').classList.toggle('hidden', !isAlcove);
+      $('bathFreeFields').classList.toggle('hidden', isAlcove);
+      $('bathOffsetWrap').classList.toggle('hidden', pos !== 'offset');
+      $('bathScreenAlignWrap').classList.toggle('hidden', !tileScreen);
+
+      const showScreenTab = bathOn && isAlcove && tileScreen;
+      $('tabBathScreen').classList.toggle('hidden', !showScreenTab);
+      document.querySelectorAll('.bath-only').forEach(el => el.classList.toggle('hidden', !bathOn));
+
+      if (!showScreenTab && state.roomView === 'bathScreen') {
+        setRoomView('unfold');
+      }
+      updateUnfoldTabLabel();
+    }
+
+    // Bath panel listeners
+    $('bathWallPicker').addEventListener('click', e => {
+      const btn = e.target.closest('.bath-wall-btn');
+      if (!btn) return;
+      state.bathWall = parseInt(btn.dataset.wall, 10) || 3;
+      document.querySelectorAll('.bath-wall-btn').forEach(b => b.classList.toggle('active', b === btn));
+      recalc();
+    });
+
+    ['enableBath', 'bathType', 'bathPos', 'bathTileScreen', 'bathTileUnder', 'bathTileBehind', 'bathOrient', 'bathScreenAlign'].forEach(id => {
+      $(id).addEventListener('change', () => {
+        syncBathUI();
+        recalc();
+      });
+    });
+
+    ['bathLen', 'bathWid', 'bathHei', 'bathOffset', 'bathFreeX', 'bathFreeY'].forEach(id => {
+      $(id).addEventListener('input', recalc);
+      $(id).addEventListener('change', recalc);
+    });
+
+    $('btnBathCenter').addEventListener('click', () => {
+      const L = Math.max(50, num('rLen', 220));
+      const W = Math.max(50, num('rWid', 170));
+      const bLen = Math.max(80, num('bathLen', 170));
+      const bWid = Math.max(50, num('bathWid', 70));
+      const alongL = $('bathOrient').value === 'alongL';
+      const fw = Math.min(alongL ? bLen : bWid, L - 10);
+      const fh = Math.min(alongL ? bWid : bLen, W - 10);
+      $('bathFreeX').value = Math.max(0, Math.round((L - fw) / 2));
+      $('bathFreeY').value = Math.max(0, Math.round((W - fh) / 2));
+      recalc();
+    });
+
     // Cutouts CRUD
     window.addCutout = function(type) {
       const presets = {
         door: { label: 'Дверь', wall: 1, w: 70, h: 200, x: 20, y: 0 },
-        window: { label: 'Окно', wall: 2, w: 80, h: 100, x: 45, y: 110 },
-        bath: { label: 'Ванна', wall: 3, w: 170, h: 60, x: 0, y: 0 }
+        window: { label: 'Окно', wall: 2, w: 80, h: 100, x: 45, y: 110 }
       };
       const p = presets[type] || presets.door;
       state.cutouts.push({ id: state.nextCutoutId++, type, ...p });
@@ -1209,8 +1468,13 @@
     }
 
     // Bind all static inputs
+    const bathInputIds = new Set([
+      'enableBath', 'bathType', 'bathLen', 'bathWid', 'bathHei',
+      'bathPos', 'bathOffset', 'bathTileUnder', 'bathTileScreen',
+      'bathScreenAlign', 'bathTileBehind', 'bathOrient', 'bathFreeX', 'bathFreeY'
+    ]);
     document.querySelectorAll('input, select').forEach(el => {
-      if (['enableBox', 'boxType', 'enableFloor'].includes(el.id)) return;
+      if (['enableBox', 'boxType', 'enableFloor'].includes(el.id) || bathInputIds.has(el.id)) return;
       el.addEventListener('input', recalc);
       el.addEventListener('change', recalc);
     });
@@ -1293,7 +1557,11 @@
       return st + shift;
     }
 
-    function computeSurface({ W, H, tw, th, groutMm, pattern, align, alignY = null, shiftX = 0, shiftY = 0, overrideStartY = null, cutouts = [] }) {
+    function computeSurface({
+      W, H, tw, th, groutMm, pattern, align, alignY = null,
+      shiftX = 0, shiftY = 0, overrideStartX = null, overrideStartY = null,
+      diagCenter = null, sliverIgnoreRect = null, sliverCheckRect = null, cutouts = []
+    }) {
       const g = groutMm / 10; // cm
       const stepX = tw + g;
       const stepY = th + g;
@@ -1302,11 +1570,13 @@
       let cutCount = 0;
       let minCut = Infinity;
 
+      const isInsideRect = (x1, y1, x2, y2, r) => (
+        r && x1 >= r.x - 0.05 && x2 <= r.x + r.w + 0.05 && y1 >= r.y - 0.05 && y2 <= r.y + r.h + 0.05
+      );
+
       const isCoveredByCutout = (x1, y1, x2, y2) => {
         for (const c of cutouts) {
-          if (x1 >= c.x - 0.05 && x2 <= c.x + c.w + 0.05 && y1 >= c.y - 0.05 && y2 <= c.y + c.h + 0.05) {
-            return true;
-          }
+          if (isInsideRect(x1, y1, x2, y2, c)) return true;
         }
         return false;
       };
@@ -1338,7 +1608,9 @@
       };
 
       if (pattern !== 'diag') {
-        const startX = computeAxisStart(W, tw, g, align, shiftX, false);
+        const startX = overrideStartX !== null
+          ? overrideStartX
+          : computeAxisStart(W, tw, g, align, shiftX, false);
         const startY = overrideStartY !== null
           ? overrideStartY
           : computeAxisStart(H, th, g, alignY || align, shiftY, true);
@@ -1363,15 +1635,36 @@
 
             if (isCut) {
               cutCount++;
-              if (cutByEdge) {
-                if (visW < tw - 0.15) minCut = Math.min(minCut, visW);
-                if (visH < th - 0.15) minCut = Math.min(minCut, visH);
-              }
-              if (cutByHole) {
-                checkBoxSliver(cx1, cy1, cx2, cy2);
-              }
             } else {
               fullCount++;
+            }
+
+            // Sliver check (strictly within visible zone when sliverCheckRect/sliverIgnoreRect are specified)
+            if (!isInsideRect(cx1, cy1, cx2, cy2, sliverIgnoreRect)) {
+              if (sliverCheckRect && sliverIgnoreRect) {
+                const B = sliverIgnoreRect;
+                const S = sliverCheckRect;
+                const ovBx = Math.min(cx2, B.x + B.w) - Math.max(cx1, B.x);
+                const ovBy = Math.min(cy2, B.y + B.h) - Math.max(cy1, B.y);
+                const ovSx = Math.min(cx2, S.x + S.w) - Math.max(cx1, S.x);
+                const ovSy = Math.min(cy2, S.y + S.h) - Math.max(cy1, S.y);
+                if (ovSx > 0.1 && ovSy > 0.1) {
+                  if (ovBx > 0.1 && ovBy > 0.1) {
+                    if (ovSx < tw - 0.15) minCut = Math.min(minCut, ovSx);
+                    if (ovSy < th - 0.15) minCut = Math.min(minCut, ovSy);
+                  } else if (cutByEdge) {
+                    if (visW < tw - 0.15) minCut = Math.min(minCut, visW);
+                    if (visH < th - 0.15) minCut = Math.min(minCut, visH);
+                  }
+                  if (cutByHole) checkBoxSliver(cx1, cy1, cx2, cy2);
+                }
+              } else if (isCut) {
+                if (cutByEdge) {
+                  if (visW < tw - 0.15) minCut = Math.min(minCut, visW);
+                  if (visH < th - 0.15) minCut = Math.min(minCut, visH);
+                }
+                if (cutByHole) checkBoxSliver(cx1, cy1, cx2, cy2);
+              }
             }
 
             tiles.push({ kind: 'rect', x: cx1, y: cy1, w: visW, h: visH, isCut });
@@ -1380,7 +1673,8 @@
         }
       } else {
         // Diagonal 45 deg
-        const cx = W / 2 + shiftX, cy = H / 2 + shiftY;
+        const cx = (diagCenter ? diagCenter[0] : W / 2) + shiftX;
+        const cy = (diagCenter ? diagCenter[1] : H / 2) + shiftY;
         const diag = Math.hypot(W, H);
         const halfN = Math.ceil(diag / Math.min(stepX, stepY)) + 2;
         const cos45 = Math.SQRT1_2, sin45 = Math.SQRT1_2;
@@ -1454,6 +1748,96 @@
       };
     }
 
+    function getBathGeometry({ type, wall, bLen, bWid, bHei, pos, offset, orient, freeX, freeY, L, W, H }) {
+      const effH = Math.min(Math.max(30, bHei), Math.max(30, H - 15));
+
+      if (type === 'freestanding') {
+        const alongL = orient !== 'alongW';
+        const fw = Math.min(Math.max(50, alongL ? bLen : bWid), Math.max(50, L - 10));
+        const fh = Math.min(Math.max(50, alongL ? bWid : bLen), Math.max(50, W - 10));
+        const fx = Math.min(Math.max(0, freeX), Math.max(0, L - fw));
+        const fy = Math.min(Math.max(0, freeY), Math.max(0, W - fh));
+        return {
+          type: 'freestanding', orient: alongL ? 'alongL' : 'alongW',
+          effL: alongL ? fw : fh, effW: alongL ? fh : fw, effH,
+          floorRect: { x: fx, y: fy, w: fw, h: fh }, visFloorRect: null,
+          bounds: { x0: fx, x1: fx + fw, y0: 0, y1: effH, z0: W - (fy + fh), z1: W - fy },
+          wallContacts: {}, screenFaces: [], cutCaps: []
+        };
+      }
+
+      const wNum = [1, 2, 3, 4].includes(wall) ? wall : 3;
+      const span = (wNum === 1 || wNum === 3) ? L : W;
+      const depthMax = (wNum === 1 || wNum === 3) ? W : L;
+      const effL = Math.min(Math.max(60, bLen), span);
+      const effW = Math.min(Math.max(40, bWid), Math.max(40, depthMax - 15));
+
+      let u0 = 0;
+      if (pos === 'right') u0 = span - effL;
+      else if (pos === 'center') u0 = (span - effL) / 2;
+      else if (pos === 'offset') u0 = Math.min(Math.max(0, offset), span - effL);
+      const u1 = u0 + effL;
+
+      let x0, x1, z0, z1, floorRect, visFloorRect, frontSpec;
+      if (wNum === 1) {
+        x0 = u0; x1 = u1; z0 = 0; z1 = effW;
+        floorRect = { x: x0, y: W - effW, w: effL, h: effW };
+        visFloorRect = { x: 0, y: 0, w: L, h: W - effW };
+        frontSpec = { side: 'z1', W: effL, H: effH, origin: [x0, 0, z1], uVec: [1, 0, 0], vVec: [0, 1, 0], normal: [0, 0, 1], center: [(x0 + x1) / 2, effH / 2, z1] };
+      } else if (wNum === 2) {
+        x0 = L - effW; x1 = L; z0 = u0; z1 = u1;
+        floorRect = { x: L - effW, y: W - u1, w: effW, h: effL };
+        visFloorRect = { x: 0, y: 0, w: L - effW, h: W };
+        frontSpec = { side: 'x0', W: effL, H: effH, origin: [x0, 0, z0], uVec: [0, 0, 1], vVec: [0, 1, 0], normal: [-1, 0, 0], center: [x0, effH / 2, (z0 + z1) / 2] };
+      } else if (wNum === 3) {
+        x0 = L - u1; x1 = L - u0; z0 = W - effW; z1 = W;
+        floorRect = { x: x0, y: 0, w: effL, h: effW };
+        visFloorRect = { x: 0, y: effW, w: L, h: W - effW };
+        frontSpec = { side: 'z0', W: effL, H: effH, origin: [x1, 0, z0], uVec: [-1, 0, 0], vVec: [0, 1, 0], normal: [0, 0, -1], center: [(x0 + x1) / 2, effH / 2, z0] };
+      } else {
+        x0 = 0; x1 = effW; z0 = W - u1; z1 = W - u0;
+        floorRect = { x: 0, y: u0, w: effW, h: effL };
+        visFloorRect = { x: effW, y: 0, w: L - effW, h: W };
+        frontSpec = { side: 'x1', W: effL, H: effH, origin: [x1, 0, z1], uVec: [0, 0, -1], vVec: [0, 1, 0], normal: [1, 0, 0], center: [x1, effH / 2, (z0 + z1) / 2] };
+      }
+
+      const wallContacts = {};
+      if (z0 <= 0.5) wallContacts[1] = { u0: x0, u1: x1 };
+      if (L - x1 <= 0.5) wallContacts[2] = { u0: z0, u1: z1 };
+      if (W - z1 <= 0.5) wallContacts[3] = { u0: L - x1, u1: L - x0 };
+      if (x0 <= 0.5) wallContacts[4] = { u0: W - z1, u1: W - z0 };
+
+      const screenFaces = [{ id: 'bathFront', isFront: true, name: 'Экран ванны: фронт', shortLabel: 'Фронт', ...frontSpec }];
+      const endCandidates = [];
+      if (wNum === 1 || wNum === 3) {
+        if (x0 > 0.5) endCandidates.push({ side: 'x0', W: effW, H: effH, origin: [x0, 0, z0], uVec: [0, 0, 1], vVec: [0, 1, 0], normal: [-1, 0, 0], center: [x0, effH / 2, (z0 + z1) / 2] });
+        if (L - x1 > 0.5) endCandidates.push({ side: 'x1', W: effW, H: effH, origin: [x1, 0, z1], uVec: [0, 0, -1], vVec: [0, 1, 0], normal: [1, 0, 0], center: [x1, effH / 2, (z0 + z1) / 2] });
+      } else {
+        if (z0 > 0.5) endCandidates.push({ side: 'z0', W: effW, H: effH, origin: [x1, 0, z0], uVec: [-1, 0, 0], vVec: [0, 1, 0], normal: [0, 0, -1], center: [(x0 + x1) / 2, effH / 2, z0] });
+        if (W - z1 > 0.5) endCandidates.push({ side: 'z1', W: effW, H: effH, origin: [x0, 0, z1], uVec: [1, 0, 0], vVec: [0, 1, 0], normal: [0, 0, 1], center: [(x0 + x1) / 2, effH / 2, z1] });
+      }
+      endCandidates.forEach((ec, idx) => {
+        const multi = endCandidates.length > 1;
+        screenFaces.push({
+          id: `bathEnd${idx}`, isFront: false,
+          name: multi ? `Экран ванны: торец ${idx + 1}` : 'Экран ванны: торец',
+          shortLabel: multi ? `Торец ${idx + 1}` : 'Торец', ...ec
+        });
+      });
+
+      const cutCaps = [];
+      if (z0 <= 0.5) cutCaps.push({ id: 'bathCapZ0', isCutCap: true, normal: [0, 0, -1], center: [(x0 + x1) / 2, effH / 2, z0], pts3d: [[x0, 0, z0], [x1, 0, z0], [x1, effH, z0], [x0, effH, z0]] });
+      if (W - z1 <= 0.5) cutCaps.push({ id: 'bathCapZ1', isCutCap: true, normal: [0, 0, 1], center: [(x0 + x1) / 2, effH / 2, z1], pts3d: [[x0, 0, z1], [x1, 0, z1], [x1, effH, z1], [x0, effH, z1]] });
+      if (x0 <= 0.5) cutCaps.push({ id: 'bathCapX0', isCutCap: true, normal: [-1, 0, 0], center: [x0, effH / 2, (z0 + z1) / 2], pts3d: [[x0, 0, z0], [x0, 0, z1], [x0, effH, z1], [x0, effH, z0]] });
+      if (L - x1 <= 0.5) cutCaps.push({ id: 'bathCapX1', isCutCap: true, normal: [1, 0, 0], center: [x1, effH / 2, (z0 + z1) / 2], pts3d: [[x1, 0, z0], [x1, 0, z1], [x1, effH, z1], [x1, effH, z0]] });
+
+      return {
+        type: 'alcove', wall: wNum, effL, effW, effH,
+        floorRect, visFloorRect, bounds: { x0, x1, y0: 0, y1: effH, z0, z1 },
+        wallContacts, screenFaces, cutCaps
+      };
+    }
+
     function recalc() {
       const tw = Math.max(2, num('tWidth', 60));
       const th = Math.max(2, num('tHeight', 30));
@@ -1502,126 +1886,118 @@
         const H = Math.max(50, num('rHei', 250));
 
         const boxOn = $('enableBox').checked;
-        const boxType = $('boxType').value; // 'full' | 'partial'
+        const boxType = $('boxType').value;
         const isPartial = boxOn && boxType === 'partial';
         const boxA = Math.min(Math.max(10, num('boxA', 60)), Math.max(10, L - 20));
         const boxB = Math.min(Math.max(10, num('boxB', 40)), Math.max(10, W - 20));
         const boxH = isPartial ? Math.min(Math.max(20, num('boxH', 120)), Math.max(20, H - 10)) : H;
         const boxFrontAlign = $('boxFrontAlign').value;
 
-        let boxGeo = null;
-        if (boxOn) {
-          boxGeo = getBoxGeometry(state.boxCorner, L, W, H, boxA, boxB, boxH, isPartial);
-        }
+        const boxGeo = boxOn ? getBoxGeometry(state.boxCorner, L, W, H, boxA, boxB, boxH, isPartial) : null;
 
-        // Shared vertical startY so horizontal grout seams on box match walls
+        const bathOn = $('enableBath').checked;
+        const bathType = $('bathType').value;
+        const bathTileUnder = $('bathTileUnder').checked;
+        const bathTileScreen = $('bathTileScreen').checked;
+        const bathScreenAlign = $('bathScreenAlign').value;
+        const bathTileBehind = $('bathTileBehind').checked;
+        const bathGeo = bathOn ? getBathGeometry({
+          type: bathType, wall: state.bathWall,
+          bLen: num('bathLen', 170), bWid: num('bathWid', 70), bHei: num('bathHei', 60),
+          pos: $('bathPos').value, offset: num('bathOffset', 0),
+          orient: $('bathOrient').value, freeX: num('bathFreeX', 25), freeY: num('bathFreeY', 50),
+          L, W, H
+        }) : null;
+        const isAlcoveBath = !!(bathOn && bathGeo && bathGeo.type === 'alcove');
+
         const wallStartY = computeAxisStart(H, th, grout / 10, align, shiftY, true);
 
         const wallDefs = [
-          { key: 'w1', num: 1, name: 'Стена 1 (длина)', W: L, H, shortNote: '' },
-          { key: 'w2', num: 2, name: 'Стена 2 (ширина)', W: W, H, shortNote: '' },
-          { key: 'w3', num: 3, name: 'Стена 3 (длина)', W: L, H, shortNote: '' },
-          { key: 'w4', num: 4, name: 'Стена 4 (ширина)', W: W, H, shortNote: '' }
+          { key: 'w1', num: 1, name: 'Стена 1 (длина)', W: L, H },
+          { key: 'w2', num: 2, name: 'Стена 2 (ширина)', W: W, H },
+          { key: 'w3', num: 3, name: 'Стена 3 (длина)', W: L, H },
+          { key: 'w4', num: 4, name: 'Стена 4 (ширина)', W: W, H }
         ];
 
         const walls = wallDefs.map(wd => {
-          let effW = wd.W;
-          let shortNote = '';
+          let effW = wd.W, offLeft = 0;
+          const notes = [];
           const cuts = state.cutouts.filter(c => c.wall === wd.num).map(c => ({ ...c }));
 
           if (boxOn && boxGeo) {
             const { attach } = boxGeo;
             if (wd.num === attach.lWall) {
-              if (!isPartial) {
-                effW = L - boxA;
-                shortNote = `укороч. −${boxA}`;
-              } else {
-                const bx = attach.lSide === 'left' ? 0 : (L - boxA);
-                cuts.push({ x: bx, y: 0, w: boxA, h: boxH, label: 'Короб', isBox: true });
-                shortNote = 'вычет короба';
-              }
+              if (!isPartial) { effW = L - boxA; if (attach.lSide === 'left') offLeft = boxA; notes.push(`укороч. −${boxA}`); }
+              else { cuts.push({ x: attach.lSide === 'left' ? 0 : (L - boxA), y: 0, w: boxA, h: boxH, label: 'Короб', isBox: true }); notes.push('вычет короба'); }
             } else if (wd.num === attach.wWall) {
-              if (!isPartial) {
-                effW = W - boxB;
-                shortNote = `укороч. −${boxB}`;
+              if (!isPartial) { effW = W - boxB; if (attach.wSide === 'left') offLeft = boxB; notes.push(`укороч. −${boxB}`); }
+              else { cuts.push({ x: attach.wSide === 'left' ? 0 : (W - boxB), y: 0, w: boxB, h: boxH, label: 'Короб', isBox: true }); notes.push('вычет короба'); }
+            }
+          }
+
+          let bathOverlay = null;
+          if (isAlcoveBath && bathGeo.wallContacts[wd.num]) {
+            const ct = bathGeo.wallContacts[wd.num];
+            const cu0 = Math.max(0, ct.u0 - offLeft);
+            const cu1 = Math.min(effW, ct.u1 - offLeft);
+            if (cu1 - cu0 > 0.5) {
+              if (!bathTileBehind) {
+                cuts.push({ x: cu0, y: 0, w: cu1 - cu0, h: bathGeo.effH, label: 'Ванна', isBath: true });
+                notes.push('вычет ванны');
               } else {
-                const bx = attach.wSide === 'left' ? 0 : (W - boxB);
-                cuts.push({ x: bx, y: 0, w: boxB, h: boxH, label: 'Короб', isBox: true });
-                shortNote = 'вычет короба';
+                bathOverlay = { x: cu0, y: 0, w: cu1 - cu0, h: bathGeo.effH };
               }
             }
           }
 
-          return {
-            ...wd,
-            W: effW,
-            shortNote,
-            res: computeSurface({
-              W: effW, H: wd.H, tw, th, groutMm: grout,
-              pattern, align, shiftX, shiftY,
-              overrideStartY: pattern !== 'diag' ? wallStartY : null,
-              cutouts: cuts
-            })
-          };
+          const res = computeSurface({
+            W: effW, H: wd.H, tw, th, groutMm: grout, pattern, align, shiftX, shiftY,
+            overrideStartY: pattern !== 'diag' ? wallStartY : null, cutouts: cuts
+          });
+          res.bathOverlay = bathOverlay;
+          return { ...wd, W: effW, shortNote: notes.join(', '), res };
         });
 
-        // Plumbing box surfaces (tiled with wall tile)
         const boxSurfaces = [];
         let boxFront = null, boxSide = null, boxTop = null;
         if (boxOn) {
           boxFront = {
-            key: 'boxFront',
-            shortLabel: 'Фронт',
+            key: 'boxFront', shortLabel: 'Фронт',
             name: boxFrontAlign === 'center' ? 'Короб: фронт (под люк)' : 'Короб: фронт',
-            W: boxA,
-            H: boxH,
-            isBoxFace: true,
-            res: computeSurface({
-              W: boxA, H: boxH, tw, th, groutMm: grout,
-              pattern, align: boxFrontAlign,
-              shiftX: 0, shiftY: 0,
-              overrideStartY: pattern !== 'diag' ? wallStartY : null,
-              cutouts: []
-            })
+            W: boxA, H: boxH, isBoxFace: true,
+            res: computeSurface({ W: boxA, H: boxH, tw, th, groutMm: grout, pattern, align: boxFrontAlign, overrideStartY: pattern !== 'diag' ? wallStartY : null })
           };
           boxSide = {
-            key: 'boxSide',
-            shortLabel: 'Бок',
-            name: 'Короб: бок',
-            W: boxB,
-            H: boxH,
-            isBoxFace: true,
-            res: computeSurface({
-              W: boxB, H: boxH, tw, th, groutMm: grout,
-              pattern, align,
-              shiftX: 0, shiftY: 0,
-              overrideStartY: pattern !== 'diag' ? wallStartY : null,
-              cutouts: []
-            })
+            key: 'boxSide', shortLabel: 'Бок', name: 'Короб: бок',
+            W: boxB, H: boxH, isBoxFace: true,
+            res: computeSurface({ W: boxB, H: boxH, tw, th, groutMm: grout, pattern, align, overrideStartY: pattern !== 'diag' ? wallStartY : null })
           };
           boxSurfaces.push(boxFront, boxSide);
-
           if (isPartial) {
             boxTop = {
-              key: 'boxTop',
-              shortLabel: 'Полка',
-              name: 'Короб: полка (верх)',
-              W: boxA,
-              H: boxB,
-              isBoxFace: true,
-              isShelf: true,
-              res: computeSurface({
-                W: boxA, H: boxB, tw, th, groutMm: grout,
-                pattern, align: boxFrontAlign, alignY: align,
-                shiftX: 0, shiftY: 0,
-                cutouts: []
-              })
+              key: 'boxTop', shortLabel: 'Полка', name: 'Короб: полка (верх)',
+              W: boxA, H: boxB, isBoxFace: true, isShelf: true,
+              res: computeSurface({ W: boxA, H: boxB, tw, th, groutMm: grout, pattern, align: boxFrontAlign, alignY: align })
             };
             boxSurfaces.push(boxTop);
           }
         }
 
-        const allWallSurfaces = [...walls, ...boxSurfaces];
+        const bathScreenSurfaces = [];
+        if (isAlcoveBath && bathTileScreen) {
+          bathGeo.screenFaces.forEach(sf => {
+            bathScreenSurfaces.push({
+              ...sf, isBathFace: true,
+              res: computeSurface({
+                W: sf.W, H: sf.H, tw, th, groutMm: grout, pattern,
+                align: sf.isFront ? bathScreenAlign : align,
+                overrideStartY: pattern !== 'diag' ? wallStartY : null
+              })
+            });
+          });
+        }
+
+        const allWallSurfaces = [...walls, ...boxSurfaces, ...bathScreenSurfaces];
         const wallArea = allWallSurfaces.reduce((s, w) => s + w.res.netArea, 0);
         const wallFull = allWallSurfaces.reduce((s, w) => s + w.res.fullCount, 0);
         const wallCut = allWallSurfaces.reduce((s, w) => s + w.res.cutCount, 0);
@@ -1630,10 +2006,11 @@
         const wallPacks = Math.ceil(wallWithRes / perPack);
         const wallCost = wallPacks * packPrice;
 
-        // Floor (L-shaped when plumbing box is enabled)
         const floorOn = $('enableFloor').checked;
         let floorRes = null, floorWithRes = 0, floorPacks = 0, floorCost = 0;
-        const floorCutouts = (boxOn && boxGeo) ? [boxGeo.floorCutout] : [];
+        const floorCutouts = [];
+        if (boxOn && boxGeo) floorCutouts.push(boxGeo.floorCutout);
+        if (isAlcoveBath && !bathTileUnder) floorCutouts.push({ ...bathGeo.floorRect, label: 'Ванна', isBath: true });
         if (floorOn) {
           const ftw = Math.max(2, num('ftWidth', 45));
           const fth = Math.max(2, num('ftHeight', 45));
@@ -1644,9 +2021,25 @@
           const fPerPack = Math.max(1, num('fPerPack', 8));
           const fPrice = num('fPackPrice', 0);
 
+          let fOverrideStartX = null, fOverrideStartY = null, fDiagCenter = null;
+          let fSliverIgnore = null, fSliverCheck = null;
+          if (isAlcoveBath && bathGeo.visFloorRect) {
+            const vr = bathGeo.visFloorRect;
+            if (fp !== 'diag') {
+              fOverrideStartX = vr.x + computeAxisStart(vr.w, ftw, fg / 10, fa, fShiftX, false);
+              fOverrideStartY = vr.y + computeAxisStart(vr.h, fth, fg / 10, fa, fShiftY, true);
+            } else {
+              fDiagCenter = [vr.x + vr.w / 2, vr.y + vr.h / 2];
+            }
+            fSliverIgnore = bathGeo.floorRect;
+            fSliverCheck = vr;
+          }
+
           floorRes = computeSurface({
-            W: L, H: W, tw: ftw, th: fth, groutMm: fg,
-            pattern: fp, align: fa, shiftX: fShiftX, shiftY: fShiftY,
+            W: L, H: W, tw: ftw, th: fth, groutMm: fg, pattern: fp, align: fa,
+            shiftX: fShiftX, shiftY: fShiftY,
+            overrideStartX: fOverrideStartX, overrideStartY: fOverrideStartY,
+            diagCenter: fDiagCenter, sliverIgnoreRect: fSliverIgnore, sliverCheckRect: fSliverCheck,
             cutouts: floorCutouts
           });
           floorWithRes = Math.ceil(floorRes.totalBase * (1 + fResPct / 100));
@@ -1656,75 +2049,67 @@
 
         const totalArea = wallArea + (floorRes ? floorRes.netArea : 0);
         const totalCost = wallCost + floorCost;
-        const wallLabelSub = boxOn ? `стены+короб ${wallArea.toFixed(2)}` : `стены ${wallArea.toFixed(2)}`;
+        const wallParts = ['стены'];
+        if (boxOn) wallParts.push('короб');
+        if (bathScreenSurfaces.length) wallParts.push('экран');
+        const wallLabelCap = wallParts.map((s, i) => i === 0 ? s[0].toUpperCase() + s.slice(1) : s).join(' + ');
+        const wallLabelSub = `${wallParts.join('+')} ${wallArea.toFixed(2)}`;
 
         $('statsGrid').innerHTML = `
           <div class="stat"><div class="k">Общая площадь</div><div class="v">${totalArea.toFixed(2)} м²</div><div class="sub">${wallLabelSub}${floorRes ? ` + пол ${floorRes.netArea.toFixed(2)}` : ''}</div></div>
-          <div class="stat"><div class="k">${boxOn ? 'Стены + короб' : 'Стены'} (запас ${reserve}%)</div><div class="v">${wallWithRes} шт.</div><div class="sub">${wallPacks} уп. (цел. ${wallFull} + рез. ${wallCut})</div></div>
+          <div class="stat"><div class="k">${wallLabelCap} (запас ${reserve}%)</div><div class="v">${wallWithRes} шт.</div><div class="sub">${wallPacks} уп. (цел. ${wallFull} + рез. ${wallCut})</div></div>
           <div class="stat"><div class="k">Пол (с запасом)</div><div class="v">${floorRes ? floorWithRes + ' шт.' : 'выкл.'}</div><div class="sub">${floorRes ? `${floorPacks} уп. (цел. ${floorRes.fullCount} + рез. ${floorRes.cutCount})` : 'только стены'}</div></div>
-          <div class="stat highlight"><div class="k">Итого смета</div><div class="v">${totalCost > 0 ? fmtNum(totalCost) + ' ₽' : '—'}</div><div class="sub">${boxOn ? 'стены+короб' : 'стены'} ${fmtNum(wallCost)} ₽${floorRes ? ` + пол ${fmtNum(floorCost)} ₽` : ''}</div></div>
+          <div class="stat highlight"><div class="k">Итого смета</div><div class="v">${totalCost > 0 ? fmtNum(totalCost) + ' ₽' : '—'}</div><div class="sub">${wallParts.join('+')} ${fmtNum(wallCost)} ₽${floorRes ? ` + пол ${fmtNum(floorCost)} ₽` : ''}</div></div>
         `;
 
-        // Warnings
         const warns = [];
-        walls.forEach(w => {
-          if (w.res.minCut !== null && w.res.minCut < 5) {
-            warns.push(`⚠️ ${w.name}: узкая подрезка ${w.res.minCut.toFixed(1)} см.`);
+        if (boxOn && boxGeo && bathOn && bathGeo) {
+          const bc = boxGeo.floorCutout, br = bathGeo.floorRect;
+          if (Math.min(bc.x + bc.w, br.x + br.w) - Math.max(bc.x, br.x) > 1 && Math.min(bc.y + bc.h, br.y + br.h) - Math.max(bc.y, br.y) > 1) {
+            warns.push('⚠️ Сантехкороб и ванна пересекаются на плане — измените угол короба, стену или положение ванны.');
           }
-        });
+        }
+        walls.forEach(w => { if (w.res.minCut !== null && w.res.minCut < 5) warns.push(`⚠️ ${w.name}: узкая подрезка ${w.res.minCut.toFixed(1)} см.`); });
         if (boxFront && boxFront.res.minCut !== null && boxFront.res.minCut < 5) {
-          const extra = boxFrontAlign === 'center'
-            ? ' (режим «под люк» держит целую плитку в центре; можно чуть увеличить ширину A или сменить выравнивание)'
-            : '';
-          warns.push(`⚠️ Короб (фронт): узкая подрезка ${boxFront.res.minCut.toFixed(1)} см${extra}.`);
+          warns.push(`⚠️ Короб (фронт): узкая подрезка ${boxFront.res.minCut.toFixed(1)} см${boxFrontAlign === 'center' ? ' (режим «под люк» держит целую плитку в центре)' : ''}.`);
         }
-        if (boxSide && boxSide.res.minCut !== null && boxSide.res.minCut < 5) {
-          warns.push(`⚠️ Короб (бок): узкая подрезка ${boxSide.res.minCut.toFixed(1)} см — при необходимости чуть увеличьте глубину B.`);
-        }
-        if (boxTop && boxTop.res.minCut !== null && boxTop.res.minCut < 5) {
-          warns.push(`⚠️ Короб (полка): узкая подрезка ${boxTop.res.minCut.toFixed(1)} см.`);
-        }
+        if (boxSide && boxSide.res.minCut !== null && boxSide.res.minCut < 5) warns.push(`⚠️ Короб (бок): узкая подрезка ${boxSide.res.minCut.toFixed(1)} см.`);
+        if (boxTop && boxTop.res.minCut !== null && boxTop.res.minCut < 5) warns.push(`⚠️ Короб (полка): узкая подрезка ${boxTop.res.minCut.toFixed(1)} см.`);
+        bathScreenSurfaces.forEach(bs => { if (bs.res.minCut !== null && bs.res.minCut < 5) warns.push(`⚠️ ${bs.name}: узкая подрезка ${bs.res.minCut.toFixed(1)} см.`); });
         if (floorRes && floorRes.minCut !== null && floorRes.minCut < 5) {
-          warns.push(`⚠️ Пол: узкая подрезка ${floorRes.minCut.toFixed(1)} см${boxOn ? ' (попробуйте сдвиг пола X/Y, чтобы убрать полоску у короба)' : ''}.`);
+          warns.push(`⚠️ Пол: узкая подрезка ${floorRes.minCut.toFixed(1)} см${isAlcoveBath ? ' (видимая зона перед ванной; попробуйте сдвиг пола X/Y)' : (boxOn ? ' (попробуйте сдвиг пола X/Y)' : '')}.`);
         }
         $('warningsBox').innerHTML = warns.map(w => `<div class="warn">${w}</div>`).join('');
 
-        // Breakdown table
         let rows = walls.map(w => `
           <tr>
             <td>${w.name} (${w.W}×${w.H}${w.shortNote ? ', ' + w.shortNote : ''})</td>
-            <td>${w.res.netArea.toFixed(2)} м²</td>
-            <td>${w.res.fullCount}</td>
-            <td>${w.res.cutCount}</td>
-            <td>${w.res.totalBase} шт.</td>
-          </tr>
-        `).join('');
-
+            <td>${w.res.netArea.toFixed(2)} м²</td><td>${w.res.fullCount}</td><td>${w.res.cutCount}</td><td>${w.res.totalBase} шт.</td>
+          </tr>`).join('');
         if (boxSurfaces.length) {
           rows += boxSurfaces.map(bs => `
             <tr class="box-row">
               <td>${bs.name} (${bs.W}×${bs.H})</td>
-              <td>${bs.res.netArea.toFixed(2)} м²</td>
-              <td>${bs.res.fullCount}</td>
-              <td>${bs.res.cutCount}</td>
-              <td>${bs.res.totalBase} шт.</td>
-            </tr>
-          `).join('');
+              <td>${bs.res.netArea.toFixed(2)} м²</td><td>${bs.res.fullCount}</td><td>${bs.res.cutCount}</td><td>${bs.res.totalBase} шт.</td>
+            </tr>`).join('');
         }
-
+        if (bathScreenSurfaces.length) {
+          rows += bathScreenSurfaces.map(bs => `
+            <tr class="bath-row">
+              <td>${bs.name} (${bs.W}×${bs.H})</td>
+              <td>${bs.res.netArea.toFixed(2)} м²</td><td>${bs.res.fullCount}</td><td>${bs.res.cutCount}</td><td>${bs.res.totalBase} шт.</td>
+            </tr>`).join('');
+        }
         if (floorRes) {
-          const floorTitle = boxOn
-            ? `Пол Г-образный (${L}×${W} − ${boxA}×${boxB})`
-            : `Пол (${L}×${W})`;
+          const fn = [];
+          if (boxOn) fn.push(`−короб ${boxA}×${boxB}`);
+          if (isAlcoveBath && !bathTileUnder) fn.push(`−ванна ${bathGeo.effL}×${bathGeo.effW}`);
+          else if (bathOn) fn.push('плитка под ванной');
           rows += `
             <tr>
-              <td>${floorTitle}</td>
-              <td>${floorRes.netArea.toFixed(2)} м²</td>
-              <td>${floorRes.fullCount}</td>
-              <td>${floorRes.cutCount}</td>
-              <td>${floorRes.totalBase} шт.</td>
-            </tr>
-          `;
+              <td>Пол (${L}×${W}${fn.length ? ', ' + fn.join(', ') : ''})</td>
+              <td>${floorRes.netArea.toFixed(2)} м²</td><td>${floorRes.fullCount}</td><td>${floorRes.cutCount}</td><td>${floorRes.totalBase} шт.</td>
+            </tr>`;
         }
         rows += `
           <tr>
@@ -1733,53 +2118,55 @@
             <td>${wallFull + (floorRes ? floorRes.fullCount : 0)}</td>
             <td>${wallCut + (floorRes ? floorRes.cutCount : 0)}</td>
             <td>${wallBase + (floorRes ? floorRes.totalBase : 0)} шт.</td>
-          </tr>
-        `;
-        $('breakdownTable').innerHTML = `
-          <thead><tr><th>Поверхность</th><th>Площадь</th><th>Целых</th><th>Подрезок</th><th>Всего</th></tr></thead>
-          <tbody>${rows}</tbody>
-        `;
+          </tr>`;
+        $('breakdownTable').innerHTML = `<thead><tr><th>Поверхность</th><th>Площадь</th><th>Целых</th><th>Подрезок</th><th>Всего</th></tr></thead><tbody>${rows}</tbody>`;
 
-        // Build 3D scene data (reuses exact computed tiles, cutouts, floor, and plumbing box)
+        const bath3d = (bathOn && bathGeo) ? {
+          ...bathGeo, tileScreen: isAlcoveBath && bathTileScreen,
+          tileUnder: !isAlcoveBath || bathTileUnder, tiledFaces: bathScreenSurfaces
+        } : null;
+
         state.scene3d = buildScene3D({
           L, W, H, walls, floorRes, floorOn,
           boxOn, isPartial, boxA, boxB, boxH, corner: state.boxCorner,
-          boxGeo, boxFront, boxSide, boxTop
+          boxGeo, boxFront, boxSide, boxTop, bath3d
         });
 
         const is3D = state.roomView === 'view3d';
         syncCanvasVisibility(is3D);
 
-        // Draw SVG or 3D canvas based on active tab
         if (is3D) {
-          if (!state.cam3d.userMoved) {
-            state.cam3d.yaw = getDefaultYawForCorner(boxOn ? state.boxCorner : 'c12');
-          }
+          if (!state.cam3d.userMoved) state.cam3d.yaw = getDefaultYawForCorner(boxOn ? state.boxCorner : 'c12');
           const projLbl = state.cam3d.proj === 'iso' ? 'изометрия' : 'перспектива';
-          if (boxOn) {
-            const boxDesc = isPartial
-              ? `инсталляция ${boxA}×${boxB}×${boxH} см`
-              : `короб ${boxA}×${boxB}×${H} см`;
-            $('viewInfo').textContent = `3D-вид (${projLbl}) • ${L}×${W}×${H} см • ${boxDesc}`;
-          } else {
-            $('viewInfo').textContent = `3D-вид (${projLbl}) • комната ${L}×${W}×${H} см`;
-          }
+          const bits = [`3D-вид (${projLbl})`, `${L}×${W}×${H} см`];
+          if (boxOn) bits.push(isPartial ? `инсталляция ${boxA}×${boxB}×${boxH}` : `короб ${boxA}×${boxB}`);
+          if (bathOn && bathGeo) bits.push(bathGeo.type === 'freestanding' ? `ванна отд. ${bathGeo.effL}×${bathGeo.effW}` : `ванна С${bathGeo.wall} ${bathGeo.effL}×${bathGeo.effW}`);
+          $('viewInfo').textContent = bits.join(' • ');
           render3D();
         } else if (state.roomView === 'unfold') {
-          if (boxOn) {
-            const boxDesc = isPartial
-              ? `короб-инсталляция ${boxA}×${boxB}×${boxH} см (угол ${boxGeo.attach.cornerName})`
-              : `короб до потолка ${boxA}×${boxB}×${H} см (угол ${boxGeo.attach.cornerName})`;
-            $('viewInfo').textContent = `Развёртка стен • ${boxDesc}`;
-          } else {
-            $('viewInfo').textContent = `Развёртка 4 стен • периметр ${2 * (L + W)} см × высота ${H} см`;
-          }
-          drawUnfoldSVG(walls, H, boxOn ? { corner: state.boxCorner, isPartial, boxFront, boxSide, boxTop, boxH } : null);
+          const bits = [`Развёртка стен • периметр ${2 * (L + W)} × ${H} см`];
+          if (boxOn) bits.push(`короб ${boxA}×${boxB} (${boxGeo.attach.cornerName})`);
+          if (bathScreenSurfaces.length) bits.push(`экран ванны (${bathScreenSurfaces.length} пов.)`);
+          $('viewInfo').textContent = bits.join(' • ');
+          drawUnfoldSVG(
+            walls, H,
+            boxOn ? { corner: state.boxCorner, isPartial, boxFront, boxSide, boxTop, boxH } : null,
+            bathScreenSurfaces.length ? { surfaces: bathScreenSurfaces, effH: bathGeo.effH } : null
+          );
+        } else if (state.roomView === 'bathScreen' && bathScreenSurfaces.length) {
+          $('viewInfo').textContent = `Экран ванны • ${bathScreenSurfaces.map(s => `${s.shortLabel} ${s.W}×${s.H}`).join(' + ')} см (швы синхронизированы со стенами)`;
+          drawBathScreenSVG(bathScreenSurfaces, bathGeo.effH);
         } else if (state.roomView === 'floor' && floorRes) {
-          $('viewInfo').textContent = boxOn
-            ? `Г-образный пол ${L} × ${W} см (вычет короба ${boxA} × ${boxB} см в углу ${boxGeo.attach.cornerName})`
-            : `Пол ${L} × ${W} см`;
-          drawSingleSVG(floorRes, true, 'Пол', { isFloorRoom: true, boxCutout: boxOn ? boxGeo.floorCutout : null });
+          const flBits = [`Пол ${L} × ${W} см`];
+          if (boxOn) flBits.push(`вычет короба ${boxA}×${boxB}`);
+          if (isAlcoveBath) flBits.push(bathTileUnder ? 'плитка под ванной' : `вычет ванны ${bathGeo.effL}×${bathGeo.effW}`);
+          else if (bathOn) flBits.push(`отд. ванна ${bathGeo.effL}×${bathGeo.effW}`);
+          $('viewInfo').textContent = flBits.join(' • ');
+          drawSingleSVG(floorRes, true, 'Пол', {
+            isFloorRoom: true,
+            boxCutout: boxOn ? boxGeo.floorCutout : null,
+            bathFloor: bathOn && bathGeo ? { ...bathGeo, tileUnder: !isAlcoveBath || bathTileUnder } : null
+          });
         } else if (state.roomView === 'boxFront' && boxFront) {
           $('viewInfo').textContent = `${boxFront.name} • ${boxFront.W} × ${boxFront.H} см`;
           drawSingleSVG(boxFront.res, false, boxFront.name);
@@ -1797,7 +2184,7 @@
       }
     }
 
-    function renderTilesMarkup(res, offsetX, offsetY, isFloor, clipId, skipBoxOverlay = false) {
+    function renderTilesMarkup(res, offsetX, offsetY, isFloor, clipId, skipBoxOverlay = false, skipBathOverlay = false) {
       const fillFull = isFloor ? 'var(--tile-floor-full)' : 'var(--tile-full)';
       const strokeFull = isFloor ? 'var(--tile-floor-stroke)' : 'var(--tile-full-stroke)';
       const fillCut = isFloor ? 'var(--tile-floor-cut)' : 'var(--tile-cut)';
@@ -1816,19 +2203,29 @@
           out += `<polygon points="${ptsStr}" fill="${fill}" stroke="${stroke}" stroke-width="0.9"/>`;
         }
       }
-      // Cutouts overlay
       for (const c of res.cutouts) {
         if (c.isBox && skipBoxOverlay) continue;
+        if (c.isBath && skipBathOverlay) continue;
         const cx = offsetX + c.x;
         const cy = offsetY + (res.H - c.y - c.h);
         if (c.isBox) {
           out += `<rect x="${cx.toFixed(2)}" y="${cy.toFixed(2)}" width="${c.w.toFixed(2)}" height="${c.h.toFixed(2)}" fill="url(#boxHatch)" stroke="#475569" stroke-width="1.6"/>`;
           const fs = Math.max(7.5, Math.min(11, Math.min(c.w, c.h) * 0.2));
           out += `<text x="${(cx + c.w / 2).toFixed(1)}" y="${(cy + c.h / 2).toFixed(1)}" text-anchor="middle" dominant-baseline="middle" font-size="${fs.toFixed(1)}" font-weight="700" fill="#1e293b">${c.label}</text>`;
+        } else if (c.isBath) {
+          out += `<rect x="${cx.toFixed(2)}" y="${cy.toFixed(2)}" width="${c.w.toFixed(2)}" height="${c.h.toFixed(2)}" fill="url(#bathHatch)" stroke="#0284c7" stroke-width="1.6"/>`;
+          const fs = Math.max(8, Math.min(11.5, Math.min(c.w, c.h) * 0.22));
+          out += `<text x="${(cx + c.w / 2).toFixed(1)}" y="${(cy + c.h / 2).toFixed(1)}" text-anchor="middle" dominant-baseline="middle" font-size="${fs.toFixed(1)}" font-weight="700" fill="#0369a1">Ванна ${Math.round(c.w)}×${Math.round(c.h)}</text>`;
         } else {
           out += `<rect x="${cx.toFixed(2)}" y="${cy.toFixed(2)}" width="${c.w.toFixed(2)}" height="${c.h.toFixed(2)}" fill="url(#hatch)" stroke="var(--cutout-stroke)" stroke-width="1.5" stroke-dasharray="4 3"/>`;
           out += `<text x="${(cx + c.w / 2).toFixed(1)}" y="${(cy + c.h / 2).toFixed(1)}" text-anchor="middle" dominant-baseline="middle" font-size="11" font-weight="600" fill="#334155">${c.label} ${c.w}×${c.h}</text>`;
         }
+      }
+      if (res.bathOverlay && !skipBathOverlay) {
+        const b = res.bathOverlay;
+        const bx = offsetX + b.x, by = offsetY + (res.H - b.y - b.h);
+        out += `<rect x="${bx.toFixed(2)}" y="${by.toFixed(2)}" width="${b.w.toFixed(2)}" height="${b.h.toFixed(2)}" fill="rgba(224,242,254,0.28)" stroke="#0284c7" stroke-width="1.4" stroke-dasharray="5 3"/>`;
+        out += `<text x="${(bx + b.w / 2).toFixed(1)}" y="${(by + 11).toFixed(1)}" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0369a1">борт ванны (${Math.round(b.h)} см)</text>`;
       }
       out += `</g>`;
       return out;
@@ -1844,63 +2241,84 @@
           <rect width="9" height="9" fill="#cbd5e1" fill-opacity="0.92"/>
           <line x1="0" y1="0" x2="0" y2="9" stroke="#64748b" stroke-width="2"/>
         </pattern>
+        <pattern id="bathHatch" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+          <rect width="9" height="9" fill="#e0f2fe" fill-opacity="0.92"/>
+          <line x1="0" y1="0" x2="0" y2="9" stroke="#7dd3fc" stroke-width="2"/>
+        </pattern>
       `;
     }
 
     function getLShapeFloorPoints(pad, L, W, bc) {
-      // SVG coords: top-left=(pad, pad) corresponds to math (0, W); bottom-right=(pad+L, pad+W) -> math (L, 0)
       const x0 = pad, y0 = pad, x1 = pad + L, y1 = pad + W;
-      const bx0 = pad + bc.x;
-      const bx1 = pad + bc.x + bc.w;
-      const by0 = pad + (W - bc.y - bc.h);
-      const by1 = pad + (W - bc.y);
+      const bx0 = pad + bc.x, bx1 = pad + bc.x + bc.w;
+      const by0 = pad + (W - bc.y - bc.h), by1 = pad + (W - bc.y);
+      if (bc.x === 0 && bc.y > 0) return `${bx1},${y0} ${x1},${y0} ${x1},${y1} ${x0},${y1} ${x0},${by1} ${bx1},${by1}`;
+      if (bc.x > 0 && bc.y > 0) return `${x0},${y0} ${bx0},${y0} ${bx0},${by1} ${x1},${by1} ${x1},${y1} ${x0},${y1}`;
+      if (bc.x > 0 && bc.y === 0) return `${x0},${y0} ${x1},${y0} ${x1},${by0} ${bx0},${by0} ${bx0},${y1} ${x0},${y1}`;
+      return `${x0},${y0} ${x1},${y0} ${x1},${y1} ${bx1},${y1} ${bx1},${by0} ${x0},${by0}`;
+    }
 
-      if (bc.x === 0 && bc.y > 0) {
-        // c41: top-left cutout
-        return `${bx1},${y0} ${x1},${y0} ${x1},${y1} ${x0},${y1} ${x0},${by1} ${bx1},${by1}`;
-      } else if (bc.x > 0 && bc.y > 0) {
-        // c12: top-right cutout
-        return `${x0},${y0} ${bx0},${y0} ${bx0},${by1} ${x1},${by1} ${x1},${y1} ${x0},${y1}`;
-      } else if (bc.x > 0 && bc.y === 0) {
-        // c23: bottom-right cutout
-        return `${x0},${y0} ${x1},${y0} ${x1},${by0} ${bx0},${by0} ${bx0},${y1} ${x0},${y1}`;
+    function renderBathFloorSVG(bf, pad, roomH) {
+      const r = bf.floorRect;
+      const sx = pad + r.x, sy = pad + (roomH - r.y - r.h), sw = r.w, sh = r.h;
+      const op = bf.tileUnder ? 0.80 : 0.98;
+      let out = '';
+
+      if (bf.type === 'freestanding') {
+        const rad = Math.min(sw, sh) * 0.48;
+        const inset = Math.min(8, Math.min(sw, sh) * 0.13);
+        const irad = Math.max(4, rad - inset * 0.85);
+        out += `<rect x="${sx.toFixed(2)}" y="${sy.toFixed(2)}" width="${sw.toFixed(2)}" height="${sh.toFixed(2)}" rx="${rad.toFixed(1)}" ry="${rad.toFixed(1)}" fill="#f8fafc" fill-opacity="${op}" stroke="#0284c7" stroke-width="2"/>`;
+        out += `<rect x="${(sx + inset).toFixed(2)}" y="${(sy + inset).toFixed(2)}" width="${(sw - inset * 2).toFixed(2)}" height="${(sh - inset * 2).toFixed(2)}" rx="${irad.toFixed(1)}" ry="${irad.toFixed(1)}" fill="#e0f2fe" fill-opacity="${op}" stroke="#38bdf8" stroke-width="1.2"/>`;
+        out += `<circle cx="${(sx + sw / 2).toFixed(1)}" cy="${(sy + sh / 2).toFixed(1)}" r="3.2" fill="#fff" stroke="#0284c7" stroke-width="1.2"/>`;
       } else {
-        // c34: bottom-left cutout
-        return `${x0},${y0} ${x1},${y0} ${x1},${y1} ${bx1},${y1} ${bx1},${by0} ${x0},${by0}`;
+        const rim = Math.min(7.5, Math.min(sw, sh) * 0.12);
+        const horiz = sw >= sh;
+        const rimL = horiz ? rim * 1.45 : rim, rimT = horiz ? rim : rim * 1.45;
+        const irad = Math.min(sw - rimL * 2, sh - rimT * 2) * 0.34;
+        if (!bf.tileUnder) out += `<rect x="${sx.toFixed(2)}" y="${sy.toFixed(2)}" width="${sw.toFixed(2)}" height="${sh.toFixed(2)}" fill="#fff"/>`;
+        out += `<rect x="${sx.toFixed(2)}" y="${sy.toFixed(2)}" width="${sw.toFixed(2)}" height="${sh.toFixed(2)}" rx="3" fill="#f0f9ff" fill-opacity="${op}" stroke="#0284c7" stroke-width="1.9"/>`;
+        out += `<rect x="${(sx + rimL).toFixed(2)}" y="${(sy + rimT).toFixed(2)}" width="${Math.max(10, sw - rimL * 2).toFixed(2)}" height="${Math.max(10, sh - rimT * 2).toFixed(2)}" rx="${Math.max(4, irad).toFixed(1)}" fill="#e0f2fe" fill-opacity="${op}" stroke="#38bdf8" stroke-width="1.2"/>`;
+        const dx = horiz ? (sx + rimL + 14) : (sx + sw / 2), dy = horiz ? (sy + sh / 2) : (sy + rimT + 14);
+        out += `<circle cx="${dx.toFixed(1)}" cy="${dy.toFixed(1)}" r="3.2" fill="#fff" stroke="#0284c7" stroke-width="1.2"/>`;
       }
+
+      const bfs = Math.max(8, Math.min(11.5, Math.min(sw, sh) * 0.17));
+      const cx = sx + sw / 2, cy = sy + sh / 2;
+      out += `<text x="${cx.toFixed(1)}" y="${(cy - bfs * 0.45).toFixed(1)}" text-anchor="middle" dominant-baseline="middle" font-size="${bfs.toFixed(1)}" font-weight="700" fill="#0369a1">Ванна</text>`;
+      out += `<text x="${cx.toFixed(1)}" y="${(cy + bfs * 0.72).toFixed(1)}" text-anchor="middle" dominant-baseline="middle" font-size="${(bfs * 0.86).toFixed(1)}" font-weight="600" fill="#0284c7">${Math.round(bf.effL)}×${Math.round(bf.effW)}${bf.tileUnder && bf.type === 'alcove' ? ' (плитка под)' : ''}</text>`;
+      return out;
     }
 
     function drawSingleSVG(res, isFloor, title, opts = {}) {
       const pad = 32;
-      const vw = res.W + pad * 2;
-      const vh = res.H + pad * 2;
+      const vw = res.W + pad * 2, vh = res.H + pad * 2;
       const svg = $('scheme');
       svg.setAttribute('viewBox', `0 0 ${vw} ${vh}`);
 
       const clipId = 'clipSingle';
       const bc = opts.boxCutout || null;
+      const bf = opts.bathFloor || null;
       const fs = Math.max(9, Math.min(13.5, Math.max(res.W, res.H) * 0.042));
 
       let html = '';
       if (isFloor && bc) {
         const polyPts = getLShapeFloorPoints(pad, res.W, res.H, bc);
         html += `<defs>${svgDefs()}<clipPath id="${clipId}"><polygon points="${polyPts}"/></clipPath></defs>`;
-        // Architectural box footprint
-        const bx = pad + bc.x;
-        const by = pad + (res.H - bc.y - bc.h);
+        const bx = pad + bc.x, by = pad + (res.H - bc.y - bc.h);
         html += `<rect x="${bx.toFixed(2)}" y="${by.toFixed(2)}" width="${bc.w.toFixed(2)}" height="${bc.h.toFixed(2)}" fill="url(#boxHatch)" stroke="#64748b" stroke-width="1.2" stroke-dasharray="4 3"/>`;
-        // L-shape floor base + tiles
         html += `<polygon points="${polyPts}" fill="#fff"/>`;
-        html += renderTilesMarkup(res, pad, pad, true, clipId, true);
+        html += renderTilesMarkup(res, pad, pad, true, clipId, true, true);
+        if (bf) html += renderBathFloorSVG(bf, pad, res.H);
         html += `<polygon points="${polyPts}" fill="none" stroke="#1e293b" stroke-width="2"/>`;
-        // Box label inside cutout
         const bfs = Math.max(7.5, Math.min(11.5, Math.min(bc.w, bc.h) * 0.22));
         html += `<text x="${(bx + bc.w / 2).toFixed(1)}" y="${(by + bc.h / 2 - bfs * 0.55).toFixed(1)}" text-anchor="middle" dominant-baseline="middle" font-size="${bfs.toFixed(1)}" font-weight="700" fill="#1e293b">Короб</text>`;
         html += `<text x="${(bx + bc.w / 2).toFixed(1)}" y="${(by + bc.h / 2 + bfs * 0.65).toFixed(1)}" text-anchor="middle" dominant-baseline="middle" font-size="${(bfs * 0.9).toFixed(1)}" font-weight="600" fill="#475569">${bc.w}×${bc.h}</text>`;
       } else {
         html += `<defs>${svgDefs()}<clipPath id="${clipId}"><rect x="${pad}" y="${pad}" width="${res.W}" height="${res.H}"/></clipPath></defs>`;
         html += `<rect x="${pad}" y="${pad}" width="${res.W}" height="${res.H}" fill="#fff" stroke="#334155" stroke-width="1.6"/>`;
-        html += renderTilesMarkup(res, pad, pad, isFloor, clipId, false);
+        html += renderTilesMarkup(res, pad, pad, isFloor, clipId, false, isFloor && !!bf);
+        if (isFloor && bf) html += renderBathFloorSVG(bf, pad, res.H);
         html += `<rect x="${pad}" y="${pad}" width="${res.W}" height="${res.H}" fill="none" stroke="#1e293b" stroke-width="1.8"/>`;
       }
 
@@ -1913,82 +2331,71 @@
         html += `<text x="${pad + res.W / 2}" y="${pad - 10}" text-anchor="middle" font-size="${fs}" font-weight="600" fill="#334155">${title}: ${res.W} см</text>`;
         html += `<text x="${pad - 10}" y="${pad + res.H / 2}" text-anchor="middle" font-size="${fs}" font-weight="600" fill="#334155" transform="rotate(-90 ${pad - 10} ${pad + res.H / 2})">${res.H} см</text>`;
       }
-
       svg.innerHTML = html;
     }
 
-    function drawUnfoldSVG(walls, H, boxInfo) {
-      const gap = 14;
-      const boxGroupGap = 28;
-      const padX = 28;
-      const padTop = 44;
-      const padBot = 24;
+    function drawBathScreenSVG(surfaces, effH) {
+      const gap = 18, padX = 34, padTop = 36, padBot = 24;
+      const totalW = surfaces.reduce((s, p, i) => s + p.W + (i > 0 ? gap : 0), 0);
+      const svg = $('scheme');
+      svg.setAttribute('viewBox', `0 0 ${totalW + padX * 2} ${effH + padTop + padBot}`);
 
-      // Build ordered list of panels to render
-      // Each panel: { title, sub, W, H, res, isBoxFace, extraGapBefore }
+      let defs = svgDefs(), body = '', curX = padX;
+      const fs = Math.max(8, Math.min(12.5, totalW * 0.045));
+
+      surfaces.forEach((p, idx) => {
+        if (idx > 0) curX += gap;
+        const clipId = `clipBS${idx}`;
+        defs += `<clipPath id="${clipId}"><rect x="${curX}" y="${padTop}" width="${p.W}" height="${p.H}"/></clipPath>`;
+        body += `<rect x="${curX}" y="${padTop}" width="${p.W}" height="${p.H}" fill="#fff"/>`;
+        body += renderTilesMarkup(p.res, curX, padTop, false, clipId, false, false);
+        body += `<rect x="${curX}" y="${padTop}" width="${p.W}" height="${p.H}" fill="none" stroke="#0284c7" stroke-width="2"/>`;
+        body += `<text x="${(curX + p.W / 2).toFixed(1)}" y="${(padTop - 11).toFixed(1)}" text-anchor="middle" font-size="${fs.toFixed(1)}" font-weight="700" fill="#0369a1">${p.shortLabel}: ${p.W} см</text>`;
+        curX += p.W;
+      });
+      body += `<text x="${padX - 12}" y="${padTop + effH / 2}" text-anchor="middle" font-size="${fs.toFixed(1)}" font-weight="600" fill="#0369a1" transform="rotate(-90 ${padX - 12} ${padTop + effH / 2})">${effH} см</text>`;
+      svg.innerHTML = `<defs>${defs}</defs>${body}`;
+    }
+
+    function drawUnfoldSVG(walls, H, boxInfo, bathInfo = null) {
+      const gap = 14, boxGroupGap = 28, padX = 28, padTop = 44, padBot = 24;
       const panels = [];
       const wByNum = Object.fromEntries(walls.map(w => [w.num, w]));
 
       if (boxInfo && !boxInfo.isPartial) {
-        // Full-height box: insert Front & Side at the exact clockwise corner in the perimeter
         const fPanel = { title: 'Фронт', sub: `${boxInfo.boxFront.W} см`, W: boxInfo.boxFront.W, H, res: boxInfo.boxFront.res, isBoxFace: true };
         const sPanel = { title: 'Бок',   sub: `${boxInfo.boxSide.W} см`,  W: boxInfo.boxSide.W,  H, res: boxInfo.boxSide.res,  isBoxFace: true };
-        const mkW = (n) => ({ title: `Стена ${n}`, shortTitle: `С${n}`, sub: `${wByNum[n].W} см`, W: wByNum[n].W, H, res: wByNum[n].res, isBoxFace: false });
-
-        if (boxInfo.corner === 'c41') {
-          panels.push(fPanel, sPanel, mkW(1), mkW(2), mkW(3), mkW(4));
-        } else if (boxInfo.corner === 'c12') {
-          panels.push(mkW(1), sPanel, fPanel, mkW(2), mkW(3), mkW(4));
-        } else if (boxInfo.corner === 'c23') {
-          panels.push(mkW(1), mkW(2), fPanel, sPanel, mkW(3), mkW(4));
-        } else {
-          panels.push(mkW(1), mkW(2), mkW(3), sPanel, fPanel, mkW(4));
-        }
+        const mkW = (n) => ({ title: `Стена ${n}`, shortTitle: `С${n}`, sub: `${wByNum[n].W} см`, W: wByNum[n].W, H, res: wByNum[n].res });
+        if (boxInfo.corner === 'c41') panels.push(fPanel, sPanel, mkW(1), mkW(2), mkW(3), mkW(4));
+        else if (boxInfo.corner === 'c12') panels.push(mkW(1), sPanel, fPanel, mkW(2), mkW(3), mkW(4));
+        else if (boxInfo.corner === 'c23') panels.push(mkW(1), mkW(2), fPanel, sPanel, mkW(3), mkW(4));
+        else panels.push(mkW(1), mkW(2), mkW(3), sPanel, fPanel, mkW(4));
       } else {
-        // No box or partial-height box (installation with shelf)
-        walls.forEach(w => {
-          panels.push({ title: `Стена ${w.num}`, shortTitle: `С${w.num}`, sub: `${w.W} см`, W: w.W, H, res: w.res, isBoxFace: false });
-        });
+        walls.forEach(w => panels.push({ title: `Стена ${w.num}`, shortTitle: `С${w.num}`, sub: `${w.W} см`, W: w.W, H, res: w.res }));
         if (boxInfo && boxInfo.isPartial) {
-          panels.push({
-            title: 'Фронт', sub: `${boxInfo.boxFront.W}×${boxInfo.boxH}`,
-            W: boxInfo.boxFront.W, H: boxInfo.boxH, res: boxInfo.boxFront.res,
-            isBoxFace: true, extraGapBefore: boxGroupGap
-          });
-          panels.push({
-            title: 'Бок', sub: `${boxInfo.boxSide.W}×${boxInfo.boxH}`,
-            W: boxInfo.boxSide.W, H: boxInfo.boxH, res: boxInfo.boxSide.res,
-            isBoxFace: true
-          });
-          if (boxInfo.boxTop) {
-            panels.push({
-              title: 'Полка', sub: `${boxInfo.boxTop.W}×${boxInfo.boxTop.H}`,
-              W: boxInfo.boxTop.W, H: boxInfo.boxTop.H, res: boxInfo.boxTop.res,
-              isBoxFace: true
-            });
-          }
+          panels.push({ title: 'Фронт', sub: `${boxInfo.boxFront.W}×${boxInfo.boxH}`, W: boxInfo.boxFront.W, H: boxInfo.boxH, res: boxInfo.boxFront.res, isBoxFace: true, groupTag: 'box', extraGapBefore: boxGroupGap });
+          panels.push({ title: 'Бок', sub: `${boxInfo.boxSide.W}×${boxInfo.boxH}`, W: boxInfo.boxSide.W, H: boxInfo.boxH, res: boxInfo.boxSide.res, isBoxFace: true, groupTag: 'box' });
+          if (boxInfo.boxTop) panels.push({ title: 'Полка', sub: `${boxInfo.boxTop.W}×${boxInfo.boxTop.H}`, W: boxInfo.boxTop.W, H: boxInfo.boxTop.H, res: boxInfo.boxTop.res, isBoxFace: true, groupTag: 'box' });
         }
       }
 
+      if (bathInfo && bathInfo.surfaces && bathInfo.surfaces.length) {
+        bathInfo.surfaces.forEach((bs, idx) => {
+          panels.push({
+            title: bs.shortLabel, sub: `${bs.W}×${bs.H}`, W: bs.W, H: bs.H, res: bs.res,
+            isBathFace: true, groupTag: 'bath', extraGapBefore: idx === 0 ? boxGroupGap : 0
+          });
+        });
+      }
+
       let totalW = 0;
-      panels.forEach((p, idx) => {
-        if (idx > 0) totalW += p.extraGapBefore || gap;
-        totalW += p.W;
-      });
-
-      const vw = totalW + padX * 2;
-      const vh = H + padTop + padBot;
+      panels.forEach((p, idx) => { if (idx > 0) totalW += p.extraGapBefore || gap; totalW += p.W; });
       const svg = $('scheme');
-      svg.setAttribute('viewBox', `0 0 ${vw} ${vh}`);
+      svg.setAttribute('viewBox', `0 0 ${totalW + padX * 2} ${H + padTop + padBot}`);
 
-      let defs = svgDefs();
-      let body = '';
-      let curX = padX;
-      const fs = Math.max(10, Math.min(15, totalW * 0.0155));
-      const fsSub = fs * 0.82;
-
-      let partialBoxStartX = null;
-      let partialBoxEndX = null;
+      let defs = svgDefs(), body = '', curX = padX;
+      const fs = Math.max(10, Math.min(15, totalW * 0.0155)), fsSub = fs * 0.82;
+      let boxStartX = null, boxEndX = null, bathStartX = null, bathEndX = null;
 
       panels.forEach((p, idx) => {
         if (idx > 0) {
@@ -1996,21 +2403,19 @@
             const divX = curX + p.extraGapBefore / 2;
             body += `<line x1="${divX.toFixed(1)}" y1="${padTop - 8}" x2="${divX.toFixed(1)}" y2="${padTop + H + 6}" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="5 4"/>`;
             curX += p.extraGapBefore;
-            partialBoxStartX = curX;
-          } else {
-            curX += gap;
-          }
+            if (p.groupTag === 'box') boxStartX = curX;
+            if (p.groupTag === 'bath') bathStartX = curX;
+          } else curX += gap;
         }
-        const topY = padTop + (H - p.H);
-        const clipId = `clipU${idx}`;
+        const topY = padTop + (H - p.H), clipId = `clipU${idx}`;
         defs += `<clipPath id="${clipId}"><rect x="${curX}" y="${topY}" width="${p.W}" height="${p.H}"/></clipPath>`;
         body += `<rect x="${curX}" y="${topY}" width="${p.W}" height="${p.H}" fill="#fff"/>`;
-        body += renderTilesMarkup(p.res, curX, topY, false, clipId, false);
-        body += `<rect x="${curX}" y="${topY}" width="${p.W}" height="${p.H}" fill="none" stroke="${p.isBoxFace ? '#4f46e5' : '#1e293b'}" stroke-width="${p.isBoxFace ? 2.2 : 2}"/>`;
+        body += renderTilesMarkup(p.res, curX, topY, false, clipId, false, false);
+        const sCol = p.isBathFace ? '#0284c7' : (p.isBoxFace ? '#4f46e5' : '#1e293b');
+        body += `<rect x="${curX}" y="${topY}" width="${p.W}" height="${p.H}" fill="none" stroke="${sCol}" stroke-width="${(p.isBoxFace || p.isBathFace) ? 2.2 : 2}"/>`;
 
-        // Adaptive non-overlapping header label
         const lbl = (p.shortTitle && p.W < fs * 5.2) ? p.shortTitle : p.title;
-        const lblColor = p.isBoxFace ? '#4338ca' : '#1e293b';
+        const lblColor = p.isBathFace ? '#0369a1' : (p.isBoxFace ? '#4338ca' : '#1e293b');
         const lblFs = p.W < fs * 3.6 ? Math.max(8, p.W / 3.8) : fs;
         const subFs = Math.min(fsSub, lblFs * 0.88);
         const labelBaseY = p.H < H ? (topY - 6) : (padTop - 8);
@@ -2019,16 +2424,14 @@
         body += `<text x="${(curX + p.W / 2).toFixed(1)}" y="${labelBaseY.toFixed(1)}" text-anchor="middle" font-size="${subFs.toFixed(1)}" font-weight="600" fill="#64748b">${p.sub}</text>`;
 
         curX += p.W;
-        if (partialBoxStartX !== null) partialBoxEndX = curX;
+        if (p.groupTag === 'box') boxEndX = curX;
+        if (p.groupTag === 'bath') bathEndX = curX;
       });
 
-      if (partialBoxStartX !== null && partialBoxEndX !== null) {
-        const midBoxX = (partialBoxStartX + partialBoxEndX) / 2;
-        body += `<text x="${midBoxX.toFixed(1)}" y="${padTop - 16}" text-anchor="middle" font-size="${fs.toFixed(1)}" font-weight="700" fill="#4338ca">Короб / инсталляция</text>`;
-      }
+      if (boxStartX !== null && boxEndX !== null) body += `<text x="${((boxStartX + boxEndX) / 2).toFixed(1)}" y="${padTop - 16}" text-anchor="middle" font-size="${fs.toFixed(1)}" font-weight="700" fill="#4338ca">Короб / инсталляция</text>`;
+      if (bathStartX !== null && bathEndX !== null) body += `<text x="${((bathStartX + bathEndX) / 2).toFixed(1)}" y="${padTop - 16}" text-anchor="middle" font-size="${fs.toFixed(1)}" font-weight="700" fill="#0369a1">Экран ванны</text>`;
 
       body += `<text x="${padX - 10}" y="${padTop + H / 2}" text-anchor="middle" font-size="${fs}" font-weight="600" fill="#334155" transform="rotate(-90 ${padX - 10} ${padTop + H / 2})">${H} см</text>`;
-
       svg.innerHTML = `<defs>${defs}</defs>${body}`;
     }
 
@@ -2050,7 +2453,7 @@
       return map[corner] !== undefined ? map[corner] : -0.66;
     }
 
-    function buildScene3D({ L, W, H, walls, floorRes, floorOn, boxOn, isPartial, boxA, boxB, boxH, corner, boxGeo, boxFront, boxSide, boxTop }) {
+    function buildScene3D({ L, W, H, walls, floorRes, floorOn, boxOn, isPartial, boxA, boxB, boxH, corner, boxGeo, boxFront, boxSide, boxTop, bath3d }) {
       const wByNum = Object.fromEntries(walls.map(w => [w.num, w]));
       const facesWalls = [];
 
@@ -2243,7 +2646,50 @@
         }
       }
 
-      return { L, W, H, facesWalls, floorFace, boxFaces, boxBounds, boxOn, isPartial };
+      // Bathtub 3D geometry (alcove prism + recessed basin, or sculpted freestanding oval)
+      const bathFaces = [];
+      let bathBounds = null;
+      let bathSpec = null;
+      if (bath3d && bath3d.bounds) {
+        bathBounds = bath3d.bounds;
+        bathSpec = {
+          type: bath3d.type, wall: bath3d.wall || 3, orient: bath3d.orient || 'alongL',
+          effL: bath3d.effL, effW: bath3d.effW, effH: bath3d.effH,
+          bounds: bath3d.bounds, tileScreen: !!bath3d.tileScreen
+        };
+        if (bath3d.type === 'alcove') {
+          const tiledMap = Object.fromEntries((bath3d.tiledFaces || []).map(f => [f.id, f]));
+          for (const sf of (bath3d.screenFaces || [])) {
+            const tf = bath3d.tileScreen ? tiledMap[sf.id] : null;
+            if (tf && tf.res) {
+              bathFaces.push({
+                id: sf.id, label: sf.shortLabel, res: tf.res,
+                isBoxFace: false, isBathFace: true, isFloor: false,
+                origin: sf.origin, uVec: sf.uVec, vVec: sf.vVec,
+                normal: sf.normal, center: sf.center,
+                clipPoly: [[0, 0], [sf.W, 0], [sf.W, sf.H], [0, sf.H]]
+              });
+            } else {
+              bathFaces.push({
+                id: sf.id, isBathPanel: true, isFront: !!sf.isFront,
+                origin: sf.origin, uVec: sf.uVec, vVec: sf.vVec,
+                normal: sf.normal, center: sf.center, W: sf.W, H: sf.H
+              });
+            }
+          }
+          for (const cc of (bath3d.cutCaps || [])) {
+            bathFaces.push({ ...cc, isCutCap: true, isBathCap: true });
+          }
+          const b = bath3d.bounds;
+          bathFaces.push({
+            id: 'bathTop', isBathTop: true,
+            normal: [0, 1, 0], center: [(b.x0 + b.x1) * 0.5, b.y1, (b.z0 + b.z1) * 0.5],
+            bounds: b, wall: bath3d.wall, effL: bath3d.effL, effW: bath3d.effW, effH: bath3d.effH
+          });
+        }
+      }
+
+      return { L, W, H, facesWalls, floorFace, boxFaces, boxBounds, boxOn, isPartial, bathFaces, bathBounds, bathSpec };
     }
 
     function shadeHex(hex, factor) {
@@ -2422,7 +2868,7 @@
           const cutouts = face.res.cutouts;
           for (let i = 0; i < cutouts.length; i++) {
             const c = cutouts[i];
-            if (c.isBox) continue;
+            if (c.isBox || c.isBath) continue;
             const u0 = c.x, v0 = c.y, u1 = c.x + c.w, v1 = c.y + c.h;
             const q0 = proj(ox + u0 * uvx + v0 * vvx, oy + u0 * uvy + v0 * vvy, oz + u0 * uvz + v0 * vvz);
             const q1 = proj(ox + u1 * uvx + v0 * vvx, oy + u1 * uvy + v0 * vvy, oz + u1 * uvz + v0 * vvz);
@@ -2471,8 +2917,8 @@
 
         // Crisp surface border
         tracePts2D(clip2d);
-        ctx.strokeStyle = face.isBoxFace ? '#4f46e5' : '#1e293b';
-        ctx.lineWidth = face.isBoxFace ? 1.85 : 1.5;
+        ctx.strokeStyle = face.isBathFace ? '#0284c7' : (face.isBoxFace ? '#4f46e5' : '#1e293b');
+        ctx.lineWidth = face.isBathFace ? 1.75 : (face.isBoxFace ? 1.85 : 1.5);
         ctx.lineJoin = 'round';
         ctx.stroke();
       };
@@ -2536,14 +2982,315 @@
         }
       }
 
-      // LAYER 2: Plumbing Box (convex prism strictly inside room => always in front of floor & back walls)
-      for (const bf of sc.boxFaces) {
-        if (!isFaceVisible(bf.normal, bf.center)) continue;
-        if (bf.isCutCap) {
-          drawCutCap(bf);
-        } else {
-          drawTiledSurface(bf);
+      // Bathtub 3D helpers: acrylic screen panel, recessed alcove basin, sculpted freestanding oval
+      const makeOvalRing = (cx, y, cz, rx, rz, nPts, exp) => {
+        const pts = [];
+        for (let i = 0; i < nPts; i++) {
+          const a = (i / nPts) * Math.PI * 2;
+          const ca = Math.cos(a), sa = Math.sin(a);
+          const sx = Math.sign(ca) * Math.pow(Math.abs(ca), 2 / exp);
+          const sz = Math.sign(sa) * Math.pow(Math.abs(sa), 2 / exp);
+          pts.push([cx + rx * sx, y, cz + rz * sz]);
         }
+        return pts;
+      };
+
+      const drawRecessedBowl = (rimPts3d, botPts3d, drainPos3d, faucetPos3d) => {
+        const rim2d = rimPts3d.map(p => proj(p[0], p[1], p[2]));
+        const bot2d = botPts3d.map(p => proj(p[0], p[1], p[2]));
+        const n = rimPts3d.length;
+
+        ctx.save();
+        tracePts2D(rim2d);
+        ctx.fillStyle = '#e0f2fe';
+        ctx.fill();
+        ctx.clip();
+
+        // Tapered inner basin wall quads (clipped to rim opening => exact hollow interior)
+        for (let i = 0; i < n; i++) {
+          const j = (i + 1) % n;
+          const p0 = rimPts3d[i], p1 = rimPts3d[j], b1 = botPts3d[j], b0 = botPts3d[i];
+          const ex = p1[0] - p0[0], ey = p1[1] - p0[1], ez = p1[2] - p0[2];
+          const dx = b0[0] - p0[0], dy = b0[1] - p0[1], dz = b0[2] - p0[2];
+          // Outward-from-bowl-center vs inward normal: pick normal pointing toward bowl center
+          let nx = ey * dz - ez * dy, ny = ez * dx - ex * dz, nz = ex * dy - ey * dx;
+          const nl = Math.hypot(nx, ny, nz) || 1;
+          nx /= nl; ny /= nl; nz /= nl;
+          if (ny < 0) { nx = -nx; ny = -ny; nz = -nz; }
+          const sh = Math.min(1.02, Math.max(0.76, computeFaceShade([nx, ny, nz]) * 0.94));
+          ctx.beginPath();
+          ctx.moveTo(rim2d[i][0], rim2d[i][1]);
+          ctx.lineTo(rim2d[j][0], rim2d[j][1]);
+          ctx.lineTo(bot2d[j][0], bot2d[j][1]);
+          ctx.lineTo(bot2d[i][0], bot2d[i][1]);
+          ctx.closePath();
+          ctx.fillStyle = shadeHex('#e0f2fe', sh);
+          ctx.fill();
+        }
+
+        // Inner basin floor
+        tracePts2D(bot2d);
+        ctx.fillStyle = '#f0f9ff';
+        ctx.fill();
+        ctx.strokeStyle = 'rgba(2, 132, 199, 0.25)';
+        ctx.lineWidth = 1;
+        ctx.stroke();
+
+        // Drain ring
+        if (drainPos3d) {
+          const dp = proj(drainPos3d[0], drainPos3d[1], drainPos3d[2]);
+          const drEdge = proj(drainPos3d[0] + 3.2, drainPos3d[1], drainPos3d[2]);
+          const rPx = Math.max(2.2, Math.min(6, Math.hypot(drEdge[0] - dp[0], drEdge[1] - dp[1])));
+          ctx.beginPath();
+          ctx.arc(dp[0], dp[1], rPx, 0, Math.PI * 2);
+          ctx.fillStyle = '#94a3b8';
+          ctx.fill();
+          ctx.strokeStyle = '#475569';
+          ctx.lineWidth = 1;
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.arc(dp[0], dp[1], rPx * 0.45, 0, Math.PI * 2);
+          ctx.fillStyle = '#334155';
+          ctx.fill();
+        }
+        ctx.restore();
+
+        // Crisp inner rim lip
+        tracePts2D(rim2d);
+        ctx.strokeStyle = '#38bdf8';
+        ctx.lineWidth = 1.25;
+        ctx.stroke();
+
+        // Subtle chrome faucet/filler dot on the rim
+        if (faucetPos3d) {
+          const fp = proj(faucetPos3d[0], faucetPos3d[1], faucetPos3d[2]);
+          ctx.save();
+          ctx.beginPath();
+          ctx.arc(fp[0], fp[1], 3.2, 0, Math.PI * 2);
+          ctx.fillStyle = '#cbd5e1';
+          ctx.fill();
+          ctx.strokeStyle = '#475569';
+          ctx.lineWidth = 1;
+          ctx.stroke();
+          ctx.restore();
+        }
+      };
+
+      const drawBathPanel = (face) => {
+        const shade = computeFaceShade(face.normal);
+        const pts2d = [[0, 0], [face.W, 0], [face.W, face.H], [0, face.H]].map(([u, v]) => {
+          const p = localTo3D(face, u, v);
+          return proj(p[0], p[1], p[2]);
+        });
+        ctx.save();
+        tracePts2D(pts2d);
+        ctx.fillStyle = shadeHex('#f8fafc', shade);
+        ctx.fill();
+        ctx.clip();
+
+        // Subtle bottom plinth shadow & upper lip bevel
+        const plinthH = Math.min(5, face.H * 0.1);
+        const plPts = [[0, 0], [face.W, 0], [face.W, plinthH], [0, plinthH]].map(([u, v]) => {
+          const p = localTo3D(face, u, v);
+          return proj(p[0], p[1], p[2]);
+        });
+        tracePts2D(plPts);
+        ctx.fillStyle = 'rgba(148, 163, 184, 0.22)';
+        ctx.fill();
+
+        const lipY = Math.max(0, face.H - 3.5);
+        const lipPts = [[0, lipY], [face.W, lipY], [face.W, face.H], [0, face.H]].map(([u, v]) => {
+          const p = localTo3D(face, u, v);
+          return proj(p[0], p[1], p[2]);
+        });
+        tracePts2D(lipPts);
+        ctx.fillStyle = 'rgba(224, 242, 254, 0.55)';
+        ctx.fill();
+        ctx.restore();
+
+        tracePts2D(pts2d);
+        ctx.strokeStyle = '#0284c7';
+        ctx.lineWidth = 1.6;
+        ctx.lineJoin = 'round';
+        ctx.stroke();
+      };
+
+      const drawBathTop = (face) => {
+        const b = face.bounds;
+        const sx = b.x1 - b.x0, sz = b.z1 - b.z0;
+        const cx = (b.x0 + b.x1) * 0.5, cz = (b.z0 + b.z1) * 0.5;
+        const yTop = b.y1;
+        const yBot = Math.max(8, yTop * 0.24);
+        const outerPts = [[b.x0, yTop, b.z0], [b.x1, yTop, b.z0], [b.x1, yTop, b.z1], [b.x0, yTop, b.z1]].map(p => proj(p[0], p[1], p[2]));
+
+        ctx.save();
+        tracePts2D(outerPts);
+        ctx.fillStyle = shadeHex('#f8fafc', computeFaceShade([0, 1, 0]));
+        ctx.fill();
+        ctx.strokeStyle = '#0284c7';
+        ctx.lineWidth = 1.65;
+        ctx.lineJoin = 'round';
+        ctx.stroke();
+        ctx.restore();
+
+        const longX = sx >= sz;
+        const padX = Math.min(sx * 0.16, longX ? 11 : 8);
+        const padZ = Math.min(sz * 0.16, longX ? 8 : 11);
+        const rxRim = Math.max(8, sx * 0.5 - padX);
+        const rzRim = Math.max(8, sz * 0.5 - padZ);
+        const rimPts = makeOvalRing(cx, yTop, cz, rxRim, rzRim, 28, 3.4);
+        const botPts = makeOvalRing(cx, yBot, cz, rxRim * 0.78, rzRim * 0.72, 28, 3.0);
+
+        const drainPos = longX ? [cx + rxRim * 0.52, yBot, cz] : [cx, yBot, cz + rzRim * 0.52];
+        const faucetPos = longX ? [cx + rxRim + padX * 0.45, yTop, cz] : [cx, yTop, cz + rzRim + padZ * 0.45];
+        drawRecessedBowl(rimPts, botPts, drainPos, faucetPos);
+      };
+
+      const drawFreestandingBath = (spec) => {
+        const b = spec.bounds;
+        const cx = (b.x0 + b.x1) * 0.5, cz = (b.z0 + b.z1) * 0.5;
+        const rx = (b.x1 - b.x0) * 0.5, rz = (b.z1 - b.z0) * 0.5;
+        const yTop = b.y1;
+        const yBot = Math.max(8, yTop * 0.24);
+        const N = 32;
+
+        // Soft floor shadow under freestanding tub
+        const shRing = makeOvalRing(cx, 0.2, cz, rx * 0.94, rz * 0.94, N, 2.35).map(p => proj(p[0], p[1], p[2]));
+        ctx.save();
+        tracePts2D(shRing);
+        ctx.fillStyle = 'rgba(15, 23, 42, 0.15)';
+        ctx.fill();
+        ctx.restore();
+
+        const botOuter = makeOvalRing(cx, 0, cz, rx * 0.84, rz * 0.84, N, 2.35);
+        const topOuter = makeOvalRing(cx, yTop, cz, rx, rz, N, 2.35);
+
+        // Outer sculptural shell: collect front-facing quads and sort back-to-front
+        const quads = [];
+        for (let i = 0; i < N; i++) {
+          const j = (i + 1) % N;
+          const b0 = botOuter[i], b1 = botOuter[j], t1 = topOuter[j], t0 = topOuter[i];
+          const mx = (b0[0] + b1[0] + t1[0] + t0[0]) * 0.25;
+          const my = (b0[1] + b1[1] + t1[1] + t0[1]) * 0.25;
+          const mz = (b0[2] + b1[2] + t1[2] + t0[2]) * 0.25;
+          const ex = b1[0] - b0[0], ey = b1[1] - b0[1], ez = b1[2] - b0[2];
+          const uxv = t0[0] - b0[0], uyv = t0[1] - b0[1], uzv = t0[2] - b0[2];
+          let nx = ey * uzv - ez * uyv, ny = ez * uxv - ex * uzv, nz = ex * uyv - ey * uxv;
+          const nl = Math.hypot(nx, ny, nz) || 1;
+          nx /= nl; ny /= nl; nz /= nl;
+          // Ensure outward pointing away from tub center
+          if (nx * (mx - cx) + nz * (mz - cz) < 0) { nx = -nx; ny = -ny; nz = -nz; }
+          if (!isFaceVisible([nx, ny, nz], [mx, my, mz])) continue;
+          const depth = (mx - cx3) * fx + (my - cy3) * fy + (mz - cz3) * fz;
+          quads.push({ i, j, normal: [nx, ny, nz], depth, b0, b1, t1, t0 });
+        }
+        quads.sort((a, b2) => b2.depth - a.depth);
+
+        const botOuter2d = botOuter.map(p => proj(p[0], p[1], p[2]));
+        const topOuter2d = topOuter.map(p => proj(p[0], p[1], p[2]));
+        for (const q of quads) {
+          const sh = computeFaceShade(q.normal);
+          ctx.beginPath();
+          ctx.moveTo(botOuter2d[q.i][0], botOuter2d[q.i][1]);
+          ctx.lineTo(botOuter2d[q.j][0], botOuter2d[q.j][1]);
+          ctx.lineTo(topOuter2d[q.j][0], topOuter2d[q.j][1]);
+          ctx.lineTo(topOuter2d[q.i][0], topOuter2d[q.i][1]);
+          ctx.closePath();
+          const col = shadeHex('#ffffff', Math.min(1.0, sh * 0.99));
+          ctx.fillStyle = col;
+          ctx.fill();
+          ctx.strokeStyle = col;
+          ctx.lineWidth = 0.6;
+          ctx.stroke();
+        }
+
+        // Crisp silhouette stroke along visible base arc
+        ctx.save();
+        ctx.strokeStyle = 'rgba(2, 132, 199, 0.55)';
+        ctx.lineWidth = 1.2;
+        ctx.beginPath();
+        for (const q of quads) {
+          ctx.moveTo(botOuter2d[q.i][0], botOuter2d[q.i][1]);
+          ctx.lineTo(botOuter2d[q.j][0], botOuter2d[q.j][1]);
+        }
+        ctx.stroke();
+        ctx.restore();
+
+        // Top rim + recessed inner bowl
+        if (isFaceVisible([0, 1, 0], [cx, yTop, cz])) {
+          ctx.save();
+          tracePts2D(topOuter2d);
+          ctx.fillStyle = shadeHex('#f8fafc', computeFaceShade([0, 1, 0]));
+          ctx.fill();
+          ctx.strokeStyle = '#0284c7';
+          ctx.lineWidth = 1.65;
+          ctx.stroke();
+          ctx.restore();
+
+          const rimInner = makeOvalRing(cx, yTop, cz, rx * 0.85, rz * 0.82, N, 2.35);
+          const botInner = makeOvalRing(cx, yBot, cz, rx * 0.65, rz * 0.60, N, 2.3);
+          const drainPos = [cx, yBot, cz];
+          drawRecessedBowl(rimInner, botInner, drainPos, null);
+        }
+      };
+
+      const drawBoxVolume = () => {
+        for (const bf of sc.boxFaces) {
+          if (!isFaceVisible(bf.normal, bf.center)) continue;
+          if (bf.isCutCap) drawCutCap(bf);
+          else drawTiledSurface(bf);
+        }
+      };
+
+      const drawBathVolume = () => {
+        if (!sc.bathSpec) return;
+        if (sc.bathSpec.type === 'freestanding') {
+          drawFreestandingBath(sc.bathSpec);
+          return;
+        }
+        for (const bf of sc.bathFaces) {
+          if (!isFaceVisible(bf.normal, bf.center)) continue;
+          if (bf.isCutCap) drawCutCap(bf);
+          else if (bf.isBathTop) drawBathTop(bf);
+          else if (bf.isBathPanel) drawBathPanel(bf);
+          else drawTiledSurface(bf);
+        }
+      };
+
+      // LAYER 2: Plumbing Box & Bathtub with exact separating-plane occlusion
+      const hasBox = sc.boxOn && sc.boxBounds;
+      const hasBath = !!sc.bathSpec && !!sc.bathBounds;
+      if (hasBox && hasBath) {
+        const boxB = sc.boxBounds, bathB = sc.bathBounds;
+        const eps = 0.05;
+        let boxFrontVotes = 0, bathFrontVotes = 0;
+        const checkSepAxis = (a0, a1, b0, b1, camCoord, viewToCam) => {
+          if (a1 <= b0 + eps) {
+            const p = (a1 + b0) * 0.5;
+            if (isIso ? (viewToCam < -1e-4) : (camCoord < p)) boxFrontVotes++; else bathFrontVotes++;
+          } else if (b1 <= a0 + eps) {
+            const p = (b1 + a0) * 0.5;
+            if (isIso ? (viewToCam < -1e-4) : (camCoord < p)) bathFrontVotes++; else boxFrontVotes++;
+          }
+        };
+        checkSepAxis(boxB.x0, boxB.x1, bathB.x0, bathB.x1, cx3, -fx);
+        checkSepAxis(boxB.y0, boxB.y1, bathB.y0, bathB.y1, cy3, -fy);
+        checkSepAxis(boxB.z0, boxB.z1, bathB.z0, bathB.z1, cz3, -fz);
+
+        let boxInFront;
+        if (boxFrontVotes > 0 && bathFrontVotes === 0) boxInFront = true;
+        else if (bathFrontVotes > 0 && boxFrontVotes === 0) boxInFront = false;
+        else {
+          const dBox = ((boxB.x0 + boxB.x1) * 0.5 - cx3) * fx + ((boxB.y0 + boxB.y1) * 0.5 - cy3) * fy + ((boxB.z0 + boxB.z1) * 0.5 - cz3) * fz;
+          const dBath = ((bathB.x0 + bathB.x1) * 0.5 - cx3) * fx + ((bathB.y0 + bathB.y1) * 0.5 - cy3) * fy + ((bathB.z0 + bathB.z1) * 0.5 - cz3) * fz;
+          boxInFront = dBox < dBath;
+        }
+        if (boxInFront) { drawBathVolume(); drawBoxVolume(); }
+        else { drawBoxVolume(); drawBathVolume(); }
+      } else if (hasBox) {
+        drawBoxVolume();
+      } else if (hasBath) {
+        drawBathVolume();
       }
 
       // Optional architectural wireframe of ONLY the cutaway hidden walls
@@ -2638,6 +3385,30 @@
         ctx.fill();
         ctx.stroke();
         ctx.fillStyle = '#3730a3';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(txt, bp[0], bp[1] + 0.5);
+        ctx.restore();
+      }
+
+      if (sc.bathSpec && sc.bathBounds) {
+        const b = sc.bathBounds;
+        const bx = (b.x0 + b.x1) * 0.5;
+        const bz = (b.z0 + b.z1) * 0.5;
+        const bp = proj(bx, b.y1 + 14, bz);
+        ctx.save();
+        ctx.font = '700 10.5px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
+        const txt = sc.bathSpec.type === 'freestanding' ? 'Ванна (отд.)' : 'Ванна';
+        const w = ctx.measureText(txt).width + 12;
+        const h = 19;
+        ctx.fillStyle = 'rgba(224, 242, 254, 0.94)';
+        ctx.strokeStyle = '#0284c7';
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.roundRect ? ctx.roundRect(bp[0] - w / 2, bp[1] - h / 2, w, h, 5) : ctx.rect(bp[0] - w / 2, bp[1] - h / 2, w, h);
+        ctx.fill();
+        ctx.stroke();
+        ctx.fillStyle = '#0369a1';
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
         ctx.fillText(txt, bp[0], bp[1] + 0.5);
