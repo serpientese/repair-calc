@@ -10,7 +10,7 @@
   --bg: #f4f6f9;
   --card: #ffffff;
   --text: #181a1f;
-  --muted: #646b78;
+  --muted: #575f6d;
   --border: #dfe3ea;
   --accent: #2563eb;
   --accent-hover: #1d4ed8;
@@ -44,7 +44,7 @@ body {
 .wrap {
   max-width: 1200px;
   margin: 0 auto;
-  padding: 18px 16px 36px;
+  padding: 16px 16px 32px;
 }
 
 header {
@@ -52,13 +52,13 @@ header {
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 14px;
-  margin-bottom: 18px;
+  gap: 16px;
+  margin-bottom: 16px;
 }
 
 .title-block h1 {
-  margin: 0 0 2px;
-  font-size: 23px;
+  margin: 0 0 4px;
+  font-size: 24px;
   font-weight: 700;
   letter-spacing: -0.02em;
 }
@@ -83,7 +83,7 @@ header {
   color: var(--muted);
   font-size: 13.5px;
   font-weight: 600;
-  padding: 8px 14px;
+  padding: 8px 16px;
   border-radius: 7px;
   cursor: pointer;
   transition: all 0.15s ease;
@@ -98,7 +98,7 @@ header {
 .grid {
   display: grid;
   grid-template-columns: 350px 1fr;
-  gap: 18px;
+  gap: 16px;
   align-items: start;
 }
 
@@ -115,23 +115,22 @@ header {
 }
 
 .section-title {
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
   color: var(--muted);
-  margin: 14px 0 8px;
+  margin: 24px 0 8px;
   display: flex;
   align-items: center;
   justify-content: space-between;
 }
 
-.section-title:first-child { margin-top: 0; }
+.section-title:first-child,
+.divider + .section-title { margin-top: 0; }
 
 .row2 {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 10px;
+  gap: 12px;
 }
 
 .row3 {
@@ -141,7 +140,7 @@ header {
 }
 
 .field {
-  margin-bottom: 10px;
+  margin-bottom: 12px;
 }
 
 label {
@@ -152,9 +151,9 @@ label {
   margin-bottom: 4px;
 }
 
-input[type="number"], select {
+input[type="text"], input[type="number"], select {
   width: 100%;
-  padding: 7px 9px;
+  padding: 8px 12px;
   border: 1px solid var(--border);
   border-radius: 8px;
   font-size: 14px;
@@ -163,15 +162,30 @@ input[type="number"], select {
   outline: none;
 }
 
-input[type="number"]:focus, select:focus {
+input[type="text"]:focus, input[type="number"]:focus, select:focus {
   border-color: var(--accent);
   box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+input.input-invalid,
+input.input-invalid:focus {
+  border-color: var(--danger);
+  background: var(--danger-soft);
+  box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.14);
+}
+
+.field-msg {
+  font-size: 11.5px;
+  line-height: 1.3;
+  color: #b91c1c;
+  margin: 0 0 4px;
+  font-weight: 500;
 }
 
 .checkbox-label {
   display: flex;
   align-items: center;
-  gap: 7px;
+  gap: 8px;
   font-size: 13px;
   font-weight: 600;
   color: var(--text);
@@ -182,6 +196,7 @@ input[type="number"]:focus, select:focus {
 .checkbox-label input {
   width: 16px;
   height: 16px;
+  flex-shrink: 0;
   accent-color: var(--accent);
   margin: 0;
 }
@@ -190,9 +205,10 @@ input[type="number"]:focus, select:focus {
   background: #f8fafc;
   border: 1px solid var(--border);
   border-radius: 8px;
-  padding: 8px 10px;
-  margin-bottom: 10px;
+  padding: 8px 12px;
+  margin-bottom: 12px;
 }
+
 .shift-head {
   display: flex;
   justify-content: space-between;
@@ -200,8 +216,9 @@ input[type="number"]:focus, select:focus {
   font-size: 12px;
   font-weight: 600;
   color: var(--muted);
-  margin-bottom: 6px;
+  margin-bottom: 8px;
 }
+
 .shift-row {
   display: grid;
   grid-template-columns: 58px 1fr 48px;
@@ -210,18 +227,22 @@ input[type="number"]:focus, select:focus {
   font-size: 12px;
   margin-bottom: 4px;
 }
+
 .shift-row:last-child { margin-bottom: 0; }
+
 .shift-row input[type="range"] {
   width: 100%;
   margin: 0;
   accent-color: var(--accent);
 }
+
 .shift-val {
   text-align: right;
   font-variant-numeric: tabular-nums;
   font-weight: 600;
   color: var(--text);
 }
+
 .btn-reset-link {
   border: none;
   background: none;
@@ -231,19 +252,20 @@ input[type="number"]:focus, select:focus {
   cursor: pointer;
   padding: 0;
 }
+
 .btn-reset-link:hover { text-decoration: underline; }
 
 .divider {
   height: 1px;
   background: var(--border);
-  margin: 12px 0;
+  margin: 16px 0;
 }
 
 .cutout-actions {
   display: flex;
-  gap: 6px;
+  gap: 8px;
   flex-wrap: wrap;
-  margin-bottom: 10px;
+  margin-bottom: 12px;
 }
 
 .btn-small {
@@ -252,9 +274,41 @@ input[type="number"]:focus, select:focus {
   color: var(--text);
   font-size: 12px;
   font-weight: 600;
-  padding: 5px 9px;
+  padding: 8px 12px;
   border-radius: 7px;
   cursor: pointer;
+}
+
+@media (max-width: 600px) {
+  .mode-switch { width: 100%; }
+  .mode-btn {
+    flex: 1;
+    min-height: 44px;
+    min-width: 44px;
+    padding: 8px 12px;
+  }
+  input[type="text"], input[type="number"], select {
+    min-height: 44px;
+    min-width: 44px;
+  }
+  .checkbox-label { min-height: 44px; }
+  .checkbox-label input { width: 20px; height: 20px; }
+  input[type="range"] { min-height: 44px; }
+  .btn-reset-link {
+    min-height: 44px;
+    min-width: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: flex-end;
+    padding: 0 4px;
+  }
+  .btn-small {
+    min-height: 44px;
+    min-width: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
 }
 
 /* === css/components.css === */
@@ -273,7 +327,7 @@ input[type="number"]:focus, select:focus {
 .cutout-item {
   border: 1px solid var(--border);
   border-radius: 9px;
-  padding: 9px;
+  padding: 12px;
   background: #fafbfc;
 }
 
@@ -281,21 +335,34 @@ input[type="number"]:focus, select:focus {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 7px;
-  gap: 6px;
+  margin-bottom: 8px;
+  gap: 8px;
+  flex-wrap: wrap;
 }
 
 .cutout-head strong {
   font-size: 12.5px;
 }
 
+.cutout-head-controls {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.cutout-wall-select {
+  width: auto;
+  padding: 4px 8px;
+  font-size: 12px;
+}
+
 .btn-del {
   border: none;
   background: var(--danger-soft);
-  color: var(--danger);
+  color: #b91c1c;
   font-size: 12px;
   font-weight: 600;
-  padding: 3px 7px;
+  padding: 4px 8px;
   border-radius: 6px;
   cursor: pointer;
 }
@@ -303,17 +370,17 @@ input[type="number"]:focus, select:focus {
 .cutout-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 6px;
+  gap: 8px;
 }
 
 .cutout-grid label {
   font-size: 11px;
   color: var(--muted);
-  margin-bottom: 2px;
+  margin-bottom: 4px;
 }
 
 .cutout-grid input, .cutout-grid select {
-  padding: 5px 7px;
+  padding: 8px;
   font-size: 12.5px;
 }
 
@@ -322,13 +389,13 @@ input[type="number"]:focus, select:focus {
 .right-col {
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 16px;
 }
 
 .stats {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 10px;
+  gap: 12px;
 }
 
 @media (max-width: 720px) {
@@ -339,7 +406,7 @@ input[type="number"]:focus, select:focus {
   background: var(--card);
   border: 1px solid var(--border);
   border-radius: 10px;
-  padding: 11px 13px;
+  padding: 12px 16px;
 }
 
 .stat.highlight {
@@ -350,25 +417,26 @@ input[type="number"]:focus, select:focus {
 .stat .k {
   font-size: 11.5px;
   color: var(--muted);
-  margin-bottom: 3px;
+  margin-bottom: 4px;
 }
 
 .stat .v {
   font-size: 19px;
   font-weight: 700;
   line-height: 1.2;
+  font-variant-numeric: tabular-nums;
 }
 
 .stat .sub {
   font-size: 11.5px;
   color: var(--muted);
-  margin-top: 2px;
+  margin-top: 4px;
 }
 
 .view-tabs {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: 8px;
   margin-bottom: 12px;
 }
 
@@ -378,7 +446,7 @@ input[type="number"]:focus, select:focus {
   color: var(--muted);
   font-size: 12.5px;
   font-weight: 600;
-  padding: 6px 11px;
+  padding: 8px 12px;
   border-radius: 8px;
   cursor: pointer;
 }
@@ -386,6 +454,18 @@ input[type="number"]:focus, select:focus {
 .view-tab.active {
   background: var(--accent);
   border-color: var(--accent);
+  color: #fff;
+}
+
+.view-tab.tab-3d {
+  border-color: #99f6e4;
+  background: #f0fdfa;
+  color: #0f766e;
+}
+
+.view-tab.tab-3d.active {
+  background: #0f766e;
+  border-color: #0f766e;
   color: #fff;
 }
 
@@ -402,6 +482,99 @@ input[type="number"]:focus, select:focus {
   overflow-x: auto;
 }
 
+.canvas-box.mode-3d {
+  padding: 8px;
+  border-style: solid;
+  background: #f8fafc;
+  overflow-x: visible;
+}
+
+.view3d-wrap {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.view3d-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.view3d-group {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  align-items: center;
+}
+
+.v3d-btn {
+  border: 1px solid var(--border);
+  background: #fff;
+  color: var(--text);
+  font-size: 11.5px;
+  font-weight: 600;
+  padding: 4px 8px;
+  border-radius: 7px;
+  cursor: pointer;
+  line-height: 1.25;
+  transition: background 0.12s ease, border-color 0.12s ease, color 0.12s ease;
+}
+
+.v3d-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.v3d-btn.active {
+  background: #0f172a;
+  border-color: #0f172a;
+  color: #fff;
+}
+
+.view3d-stage {
+  position: relative;
+  width: 100%;
+  height: 440px;
+  background: radial-gradient(circle at 50% 35%, #ffffff 0%, #f1f5f9 100%);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  overflow: hidden;
+}
+
+#canvas3d {
+  width: 100%;
+  height: 100%;
+  display: block;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+#canvas3d.dragging {
+  cursor: grabbing;
+}
+
+.view3d-hint {
+  position: absolute;
+  left: 8px;
+  bottom: 8px;
+  font-size: 11px;
+  color: var(--muted);
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(4px);
+  padding: 4px 8px;
+  border-radius: 6px;
+  border: 1px solid rgba(203, 213, 225, 0.7);
+  pointer-events: none;
+  user-select: none;
+}
+
 svg#scheme {
   width: 100%;
   max-height: 480px;
@@ -411,8 +584,8 @@ svg#scheme {
 .legend {
   display: flex;
   flex-wrap: wrap;
-  gap: 14px;
-  margin-top: 10px;
+  gap: 12px;
+  margin-top: 12px;
   font-size: 12px;
   color: var(--muted);
   width: 100%;
@@ -429,12 +602,12 @@ svg#scheme {
 .legend-item {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
+  gap: 4px;
 }
 
 .swatch {
-  width: 13px;
-  height: 13px;
+  width: 12px;
+  height: 12px;
   border-radius: 3px;
   display: inline-block;
 }
@@ -442,16 +615,29 @@ svg#scheme {
 .warnings {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 8px;
 }
 
 .warn {
   background: var(--warn-bg);
   color: var(--warn-text);
-  border-radius: 9px;
-  padding: 9px 12px;
+  border-left: 4px solid #d97706;
+  border-radius: 0 8px 8px 0;
+  padding: 8px 12px;
   font-size: 12.5px;
   font-weight: 500;
+}
+
+.warn-collision {
+  background: var(--danger-soft);
+  color: #7f1d1d;
+  border-left-color: #d55e00;
+}
+
+.warn-info {
+  background: var(--accent-soft);
+  color: #1e3a8a;
+  border-left-color: #0072b2;
 }
 
 .breakdown-wrap {
@@ -459,35 +645,46 @@ svg#scheme {
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;
 }
+
 .breakdown {
   width: 100%;
   border-collapse: collapse;
   font-size: 13px;
 }
 
-.breakdown th, .breakdown td {
-  text-align: left;
-  padding: 7px 8px;
-  border-bottom: 1px solid var(--border);
+.breakdown th, .breakdown td { padding: 8px; }
+.breakdown th:first-child, .breakdown td:first-child { text-align: left; }
+.breakdown th:not(:first-child), .breakdown td:not(:first-child) {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
 }
-
 .breakdown th {
   font-size: 11.5px;
   color: var(--muted);
   font-weight: 600;
-  text-transform: uppercase;
+  border-bottom: 1px solid var(--border);
 }
-
-.breakdown tr:last-child td {
-  border-bottom: none;
+.breakdown tbody tr:last-child td {
+  border-top: 1px solid var(--border);
   font-weight: 700;
 }
 
 @media (max-width: 600px) {
+  .view3d-stage { height: 350px; }
+  .view3d-hint { font-size: 10px; left: 8px; bottom: 8px; }
+  .btn-del, .view-tab, .v3d-btn {
+    min-height: 44px;
+    min-width: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .cutout-wall-select { padding: 8px; }
+  .v3d-btn { font-size: 11px; padding: 8px; }
   .breakdown { font-size: 11px; }
-  .breakdown th { font-size: 9.5px; padding: 5px 4px; }
-  .breakdown td { padding: 5px 4px; }
-  .breakdown td:not(:first-child) { white-space: nowrap; }
+  .breakdown th { font-size: 10px; padding: 4px; white-space: normal; }
+  .breakdown td { padding: 4px; }
 }
 
 /* === css/panels.css === */
@@ -498,12 +695,12 @@ svg#scheme {
   grid-template-rows: 16px auto 16px;
   align-items: center;
   justify-items: center;
-  gap: 3px;
+  gap: 4px;
   background: #f8fafc;
   border: 1px solid var(--border);
   border-radius: 9px;
-  padding: 6px 8px;
-  margin-bottom: 10px;
+  padding: 8px;
+  margin-bottom: 12px;
 }
 .corner-wall-lbl {
   font-size: 10.5px;
@@ -516,7 +713,7 @@ svg#scheme {
   grid-row: 2;
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 5px;
+  gap: 4px;
   width: 100%;
 }
 .corner-btn {
@@ -525,7 +722,7 @@ svg#scheme {
   color: var(--text);
   font-size: 11.5px;
   font-weight: 600;
-  padding: 6px 4px;
+  padding: 8px 4px;
   border-radius: 6px;
   cursor: pointer;
   transition: all 0.14s ease;
@@ -547,11 +744,11 @@ svg#scheme {
   background: #f8fafc;
   border: 1px solid var(--border);
   border-radius: 7px;
-  padding: 6px 8px;
+  padding: 8px;
   margin-bottom: 8px;
   line-height: 1.35;
 }
-input[type="number"]:disabled {
+input[type="text"]:disabled, input[type="number"]:disabled {
   background: #f1f5f9;
   color: var(--muted);
   cursor: not-allowed;
@@ -577,14 +774,14 @@ input[type="number"]:disabled {
   grid-template-rows: auto auto auto;
   gap: 4px;
   align-items: center;
-  margin-bottom: 10px;
+  margin-bottom: 12px;
   background: #f0f9ff;
   border: 1px solid #bae6fd;
   border-radius: 10px;
   padding: 8px;
 }
 .bath-wall-btn {
-  padding: 6px 8px;
+  padding: 8px;
   border: 1.5px solid #cbd5e1;
   border-radius: 7px;
   background: #fff;
@@ -600,8 +797,8 @@ input[type="number"]:disabled {
   background: #e0f2fe;
 }
 .bath-wall-btn.active {
-  background: #0284c7;
-  border-color: #0284c7;
+  background: #0369a1;
+  border-color: #0369a1;
   color: #fff;
 }
 .bath-wall-center {
@@ -609,7 +806,7 @@ input[type="number"]:disabled {
   font-size: 10.5px;
   color: #0369a1;
   font-weight: 600;
-  padding: 6px 2px;
+  padding: 8px 4px;
   border: 1px dashed #7dd3fc;
   border-radius: 6px;
   background: rgba(255,255,255,0.65);
@@ -620,7 +817,7 @@ input[type="number"]:disabled {
   background: #f0f9ff;
   border: 1px solid #bae6fd;
   border-radius: 8px;
-  padding: 7px 9px;
+  padding: 8px;
   margin-top: 8px;
   line-height: 1.4;
 }
@@ -637,109 +834,10 @@ input[type="number"]:disabled {
   color: #0369a1;
 }
 .view-tab.bath-tab.active {
-  background: #0284c7;
-  border-color: #0284c7;
+  background: #0369a1;
+  border-color: #0369a1;
   color: #fff;
 }
-
-.view-tab.tab-3d {
-  border-color: #99f6e4;
-  background: #f0fdfa;
-  color: #0f766e;
-}
-.view-tab.tab-3d.active {
-  background: #0d9488;
-  border-color: #0d9488;
-  color: #fff;
-}
-.canvas-box.mode-3d {
-  padding: 8px;
-  border-style: solid;
-  background: #f8fafc;
-  overflow-x: visible;
-}
-.view3d-wrap {
-  width: 100%;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-.view3d-toolbar {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 6px;
-}
-.view3d-group {
-  display: inline-flex;
-  flex-wrap: wrap;
-  gap: 4px;
-  align-items: center;
-}
-.v3d-btn {
-  border: 1px solid var(--border);
-  background: #fff;
-  color: var(--text);
-  font-size: 11.5px;
-  font-weight: 600;
-  padding: 4px 8px;
-  border-radius: 7px;
-  cursor: pointer;
-  line-height: 1.25;
-  transition: background 0.12s ease, border-color 0.12s ease, color 0.12s ease;
-}
-.v3d-btn:hover {
-  border-color: var(--accent);
-  color: var(--accent);
-  background: var(--accent-soft);
-}
-.v3d-btn.active {
-  background: #0f172a;
-  border-color: #0f172a;
-  color: #fff;
-}
-.view3d-stage {
-  position: relative;
-  width: 100%;
-  height: 440px;
-  background: radial-gradient(circle at 50% 35%, #ffffff 0%, #f1f5f9 100%);
-  border: 1px solid var(--border);
-  border-radius: 9px;
-  overflow: hidden;
-}
-#canvas3d {
-  width: 100%;
-  height: 100%;
-  display: block;
-  cursor: grab;
-  touch-action: none;
-  user-select: none;
-  -webkit-user-select: none;
-}
-#canvas3d.dragging {
-  cursor: grabbing;
-}
-.view3d-hint {
-  position: absolute;
-  left: 10px;
-  bottom: 8px;
-  font-size: 11px;
-  color: #64748b;
-  background: rgba(255, 255, 255, 0.84);
-  backdrop-filter: blur(4px);
-  padding: 3px 8px;
-  border-radius: 6px;
-  border: 1px solid rgba(203, 213, 225, 0.7);
-  pointer-events: none;
-  user-select: none;
-}
-@media (max-width: 600px) {
-  .view3d-stage { height: 350px; }
-  .v3d-btn { font-size: 11px; padding: 4px 7px; }
-  .view3d-hint { font-size: 10px; left: 6px; bottom: 6px; }
-}
-
 
 /* Dividing partition & closet niche styling */
 .part-wall-picker {
@@ -748,14 +846,14 @@ input[type="number"]:disabled {
   grid-template-rows: auto auto auto;
   gap: 4px;
   align-items: center;
-  margin-bottom: 10px;
+  margin-bottom: 12px;
   background: #f5f3ff;
   border: 1px solid #ddd6fe;
   border-radius: 10px;
   padding: 8px;
 }
 .part-wall-btn {
-  padding: 6px 8px;
+  padding: 8px;
   border: 1.5px solid #cbd5e1;
   border-radius: 7px;
   background: #fff;
@@ -780,7 +878,7 @@ input[type="number"]:disabled {
   font-size: 10.5px;
   color: #6d28d9;
   font-weight: 600;
-  padding: 6px 2px;
+  padding: 8px 4px;
   border: 1px dashed #c4b5fd;
   border-radius: 6px;
   background: rgba(255,255,255,0.65);
@@ -791,7 +889,7 @@ input[type="number"]:disabled {
   background: #f5f3ff;
   border: 1px solid #ddd6fe;
   border-radius: 8px;
-  padding: 7px 9px;
+  padding: 8px;
   margin-top: 8px;
   line-height: 1.4;
 }
@@ -814,6 +912,60 @@ input[type="number"]:disabled {
 }
 
 .hidden { display: none !important; }
+
+.bath-zone-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4px;
+  margin-bottom: 12px;
+}
+.bath-zone-btn {
+  padding: 8px 4px;
+  border: 1px solid #cbd5e1;
+  border-radius: 7px;
+  background: #f8fafc;
+  color: #334155;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all .15s;
+  white-space: nowrap;
+}
+.bath-zone-btn:hover { background: #e0f2fe; border-color: #7dd3fc; color: #0369a1; }
+.bath-zone-btn.active { background: #0369a1; border-color: #0369a1; color: #fff; }
+.bath-angle-presets {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 4px;
+  margin-bottom: 8px;
+}
+.bath-angle-btn {
+  padding: 8px 4px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  background: #f8fafc;
+  color: #334155;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all .15s;
+}
+.bath-angle-btn:hover { background: #e0f2fe; border-color: #7dd3fc; color: #0369a1; }
+.bath-angle-btn.active { background: #0369a1; border-color: #0369a1; color: #fff; }
+
+@media (max-width: 600px) {
+  .corner-btn,
+  .bath-wall-btn,
+  .part-wall-btn,
+  .bath-zone-btn,
+  .bath-angle-btn {
+    min-height: 44px;
+    min-width: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+}
   </style>
 </head>
 <body>
@@ -821,11 +973,11 @@ input[type="number"]:disabled {
     <header>
       <div class="title-block">
         <h1>Калькулятор раскладки плитки</h1>
-        <p>Точный расчёт целых плиток, подрезок, упаковок и визуальная схема</p>
+        <p>Расчёт целых плиток, подрезок, упаковок и схемы</p>
       </div>
       <div class="mode-switch" role="tablist">
         <button class="mode-btn active" id="btnModeSingle" type="button">Одна поверхность</button>
-        <button class="mode-btn" id="btnModeRoom" type="button">Вся комната (4 стены + пол)</button>
+        <button class="mode-btn" id="btnModeRoom" type="button">Вся комната</button>
       </div>
     </header>
 
@@ -838,11 +990,11 @@ input[type="number"]:disabled {
           <div class="row2">
             <div class="field">
               <label for="sWidth">Ширина</label>
-              <input id="sWidth" type="number" min="20" max="2000" step="1" value="260">
+              <input id="sWidth" type="text" inputmode="decimal" spellcheck="false" autocapitalize="none" autocorrect="off" min="20" max="2000" step="1" value="260">
             </div>
             <div class="field">
-              <label for="sHeight">Высота / Длина</label>
-              <input id="sHeight" type="number" min="20" max="2000" step="1" value="250">
+              <label for="sHeight">Высота или длина</label>
+              <input id="sHeight" type="text" inputmode="decimal" spellcheck="false" autocapitalize="none" autocorrect="off" min="20" max="2000" step="1" value="250">
             </div>
           </div>
         </div>
@@ -853,15 +1005,15 @@ input[type="number"]:disabled {
           <div class="row3">
             <div class="field">
               <label for="rLen">Длина (С1/С3)</label>
-              <input id="rLen" type="number" min="50" max="1500" step="1" value="220">
+              <input id="rLen" type="text" inputmode="decimal" spellcheck="false" autocapitalize="none" autocorrect="off" min="50" max="1500" step="1" value="220">
             </div>
             <div class="field">
               <label for="rWid">Ширина (С2/С4)</label>
-              <input id="rWid" type="number" min="50" max="1500" step="1" value="170">
+              <input id="rWid" type="text" inputmode="decimal" spellcheck="false" autocapitalize="none" autocorrect="off" min="50" max="1500" step="1" value="170">
             </div>
             <div class="field">
               <label for="rHei">Высота</label>
-              <input id="rHei" type="number" min="50" max="500" step="1" value="250">
+              <input id="rHei" type="text" inputmode="decimal" spellcheck="false" autocapitalize="none" autocorrect="off" min="50" max="500" step="1" value="250">
             </div>
           </div>
         </div>
@@ -876,7 +1028,7 @@ input[type="number"]:disabled {
             </label>
           </div>
           <div id="boxFields" class="hidden">
-            <label style="margin-bottom:5px;">Угол размещения (вид сверху)</label>
+            <label>Угол размещения (вид сверху)</label>
             <div class="corner-picker-wrap">
               <span class="corner-wall-lbl" style="grid-column:2;grid-row:1;">С1 (длина)</span>
               <span class="corner-wall-lbl" style="grid-column:1;grid-row:2;">С4</span>
@@ -891,7 +1043,7 @@ input[type="number"]:disabled {
             </div>
 
             <div class="field">
-              <label for="boxType">Высота / тип короба</label>
+              <label for="boxType">Тип короба</label>
               <select id="boxType">
                 <option value="full" selected>До потолка (стояк труб)</option>
                 <option value="partial">Инсталляция с полкой</option>
@@ -901,29 +1053,29 @@ input[type="number"]:disabled {
             <div class="row3">
               <div class="field">
                 <label for="boxA">Ширина A</label>
-                <input id="boxA" type="number" min="10" max="500" step="1" value="60">
+                <input id="boxA" type="text" inputmode="decimal" spellcheck="false" autocapitalize="none" autocorrect="off" min="10" max="500" step="1" value="60">
               </div>
               <div class="field">
                 <label for="boxB">Глубина B</label>
-                <input id="boxB" type="number" min="10" max="500" step="1" value="40">
+                <input id="boxB" type="text" inputmode="decimal" spellcheck="false" autocapitalize="none" autocorrect="off" min="10" max="500" step="1" value="40">
               </div>
               <div class="field">
                 <label for="boxH">Высота H</label>
-                <input id="boxH" type="number" min="20" max="500" step="1" value="120" disabled>
+                <input id="boxH" type="text" inputmode="decimal" spellcheck="false" autocapitalize="none" autocorrect="off" min="20" max="500" step="1" value="120" disabled>
               </div>
             </div>
 
             <div class="field">
               <label for="boxFrontAlign">Выравнивание фронта короба</label>
               <select id="boxFrontAlign">
-                <option value="center" selected>Центр плитки по центру (под люк)</option>
+                <option value="center" selected>Центр плитки (под люк)</option>
                 <option value="auto">Авто (без узких краёв)</option>
                 <option value="seam">Шов по центру</option>
                 <option value="bl">От левого края</option>
               </select>
             </div>
             <div class="box-hint" id="boxHintText">
-              Горизонтальные швы короба синхронизированы со стенами. Пол становится Г-образным (вычет A×B).
+              Горизонтальные швы короба синхронизированы со стенами, пол — Г-образный (вычет A×B)
             </div>
           </div>
         </div>
@@ -948,20 +1100,20 @@ input[type="number"]:disabled {
             <div class="row3">
               <div class="field">
                 <label for="bathLen">Длина L</label>
-                <input id="bathLen" type="number" min="80" max="300" step="1" value="170">
+                <input id="bathLen" type="text" inputmode="decimal" spellcheck="false" autocapitalize="none" autocorrect="off" min="80" max="300" step="1" value="170">
               </div>
               <div class="field">
                 <label for="bathWid">Ширина W</label>
-                <input id="bathWid" type="number" min="50" max="200" step="1" value="70">
+                <input id="bathWid" type="text" inputmode="decimal" spellcheck="false" autocapitalize="none" autocorrect="off" min="50" max="200" step="1" value="70">
               </div>
               <div class="field">
                 <label for="bathHei">Высота H</label>
-                <input id="bathHei" type="number" min="35" max="100" step="1" value="60">
+                <input id="bathHei" type="text" inputmode="decimal" spellcheck="false" autocapitalize="none" autocorrect="off" min="35" max="100" step="1" value="60">
               </div>
             </div>
 
             <div id="bathAlcoveFields">
-              <label style="margin-bottom:5px;">Стена примыкания (вид сверху)</label>
+              <label>Стена примыкания (вид сверху)</label>
               <div class="bath-wall-picker" id="bathWallPicker">
                 <button class="bath-wall-btn" type="button" data-wall="1" style="grid-column:2;grid-row:1;">С1 (длина)</button>
                 <button class="bath-wall-btn" type="button" data-wall="4" style="grid-column:1;grid-row:2;">С4</button>
@@ -981,26 +1133,26 @@ input[type="number"]:disabled {
                 </div>
                 <div class="field hidden" id="bathOffsetWrap">
                   <label for="bathOffset">Отступ (см)</label>
-                  <input id="bathOffset" type="number" min="0" max="500" step="1" value="0">
+                  <input id="bathOffset" type="text" inputmode="decimal" spellcheck="false" autocapitalize="none" autocorrect="off" min="0" max="500" step="1" value="0">
                 </div>
               </div>
-              <div class="field" style="margin-bottom:6px;">
+              <div class="field" style="margin-bottom:8px;">
                 <label class="checkbox-label" style="font-size:12.5px;font-weight:500;">
                   <input id="bathTileUnder" type="checkbox">
-                  Укладывать плитку под ванной
+                  Плитка под ванной
                 </label>
               </div>
-              <div class="field" style="margin-bottom:6px;">
+              <div class="field" style="margin-bottom:8px;">
                 <label class="checkbox-label" style="font-size:12.5px;font-weight:500;">
                   <input id="bathTileScreen" type="checkbox" checked>
-                  Облицовывать экран плиткой
+                  Плитка на экране
                 </label>
               </div>
               <div class="field" id="bathScreenAlignWrap">
                 <label for="bathScreenAlign">Выравнивание экрана</label>
                 <select id="bathScreenAlign">
                   <option value="auto" selected>Авто (без узких краёв)</option>
-                  <option value="center">Центр плитки по центру (под люк)</option>
+                  <option value="center">Центр плитки (под люк)</option>
                   <option value="seam">Шов по центру</option>
                   <option value="bl">От левого края</option>
                 </select>
@@ -1012,31 +1164,54 @@ input[type="number"]:disabled {
                 </label>
               </div>
               <div class="bath-hint" id="bathHintText">
-                Экран синхронизирован по горизонтальным швам со стенами. Пол выравнивается по видимой зоне перед экраном.
+                Швы экрана совпадают со стенами, пол выравнивается по зоне перед экраном
               </div>
             </div>
 
             <div id="bathFreeFields" class="hidden">
-              <div class="field">
-                <label for="bathOrient">Ориентация ванны</label>
-                <select id="bathOrient">
-                  <option value="alongL" selected>Вдоль длины (С1/С3)</option>
-                  <option value="alongW">Вдоль ширины (С2/С4)</option>
-                </select>
+              <label>Зона на плане комнаты (С1 сверху · С3 снизу)</label>
+              <div class="bath-zone-grid" id="bathFreeZonePicker">
+                <button class="bath-zone-btn" type="button" data-zone="nw" title="Угол С4+С1">↖ С4+С1</button>
+                <button class="bath-zone-btn" type="button" data-zone="n" title="У стены С1">↑ С1</button>
+                <button class="bath-zone-btn" type="button" data-zone="ne" title="Угол С1+С2">↗ С1+С2</button>
+                <button class="bath-zone-btn" type="button" data-zone="w" title="У стены С4">← С4</button>
+                <button class="bath-zone-btn active" type="button" data-zone="c" title="По центру комнаты">● Центр</button>
+                <button class="bath-zone-btn" type="button" data-zone="e" title="У стены С2">→ С2</button>
+                <button class="bath-zone-btn" type="button" data-zone="sw" title="Угол С3+С4">↙ С3+С4</button>
+                <button class="bath-zone-btn" type="button" data-zone="s" title="У стены С3">↓ С3</button>
+                <button class="bath-zone-btn" type="button" data-zone="se" title="Угол С2+С3">↘ С2+С3</button>
+              </div>
+              <div class="row">
+                <div class="field">
+                  <label for="bathFreeGap">Зазор от стен (см)</label>
+                  <input id="bathFreeGap" type="text" inputmode="decimal" spellcheck="false" autocapitalize="none" autocorrect="off" min="0" max="150" step="1" value="15">
+                </div>
+                <div class="field">
+                  <label for="bathAngle">Поворот (°)</label>
+                  <input id="bathAngle" type="text" inputmode="numeric" spellcheck="false" autocapitalize="none" autocorrect="off" min="0" max="180" step="1" value="0">
+                </div>
+              </div>
+              <div class="bath-angle-presets" id="bathAnglePresets">
+                <button class="bath-angle-btn active" type="button" data-angle="0">0° (С1/С3)</button>
+                <button class="bath-angle-btn" type="button" data-angle="45">45° ↗</button>
+                <button class="bath-angle-btn" type="button" data-angle="90">90° (С2/С4)</button>
+                <button class="bath-angle-btn" type="button" data-angle="135">135° ↖</button>
+              </div>
+              <div class="field" style="margin-bottom:8px;">
+                <input id="bathAngleRange" type="range" min="0" max="180" step="1" value="0" aria-label="Угол поворота ванны" style="width:100%;">
               </div>
               <div class="row">
                 <div class="field">
                   <label for="bathFreeX">Отступ X (от С4)</label>
-                  <input id="bathFreeX" type="number" min="0" max="500" step="1" value="25">
+                  <input id="bathFreeX" type="text" inputmode="decimal" spellcheck="false" autocapitalize="none" autocorrect="off" min="0" max="500" step="1" value="25">
                 </div>
                 <div class="field">
                   <label for="bathFreeY">Отступ Y (от С3)</label>
-                  <input id="bathFreeY" type="number" min="0" max="500" step="1" value="50">
+                  <input id="bathFreeY" type="text" inputmode="decimal" spellcheck="false" autocapitalize="none" autocorrect="off" min="0" max="500" step="1" value="50">
                 </div>
               </div>
-              <button class="btn-small" type="button" id="btnBathCenter" style="width:100%;">По центру комнаты</button>
               <div class="bath-hint">
-                Отдельно стоящая ванна ставится поверх готового плиточного пола (без вычетов стен и пола).
+                Сетка 3×3 держит зазор от выбранных стен при повороте; ввод X/Y снимает привязку
               </div>
             </div>
           </div>
@@ -1049,15 +1224,15 @@ input[type="number"]:disabled {
           <div class="section-title">
             <label class="checkbox-label">
               <input id="enablePart" type="checkbox">
-              Разделительная стенка / ниша
+              Пристенок и ниша
             </label>
           </div>
           <div id="partFields" class="hidden">
             <div class="field">
               <label for="partAttach">Расположение</label>
               <select id="partAttach">
-                <option value="bath" selected>К торцу ванны (ванна между 3 стен)</option>
-                <option value="free">Свободный простенок на стене</option>
+                <option value="bath" selected>К торцу ванны</option>
+                <option value="free">Свободный пристенок</option>
               </select>
             </div>
 
@@ -1070,10 +1245,10 @@ input[type="number"]:disabled {
                   <option value="right">Правый торец ванны</option>
                 </select>
               </div>
-              <div class="field" style="margin-bottom:6px;">
+              <div class="field" style="margin-bottom:8px;">
                 <label class="checkbox-label" style="font-size:12.5px;font-weight:500;">
                   <input id="partAutoDepth" type="checkbox" checked>
-                  Глубина стенки = ширине ванны
+                  Глубина пристенка = ширине ванны
                 </label>
               </div>
             </div>
@@ -1092,28 +1267,28 @@ input[type="number"]:disabled {
               </div>
               <div class="field">
                 <label for="partPos">Отступ от левого края стены (см)</label>
-                <input id="partPos" type="number" min="0" max="1000" step="1" value="170">
+                <input id="partPos" type="text" inputmode="decimal" spellcheck="false" autocapitalize="none" autocorrect="off" min="0" max="1000" step="1" value="170">
               </div>
             </div>
 
             <div class="row3">
               <div class="field">
                 <label for="partDepth">Глубина</label>
-                <input id="partDepth" type="number" min="15" max="400" step="1" value="70" disabled>
+                <input id="partDepth" type="text" inputmode="decimal" spellcheck="false" autocapitalize="none" autocorrect="off" min="15" max="400" step="1" value="70" disabled>
               </div>
               <div class="field">
                 <label for="partThick">Толщина</label>
-                <input id="partThick" type="number" min="5" max="40" step="0.5" value="10">
+                <input id="partThick" type="text" inputmode="decimal" spellcheck="false" autocapitalize="none" autocorrect="off" min="5" max="40" step="0.5" value="10">
               </div>
               <div class="field">
                 <label for="partHeight">Высота</label>
-                <input id="partHeight" type="number" min="40" max="400" step="1" value="250" disabled>
+                <input id="partHeight" type="text" inputmode="decimal" spellcheck="false" autocapitalize="none" autocorrect="off" min="40" max="400" step="1" value="250" disabled>
               </div>
             </div>
 
             <div class="row2">
               <div class="field">
-                <label for="partHeightType">Высота стенки</label>
+                <label for="partHeightType">Высота пристенка</label>
                 <select id="partHeightType">
                   <option value="full" selected>До потолка</option>
                   <option value="partial">Неполная (с полкой)</option>
@@ -1123,8 +1298,8 @@ input[type="number"]:disabled {
                 <label for="partNicheSide">Сторона ниши</label>
                 <select id="partNicheSide">
                   <option value="auto" selected>Авто</option>
-                  <option value="left">Слева от стенки</option>
-                  <option value="right">Справа от стенки</option>
+                  <option value="left">Слева от пристенка</option>
+                  <option value="right">Справа от пристенка</option>
                 </select>
               </div>
             </div>
@@ -1132,20 +1307,20 @@ input[type="number"]:disabled {
             <div class="field">
               <label for="partNicheMode">Назначение ниши</label>
               <select id="partNicheMode">
-                <option value="tile" selected>В плитке (душевая / открытая ниша)</option>
+                <option value="tile" selected>В плитке (открытая ниша)</option>
                 <option value="closet">Ниша под шкаф (без плитки внутри)</option>
               </select>
             </div>
 
-            <div class="field hidden" id="partClosetFloorWrap" style="margin-bottom:6px;">
+            <div class="field hidden" id="partClosetFloorWrap" style="margin-bottom:8px;">
               <label class="checkbox-label" style="font-size:12.5px;font-weight:500;">
                 <input id="partClosetFloor" type="checkbox">
-                Укладывать плитку на полу в нише
+                Плитка на полу в нише
               </label>
             </div>
 
             <div class="part-hint" id="partHintText">
-              Стенка ставится вплотную к торцу ванны; экран торца снимается автоматически.
+              Пристенок ставится вплотную к торцу ванны, экран торца снимается автоматически
             </div>
           </div>
         </div>
@@ -1155,15 +1330,15 @@ input[type="number"]:disabled {
         <div class="row3">
           <div class="field">
             <label for="tWidth">Ширина</label>
-            <input id="tWidth" type="number" min="2" max="300" step="0.5" value="60">
+            <input id="tWidth" type="text" inputmode="decimal" spellcheck="false" autocapitalize="none" autocorrect="off" min="2" max="300" step="0.5" value="60">
           </div>
           <div class="field">
             <label for="tHeight">Высота</label>
-            <input id="tHeight" type="number" min="2" max="300" step="0.5" value="30">
+            <input id="tHeight" type="text" inputmode="decimal" spellcheck="false" autocapitalize="none" autocorrect="off" min="2" max="300" step="0.5" value="30">
           </div>
           <div class="field">
             <label for="grout">Шов (мм)</label>
-            <input id="grout" type="number" min="0" max="20" step="0.5" value="2">
+            <input id="grout" type="text" inputmode="decimal" spellcheck="false" autocapitalize="none" autocorrect="off" min="0" max="20" step="0.5" value="2">
           </div>
         </div>
 
@@ -1196,12 +1371,12 @@ input[type="number"]:disabled {
           </div>
           <div class="shift-row">
             <span>Сдвиг X</span>
-            <input id="shiftX" type="range" min="-30" max="30" step="0.5" value="0">
+            <input id="shiftX" type="range" min="-30" max="30" step="0.5" value="0" aria-label="Сдвиг сетки по X">
             <span class="shift-val" id="shiftXVal">0 см</span>
           </div>
           <div class="shift-row">
             <span>Сдвиг Y</span>
-            <input id="shiftY" type="range" min="-30" max="30" step="0.5" value="0">
+            <input id="shiftY" type="range" min="-30" max="30" step="0.5" value="0" aria-label="Сдвиг сетки по Y">
             <span class="shift-val" id="shiftYVal">0 см</span>
           </div>
         </div>
@@ -1209,15 +1384,15 @@ input[type="number"]:disabled {
         <div class="row3">
           <div class="field">
             <label for="reserve">Запас (%)</label>
-            <input id="reserve" type="number" min="0" max="50" step="1" value="10">
+            <input id="reserve" type="text" inputmode="numeric" spellcheck="false" autocapitalize="none" autocorrect="off" min="0" max="50" step="1" value="10">
           </div>
           <div class="field">
             <label for="perPack">Шт. в упак.</label>
-            <input id="perPack" type="number" min="1" max="200" step="1" value="6">
+            <input id="perPack" type="text" inputmode="numeric" spellcheck="false" autocapitalize="none" autocorrect="off" min="1" max="200" step="1" value="6">
           </div>
           <div class="field">
             <label for="packPrice">Цена упак.</label>
-            <input id="packPrice" type="number" min="0" max="1000000" step="10" value="1800">
+            <input id="packPrice" type="text" inputmode="decimal" spellcheck="false" autocapitalize="none" autocorrect="off" min="0" max="1000000" step="10" value="1800">
           </div>
         </div>
 
@@ -1234,15 +1409,15 @@ input[type="number"]:disabled {
             <div class="row3">
               <div class="field">
                 <label for="ftWidth">Ширина</label>
-                <input id="ftWidth" type="number" min="2" max="300" step="0.5" value="45">
+                <input id="ftWidth" type="text" inputmode="decimal" spellcheck="false" autocapitalize="none" autocorrect="off" min="2" max="300" step="0.5" value="45">
               </div>
               <div class="field">
                 <label for="ftHeight">Длина</label>
-                <input id="ftHeight" type="number" min="2" max="300" step="0.5" value="45">
+                <input id="ftHeight" type="text" inputmode="decimal" spellcheck="false" autocapitalize="none" autocorrect="off" min="2" max="300" step="0.5" value="45">
               </div>
               <div class="field">
                 <label for="fGrout">Шов (мм)</label>
-                <input id="fGrout" type="number" min="0" max="20" step="0.5" value="2">
+                <input id="fGrout" type="text" inputmode="decimal" spellcheck="false" autocapitalize="none" autocorrect="off" min="0" max="20" step="0.5" value="2">
               </div>
             </div>
             <div class="row2">
@@ -1266,17 +1441,17 @@ input[type="number"]:disabled {
             </div>
             <div class="shift-box">
               <div class="shift-head">
-                <span>Сдвиг пола (под экран/раковину)</span>
+                <span>Сдвиг пола</span>
                 <button class="btn-reset-link" type="button" onclick="resetShift('floor')">Сбросить</button>
               </div>
               <div class="shift-row">
                 <span>Сдвиг X</span>
-                <input id="fShiftX" type="range" min="-30" max="30" step="0.5" value="0">
+                <input id="fShiftX" type="range" min="-30" max="30" step="0.5" value="0" aria-label="Сдвиг пола по X">
                 <span class="shift-val" id="fShiftXVal">0 см</span>
               </div>
               <div class="shift-row">
                 <span>Сдвиг Y</span>
-                <input id="fShiftY" type="range" min="-30" max="30" step="0.5" value="0">
+                <input id="fShiftY" type="range" min="-30" max="30" step="0.5" value="0" aria-label="Сдвиг пола по Y">
                 <span class="shift-val" id="fShiftYVal">0 см</span>
               </div>
             </div>
@@ -1284,15 +1459,15 @@ input[type="number"]:disabled {
             <div class="row3">
               <div class="field">
                 <label for="fReserve">Запас (%)</label>
-                <input id="fReserve" type="number" min="0" max="50" step="1" value="10">
+                <input id="fReserve" type="text" inputmode="numeric" spellcheck="false" autocapitalize="none" autocorrect="off" min="0" max="50" step="1" value="10">
               </div>
               <div class="field">
                 <label for="fPerPack">Шт. в упак.</label>
-                <input id="fPerPack" type="number" min="1" max="200" step="1" value="8">
+                <input id="fPerPack" type="text" inputmode="numeric" spellcheck="false" autocapitalize="none" autocorrect="off" min="1" max="200" step="1" value="8">
               </div>
               <div class="field">
                 <label for="fPackPrice">Цена упак.</label>
-                <input id="fPackPrice" type="number" min="0" max="1000000" step="10" value="2100">
+                <input id="fPackPrice" type="text" inputmode="decimal" spellcheck="false" autocapitalize="none" autocorrect="off" min="0" max="1000000" step="10" value="2100">
               </div>
             </div>
           </div>
@@ -1301,10 +1476,10 @@ input[type="number"]:disabled {
         <!-- CUTOUTS (ROOM MODE ONLY) -->
         <div id="panelCutouts" class="hidden">
           <div class="divider"></div>
-          <div class="section-title">Вырезы на стенах (дверь, окно)</div>
+          <div class="section-title">Вырезы на стенах</div>
           <div class="cutout-actions">
-            <button class="btn-small" type="button" onclick="addCutout('door')">+ Дверь</button>
-            <button class="btn-small" type="button" onclick="addCutout('window')">+ Окно</button>
+            <button class="btn-small" type="button" onclick="addCutout('door')">Добавить дверь</button>
+            <button class="btn-small" type="button" onclick="addCutout('window')">Добавить окно</button>
           </div>
           <div class="cutout-list" id="cutoutList"></div>
         </div>
@@ -1324,11 +1499,11 @@ input[type="number"]:disabled {
             <button class="view-tab" data-view="w2" type="button">Стена 2</button>
             <button class="view-tab" data-view="w3" type="button">Стена 3</button>
             <button class="view-tab" data-view="w4" type="button">Стена 4</button>
-            <button class="view-tab box-tab hidden" data-view="boxFront" type="button" id="tabBoxFront">Короб: фронт</button>
-            <button class="view-tab box-tab hidden" data-view="boxSide" type="button" id="tabBoxSide">Короб: бок</button>
+            <button class="view-tab box-tab hidden" data-view="boxFront" type="button" id="tabBoxFront">Фронт короба</button>
+            <button class="view-tab box-tab hidden" data-view="boxSide" type="button" id="tabBoxSide">Бок короба</button>
             <button class="view-tab box-tab hidden" data-view="boxTop" type="button" id="tabBoxTop">Полка короба</button>
             <button class="view-tab bath-tab hidden" data-view="bathScreen" type="button" id="tabBathScreen">Экран ванны</button>
-            <button class="view-tab part-tab hidden" data-view="partition" type="button" id="tabPartition">Стенка</button>
+            <button class="view-tab part-tab hidden" data-view="partition" type="button" id="tabPartition">Пристенок</button>
             <button class="view-tab" data-view="floor" type="button" id="tabFloor">Пол</button>
           </div>
 
@@ -1341,20 +1516,20 @@ input[type="number"]:disabled {
                   <button type="button" class="v3d-btn" id="v3dIso" title="Изометрическая проекция">Изометрия</button>
                 </div>
                 <div class="view3d-group">
-                  <button type="button" class="v3d-btn" id="v3dRotL" title="Повернуть влево на 90°">⟲ 90°</button>
-                  <button type="button" class="v3d-btn" id="v3dRotR" title="Повернуть вправо на 90°">⟳ 90°</button>
-                  <button type="button" class="v3d-btn" id="v3dTop" title="Вид сверху">Сверху</button>
-                  <button type="button" class="v3d-btn" id="v3dReset" title="Сбросить ракурс">Сброс</button>
+                  <button type="button" class="v3d-btn" id="v3dRotL" title="Повернуть влево на 90°" aria-label="Повернуть влево">⟲ 90°</button>
+                  <button type="button" class="v3d-btn" id="v3dRotR" title="Повернуть вправо на 90°" aria-label="Повернуть вправо">⟳ 90°</button>
+                  <button type="button" class="v3d-btn" id="v3dTop" title="Показать вид сверху">Сверху</button>
+                  <button type="button" class="v3d-btn" id="v3dReset" title="Сбросить ракурс">Сбросить вид</button>
                 </div>
                 <div class="view3d-group">
-                  <button type="button" class="v3d-btn active" id="v3dWire" title="Показать контур скрытых стен">Каркас</button>
-                  <button type="button" class="v3d-btn" id="v3dZoomOut" title="Уменьшить">−</button>
-                  <button type="button" class="v3d-btn" id="v3dZoomIn" title="Увеличить">+</button>
+                  <button type="button" class="v3d-btn active" id="v3dWire" title="Скрытые стены каркасом">Каркас</button>
+                  <button type="button" class="v3d-btn" id="v3dZoomOut" title="Уменьшить масштаб" aria-label="Уменьшить масштаб">−</button>
+                  <button type="button" class="v3d-btn" id="v3dZoomIn" title="Увеличить масштаб" aria-label="Увеличить масштаб">+</button>
                 </div>
               </div>
               <div class="view3d-stage" id="view3dStage">
                 <canvas id="canvas3d"></canvas>
-                <div class="view3d-hint">Тяните для вращения • колёсико / щипок для зума</div>
+                <div class="view3d-hint">Тяните, чтобы повернуть; колёсико или щипок — масштаб</div>
               </div>
             </div>
           </div>
@@ -1363,11 +1538,11 @@ input[type="number"]:disabled {
             <div class="legend-items">
               <span class="legend-item"><span class="swatch" style="background:var(--tile-full);border:1px solid var(--tile-full-stroke)"></span>Целая (стена)</span>
               <span class="legend-item"><span class="swatch" style="background:var(--tile-cut);border:1px solid var(--tile-cut-stroke)"></span>Подрезка</span>
-              <span class="legend-item room-only hidden"><span class="swatch" style="background:var(--tile-floor-full);border:1px solid var(--tile-floor-stroke)"></span>Пол (целая)</span>
-              <span class="legend-item room-only hidden"><span class="swatch" style="background:var(--cutout-fill);border:1px dashed var(--cutout-stroke)"></span>Вырез (дверь/окно)</span>
+              <span class="legend-item room-only hidden"><span class="swatch" style="background:var(--tile-floor-full);border:1px solid var(--tile-floor-stroke)"></span>Целая (пол)</span>
+              <span class="legend-item room-only hidden"><span class="swatch" style="background:var(--cutout-fill);border:1px dashed var(--cutout-stroke)"></span>Вырез (дверь, окно)</span>
               <span class="legend-item bath-only hidden"><span class="swatch" style="background:#e0f2fe;border:1.5px solid #0284c7"></span>Ванна</span>
-              <span class="legend-item box-only hidden"><span class="swatch" style="background:#cbd5e1;border:1.5px solid #475569"></span>Сантехкороб</span>
-              <span class="legend-item part-only hidden"><span class="swatch" style="background:#ede9fe;border:1.5px solid #7c3aed"></span>Стенка</span>
+              <span class="legend-item box-only hidden"><span class="swatch" style="background:#cbd5e1;border:1.5px solid #475569"></span>Короб</span>
+              <span class="legend-item part-only hidden"><span class="swatch" style="background:#ede9fe;border:1.5px solid #7c3aed"></span>Пристенок</span>
               <span class="legend-item niche-only hidden"><span class="swatch" style="background:#f5f0e6;border:1.5px dashed #78716c"></span>Ниша (шкаф)</span>
             </div>
             <span id="viewInfo" style="font-weight:500;"></span>
@@ -1389,7 +1564,7 @@ input[type="number"]:disabled {
 'use strict';
 
 // === js/state.js ===
-// Application state and DOM input reader
+// Application state, tolerant numeric parser and DOM input reader
 
 const state = {
   mode: 'single', // 'single' | 'room'
@@ -1398,6 +1573,7 @@ const state = {
   scene3d: null,
   boxCorner: 'c12', // 'c41' | 'c12' | 'c23' | 'c34'
   bathWall: 3, // 1 | 2 | 3 | 4
+  bathFreeZone: 'c', // 'nw'|'n'|'ne'|'w'|'c'|'e'|'sw'|'s'|'se'|'custom'
   partWall: 3, // 1 | 2 | 3 | 4
   cutouts: [
     { id: 1, type: 'door', label: 'Дверь', wall: 1, w: 70, h: 200, x: 25, y: 0 }
@@ -1405,17 +1581,114 @@ const state = {
   nextCutoutId: 2
 };
 
-
 const $ = id => document.getElementById(id);
 
-const num = (id, fallback = 0) => {
-  const v = parseFloat($(id).value);
-  return Number.isFinite(v) && v >= 0 ? v : fallback;
+const UNIT_TAIL_RE = /(?:см²|м²|см2|м2|см|мм|cm|mm|м|m|шт\.?|упак\.?|%|₽|руб\.?|°|deg)$/i;
+const STRICT_NUM_RE = /^[+-]?(?:\d+\.?\d*|\.\d+)$/;
+
+function clampNum(v, min, max) {
+  let out = v;
+  if (Number.isFinite(min) && out < min) out = min;
+  if (Number.isFinite(max) && out > max) out = max;
+  return out;
+}
+
+function parseNumDetailed(raw, fallback = 0, min = -Infinity, max = Infinity, isInt = false) {
+  const rawStr = String(raw ?? '').trim();
+  const safeFb = clampNum(Number.isFinite(fallback) ? fallback : 0, min, max);
+  if (!rawStr) {
+    return { ok: false, reason: 'empty', value: safeFb, raw: '' };
+  }
+  let s = rawStr.replace(/[\s\u00a0\u2009\u202f]+/g, '');
+  let prev;
+  do {
+    prev = s;
+    s = s.replace(UNIT_TAIL_RE, '');
+  } while (s !== prev && s.length > 0);
+  s = s.replace(/,/g, '.');
+  if (!STRICT_NUM_RE.test(s)) {
+    return { ok: false, reason: 'nan', value: safeFb, raw: rawStr };
+  }
+  const parsed = Number(s);
+  if (!Number.isFinite(parsed)) {
+    return { ok: false, reason: 'nan', value: safeFb, raw: rawStr };
+  }
+  if (isInt && !Number.isInteger(parsed)) {
+    return { ok: false, reason: 'int', value: clampNum(Math.round(parsed), min, max), raw: rawStr, parsed };
+  }
+  if ((Number.isFinite(min) && parsed < min) || (Number.isFinite(max) && parsed > max)) {
+    return { ok: false, reason: 'range', value: clampNum(parsed, min, max), raw: rawStr, parsed, min, max };
+  }
+  return { ok: true, reason: null, value: parsed, raw: rawStr, parsed };
+}
+
+function parseNum(raw, fallback = 0, min = -Infinity, max = Infinity) {
+  return parseNumDetailed(raw, fallback, min, max).value;
+}
+
+function formatFieldError(label, res, fallback = 0, min = -Infinity, max = Infinity) {
+  const name = (label || 'Значение').trim();
+  if (res.reason === 'empty') return `Укажите «${name}»`;
+  if (res.reason === 'nan') return `«${name}»: введите число, например ${String(fallback).replace('.', ',')}`;
+  if (res.reason === 'int') return `«${name}»: введите целое число`;
+  if (res.reason === 'range') {
+    const lo = Number.isFinite(min) ? String(min).replace('.', ',') : '';
+    const hi = Number.isFinite(max) ? String(max).replace('.', ',') : '';
+    if (lo && hi) return `«${name}»: от ${lo} до ${hi} (применено ${String(res.value).replace('.', ',')})`;
+    if (lo) return `«${name}»: не меньше ${lo}`;
+    if (hi) return `«${name}»: не больше ${hi}`;
+  }
+  return '';
+}
+
+function getFieldLabelText(el) {
+  if (typeof document === 'undefined' || !el?.id) return '';
+  const lbl = document.querySelector(`label[for="${el.id}"]`);
+  return lbl ? lbl.textContent.trim() : el.id;
+}
+
+function syncFieldFeedback(el, res, fallback, min, max) {
+  if (!el || typeof document === 'undefined') return;
+  const parent = el.parentNode;
+  const selector = `.field-msg[data-msg-for="${el.id}"]`;
+  const existing = parent ? parent.querySelector(selector) : null;
+
+  if (el.disabled || res.ok) {
+    el.classList.remove('input-invalid');
+    el.removeAttribute('aria-invalid');
+    if (existing) existing.remove();
+    return;
+  }
+
+  const text = formatFieldError(getFieldLabelText(el), res, fallback, min, max);
+  el.classList.add('input-invalid');
+  el.setAttribute('aria-invalid', 'true');
+  if (!parent) return;
+  const msgEl = existing || document.createElement('div');
+  msgEl.className = 'field-msg';
+  msgEl.dataset.msgFor = el.id;
+  msgEl.setAttribute('role', 'alert');
+  msgEl.textContent = text;
+  if (!existing) parent.insertBefore(msgEl, el);
+}
+
+const num = (id, fallback = 0, minArg, maxArg) => {
+  const el = $(id);
+  if (!el) return fallback;
+  const attrMin = el.getAttribute('min');
+  const attrMax = el.getAttribute('max');
+  const min = Number.isFinite(minArg) ? minArg : (attrMin !== null && attrMin !== '' ? Number(attrMin) : 0);
+  const max = Number.isFinite(maxArg) ? maxArg : (attrMax !== null && attrMax !== '' ? Number(attrMax) : Infinity);
+  const isInt = el.getAttribute('inputmode') === 'numeric';
+  const res = parseNumDetailed(el.value, fallback, min, max, isInt);
+  syncFieldFeedback(el, res, fallback, min, max);
+  return res.value;
 };
 
 const snum = (id, fallback = 0) => {
-  const v = parseFloat($(id).value);
-  return Number.isFinite(v) ? v : fallback;
+  const el = $(id);
+  if (!el) return fallback;
+  return parseNum(el.value, fallback);
 };
 
 function readInputFromDOM() {
@@ -1461,7 +1734,9 @@ function readInputFromDOM() {
       hei: num('bathHei', 60),
       pos: $('bathPos').value,
       offset: num('bathOffset', 0),
-      orient: $('bathOrient').value,
+      angle: num('bathAngle', 0),
+      freeZone: state.bathFreeZone,
+      freeGap: num('bathFreeGap', 15),
       freeX: num('bathFreeX', 25),
       freeY: num('bathFreeY', 50),
       tileUnder: $('bathTileUnder').checked,
@@ -1773,19 +2048,79 @@ function getBoxGeometry(corner, L, W, H, A, B, boxH, isPartial) {
   };
 }
 
-function getBathGeometry({ type, wall, bLen, bWid, bHei, pos, offset, orient, freeX, freeY, L, W, H }) {
+const FREE_ZONES = new Set(['nw', 'n', 'ne', 'w', 'c', 'e', 'sw', 's', 'se']);
+
+function superellipseAABB(effL, effW, angleDeg, exp = 2.35) {
+  const rad = (angleDeg * Math.PI) / 180;
+  const c = Math.abs(Math.cos(rad));
+  const s = Math.abs(Math.sin(rad));
+  const a = effL * 0.5;
+  const b = effW * 0.5;
+  // Exact support function of superellipse |x/a|^p + |y/b|^p = 1 uses dual exponent q = p/(p-1)
+  const q = exp / (exp - 1);
+  const hx = Math.pow(Math.pow(a * c, q) + Math.pow(b * s, q), 1 / q);
+  const hy = Math.pow(Math.pow(a * s, q) + Math.pow(b * c, q), 1 / q);
+  return { fw: hx * 2, fh: hy * 2 };
+}
+
+function getBathGeometry({
+  type, wall, bLen, bWid, bHei, pos, offset,
+  orient, angle, freeZone = 'custom', freeGap = 15, freeX = 0, freeY = 0,
+  L, W, H
+}) {
   const effH = Math.min(Math.max(30, bHei), Math.max(30, H - 15));
 
   if (type === 'freestanding') {
-    const alongL = orient !== 'alongW';
-    const fw = Math.min(Math.max(50, alongL ? bLen : bWid), Math.max(50, L - 10));
-    const fh = Math.min(Math.max(50, alongL ? bWid : bLen), Math.max(50, W - 10));
-    const fx = Math.min(Math.max(0, freeX), Math.max(0, L - fw));
-    const fy = Math.min(Math.max(0, freeY), Math.max(0, W - fh));
+    const rawAngle = (typeof angle === 'number' && !Number.isNaN(angle))
+      ? angle
+      : (orient === 'alongW' ? 90 : 0);
+    let angleNorm = ((rawAngle % 180) + 180) % 180;
+    if (Math.abs(angleNorm - 180) < 1e-6) angleNorm = 0;
+
+    let effL = Math.max(50, bLen);
+    let effW = Math.max(40, bWid);
+    const maxW = Math.max(50, L - 4);
+    const maxH = Math.max(50, W - 4);
+    let { fw, fh } = superellipseAABB(effL, effW, angleNorm);
+    if (fw > maxW || fh > maxH) {
+      const sc = Math.min(maxW / fw, maxH / fh);
+      effL = Math.max(50, +(effL * sc).toFixed(1));
+      effW = Math.max(40, +(effW * sc).toFixed(1));
+      ({ fw, fh } = superellipseAABB(effL, effW, angleNorm));
+    }
+    fw = Math.min(fw, L);
+    fh = Math.min(fh, W);
+
+    const resolvedZone = FREE_ZONES.has(freeZone) ? freeZone : 'custom';
+    const gap = Math.max(0, Number.isFinite(freeGap) ? freeGap : 15);
+    let fx, fy;
+    if (resolvedZone !== 'custom') {
+      const availX = Math.max(0, L - fw);
+      const availY = Math.max(0, W - fh);
+      if (resolvedZone.includes('w')) fx = Math.min(gap, availX);
+      else if (resolvedZone.includes('e')) fx = Math.max(0, availX - gap);
+      else fx = availX * 0.5;
+
+      if (resolvedZone.includes('s')) fy = Math.min(gap, availY);
+      else if (resolvedZone.includes('n')) fy = Math.max(0, availY - gap);
+      else fy = availY * 0.5;
+    } else {
+      fx = Math.min(Math.max(0, freeX), Math.max(0, L - fw));
+      fy = Math.min(Math.max(0, freeY), Math.max(0, W - fh));
+    }
+    fx = +fx.toFixed(1);
+    fy = +fy.toFixed(1);
+
+    const orientOut = (angleNorm >= 45 && angleNorm <= 135) ? 'alongW' : 'alongL';
     return {
-      type: 'freestanding', orient: alongL ? 'alongL' : 'alongW',
-      effL: alongL ? fw : fh, effW: alongL ? fh : fw, effH,
-      floorRect: { x: fx, y: fy, w: fw, h: fh }, visFloorRect: null,
+      type: 'freestanding',
+      orient: orientOut,
+      angle: +angleNorm.toFixed(1),
+      freeZone: resolvedZone,
+      freeGap: gap,
+      effL, effW, effH,
+      floorRect: { x: fx, y: fy, w: +fw.toFixed(2), h: +fh.toFixed(2) },
+      visFloorRect: null,
       bounds: { x0: fx, x1: fx + fw, y0: 0, y1: effH, z0: W - (fy + fh), z1: W - fy },
       wallContacts: {}, screenFaces: [], cutCaps: []
     };
@@ -1918,12 +2253,12 @@ function buildPartitionFaces(wNum, b, effT, effD, effH, isPartial) {
   }
 
   const faces = [
-    { key: 'partLeft',  id: 'partLeft',  role: 'left',  name: 'Стенка: сторона А', shortLabel: 'Сторона А', W: effD, H: effH, ...leftSpec },
-    { key: 'partRight', id: 'partRight', role: 'right', name: 'Стенка: сторона Б', shortLabel: 'Сторона Б', W: effD, H: effH, ...rightSpec },
-    { key: 'partFront', id: 'partFront', role: 'front', name: 'Стенка: торец',     shortLabel: 'Торец',     W: effT, H: effH, isFront: true, ...frontSpec }
+    { key: 'partLeft',  id: 'partLeft',  role: 'left',  name: 'Пристенок (сторона А)', shortLabel: 'Сторона А', W: effD, H: effH, ...leftSpec },
+    { key: 'partRight', id: 'partRight', role: 'right', name: 'Пристенок (сторона Б)', shortLabel: 'Сторона Б', W: effD, H: effH, ...rightSpec },
+    { key: 'partFront', id: 'partFront', role: 'front', name: 'Пристенок (торец)',     shortLabel: 'Торец',     W: effT, H: effH, isFront: true, ...frontSpec }
   ];
   if (isPartial) {
-    faces.push({ key: 'partTop', id: 'partTop', role: 'top', name: 'Стенка: полка (верх)', shortLabel: 'Полка', W: effT, H: effD, isTop: true, isShelf: true, ...topSpec });
+    faces.push({ key: 'partTop', id: 'partTop', role: 'top', name: 'Полка пристенка', shortLabel: 'Полка', W: effT, H: effD, isTop: true, isShelf: true, ...topSpec });
   }
   return { faces, backCap };
 }
@@ -2039,7 +2374,7 @@ function getPartitionGeometry({
       const isBathSide = attachedBathSide === f.role;
       const isNicheSide = nicheFaceRole === f.role;
       if (isBathSide) {
-        f.name = 'Стенка: к ванне';
+        f.name = 'Пристенок (к ванне)';
         f.shortLabel = 'К ванне';
         const overlapD = Math.min(effD, bathGeo.effW);
         const overlapH = Math.min(effH, bathGeo.effH);
@@ -2047,7 +2382,7 @@ function getPartitionGeometry({
           ? { x: 0, y: 0, w: overlapD, h: overlapH }
           : { x: effD - overlapD, y: 0, w: overlapD, h: overlapH };
       } else if (isNicheSide) {
-        f.name = isCloset ? 'Стенка: в нишу (шкаф)' : 'Стенка: в нишу';
+        f.name = isCloset ? 'Пристенок (в нишу, шкаф)' : 'Пристенок (в нишу)';
         f.shortLabel = 'В нишу';
       }
       if (isCloset && isNicheSide && !bathSideConflict) {
@@ -2165,20 +2500,233 @@ function applyPartitionToBathScreens(bathGeo, partGeo, L, W) {
   return { visibleScreenFaces, coveredEndCount, extraBathCaps };
 }
 
+// === js/math/walls.js ===
+// Pure room wall calculation with box, alcove bath & partition-aware layout segmentation (0 DOM)
+
+function clampWallCut(u0, u1, offLeft, effW) {
+  const cu0 = Math.max(0, u0 - offLeft);
+  const cu1 = Math.min(effW, u1 - offLeft);
+  return (cu1 - cu0 > 0.5) ? { x: cu0, w: cu1 - cu0 } : null;
+}
+
+function clipPolyHalfPlane(pts, isInside, intersect) {
+  if (!pts.length) return [];
+  const out = [];
+  let prev = pts[pts.length - 1];
+  let prevIn = isInside(prev);
+  for (const cur of pts) {
+    const curIn = isInside(cur);
+    if (curIn) {
+      if (!prevIn) out.push(intersect(prev, cur));
+      out.push(cur);
+    } else if (prevIn) {
+      out.push(intersect(prev, cur));
+    }
+    prev = cur;
+    prevIn = curIn;
+  }
+  return out;
+}
+
+function clipPolyToRect(pts, x0, y0, x1, y1) {
+  const ixX = (a, b, x) => [x, a[1] + ((x - a[0]) / ((b[0] - a[0]) || 1e-9)) * (b[1] - a[1])];
+  const ixY = (a, b, y) => [a[0] + ((y - a[1]) / ((b[1] - a[1]) || 1e-9)) * (b[0] - a[0]), y];
+  let p = clipPolyHalfPlane(pts, pt => pt[0] >= x0, (a, b) => ixX(a, b, x0));
+  p = clipPolyHalfPlane(p, pt => pt[0] <= x1, (a, b) => ixX(a, b, x1));
+  p = clipPolyHalfPlane(p, pt => pt[1] >= y0, (a, b) => ixY(a, b, y0));
+  p = clipPolyHalfPlane(p, pt => pt[1] <= y1, (a, b) => ixY(a, b, y1));
+  return p;
+}
+
+function sliceCutoutsForSegment(cuts, segX0, segW) {
+  const segX1 = segX0 + segW;
+  const out = [];
+  for (const c of cuts) {
+    if (c.isPartition || c.isNiche) continue;
+    const nx0 = Math.max(c.x, segX0);
+    const nx1 = Math.min(c.x + c.w, segX1);
+    if (nx1 - nx0 > 0.1) {
+      out.push({ ...c, x: nx0 - segX0, w: nx1 - nx0 });
+    }
+  }
+  return out;
+}
+
+function computeSegmentedWall({ effW, H, segments, cuts, tw, th, grout, pattern, align, shiftX, shiftY, wallStartY }) {
+  const tiles = [];
+  let fullCount = 0, cutCount = 0, totalBase = 0, netArea = 0;
+  let minCut = null;
+  const segMeta = [];
+
+  for (const seg of segments) {
+    if (seg.w <= 0.5) continue;
+    const segCuts = sliceCutoutsForSegment(cuts, seg.x0, seg.w);
+    const sRes = computeSurface({
+      W: seg.w, H, tw, th, groutMm: grout, pattern, align, shiftX, shiftY,
+      overrideStartY: pattern !== 'diag' ? wallStartY : null,
+      cutouts: segCuts
+    });
+    for (const t of sRes.tiles) {
+      if (t.kind === 'rect') {
+        tiles.push({ ...t, x: t.x + seg.x0 });
+      } else {
+        const clipped = clipPolyToRect(t.pts, 0, 0, seg.w, H);
+        if (clipped.length >= 3) {
+          tiles.push({
+            kind: 'poly',
+            isCut: t.isCut,
+            pts: seg.x0 !== 0 ? clipped.map(([px, py]) => [px + seg.x0, py]) : clipped
+          });
+        }
+      }
+    }
+    fullCount += sRes.fullCount;
+    cutCount += sRes.cutCount;
+    totalBase += sRes.totalBase;
+    netArea += sRes.netArea;
+    if (sRes.minCut !== null) {
+      minCut = minCut === null ? sRes.minCut : Math.min(minCut, sRes.minCut);
+    }
+    segMeta.push({ x0: seg.x0, w: seg.w, fullCount: sRes.fullCount, cutCount: sRes.cutCount, minCut: sRes.minCut });
+  }
+
+  return {
+    W: effW, H,
+    fullCount, cutCount, totalBase,
+    grossArea: (effW * H) / 10000,
+    netArea, minCut,
+    tiles, cutouts: cuts,
+    segments: segMeta
+  };
+}
+
+function computeRoomWalls({
+  L, W, H, cutouts,
+  boxOn, boxGeo, isPartial, boxA, boxB, boxH,
+  isAlcoveBath, bathGeo, bathTileBehind,
+  partActive, partGeo,
+  tw, th, grout, pattern, align, shiftX, shiftY, wallStartY
+}) {
+  const wallDefs = [
+    { key: 'w1', num: 1, name: 'Стена 1 (длина)', W: L, H },
+    { key: 'w2', num: 2, name: 'Стена 2 (ширина)', W: W, H },
+    { key: 'w3', num: 3, name: 'Стена 3 (длина)', W: L, H },
+    { key: 'w4', num: 4, name: 'Стена 4 (ширина)', W: W, H }
+  ];
+
+  return wallDefs.map(wd => {
+    let effW = wd.W, offLeft = 0;
+    const notes = [];
+    const cuts = cutouts.filter(c => c.wall === wd.num).map(c => ({ ...c }));
+
+    if (boxOn && boxGeo) {
+      const { attach } = boxGeo;
+      if (wd.num === attach.lWall) {
+        if (!isPartial) { effW = L - boxA; if (attach.lSide === 'left') offLeft = boxA; notes.push(`укороч. −${boxA}`); }
+        else { cuts.push({ x: attach.lSide === 'left' ? 0 : (L - boxA), y: 0, w: boxA, h: boxH, label: 'Короб', isBox: true }); notes.push('вычет короба'); }
+      } else if (wd.num === attach.wWall) {
+        if (!isPartial) { effW = W - boxB; if (attach.wSide === 'left') offLeft = boxB; notes.push(`укороч. −${boxB}`); }
+        else { cuts.push({ x: attach.wSide === 'left' ? 0 : (W - boxB), y: 0, w: boxB, h: boxH, label: 'Короб', isBox: true }); notes.push('вычет короба'); }
+      }
+    }
+
+    let bathOverlay = null;
+    if (isAlcoveBath && bathGeo.wallContacts[wd.num]) {
+      const ct = bathGeo.wallContacts[wd.num];
+      const seg = clampWallCut(ct.u0, ct.u1, offLeft, effW);
+      if (seg) {
+        if (!bathTileBehind) {
+          cuts.push({ x: seg.x, y: 0, w: seg.w, h: bathGeo.effH, label: 'Ванна', isBath: true });
+          notes.push('вычет ванны');
+        } else {
+          bathOverlay = { x: seg.x, y: 0, w: seg.w, h: bathGeo.effH };
+        }
+      }
+    }
+
+    // Full-height partition splits tile layout on host wall (2 independent segments)
+    // and recalculates visible tiled span in closet-niche mode (host + adjacent wall).
+    // Partial-height partition keeps continuous layout above the shelf so vertical joints align.
+    let splitSegments = null;
+    if (partActive) {
+      const fullHPart = !partGeo.isPartial;
+      const validCloset = partGeo.isCloset && !partGeo.bathSideConflict;
+      if (wd.num === partGeo.wall) {
+        const pSeg = clampWallCut(partGeo.u0, partGeo.u1, offLeft, effW);
+        if (pSeg) {
+          cuts.push({ x: pSeg.x, y: 0, w: pSeg.w, h: partGeo.effH, label: 'Пристенок', isPartition: true });
+        }
+        let nSeg = null;
+        if (validCloset) {
+          nSeg = clampWallCut(partGeo.niche.u0, partGeo.niche.u1, offLeft, effW);
+          if (nSeg) {
+            cuts.push({ x: nSeg.x, y: 0, w: nSeg.w, h: partGeo.effH, label: 'Ниша (шкаф)', isNiche: true });
+          }
+        }
+
+        if (fullHPart && pSeg) {
+          const leftW = pSeg.x;
+          const rightX0 = pSeg.x + pSeg.w;
+          const rightW = effW - rightX0;
+          if (validCloset && nSeg) {
+            const keepLeft = partGeo.niche.side === 'right';
+            splitSegments = keepLeft
+              ? (leftW > 0.5 ? [{ x0: 0, w: leftW }] : [])
+              : (rightW > 0.5 ? [{ x0: rightX0, w: rightW }] : []);
+            notes.push('пристенок, ниша (пересчёт)');
+          } else {
+            splitSegments = [];
+            if (leftW > 0.5) splitSegments.push({ x0: 0, w: leftW });
+            if (rightW > 0.5) splitSegments.push({ x0: rightX0, w: rightW });
+            notes.push(splitSegments.length > 1 ? 'пристенок (2 раскладки)' : 'пристенок (пересчёт)');
+          }
+        } else {
+          if (pSeg) notes.push('пристенок');
+          if (nSeg) notes.push('ниша под шкаф');
+        }
+      } else if (validCloset && wd.num === partGeo.niche.adjWall) {
+        const aSeg = clampWallCut(partGeo.niche.adjU0, partGeo.niche.adjU1, offLeft, effW);
+        if (aSeg) {
+          cuts.push({ x: aSeg.x, y: 0, w: aSeg.w, h: partGeo.effH, label: 'Ниша (шкаф)', isNiche: true });
+          if (fullHPart) {
+            const leftW = aSeg.x;
+            const rightX0 = aSeg.x + aSeg.w;
+            const rightW = effW - rightX0;
+            splitSegments = [];
+            if (leftW > 0.5) splitSegments.push({ x0: 0, w: leftW });
+            if (rightW > 0.5) splitSegments.push({ x0: rightX0, w: rightW });
+            notes.push('ниша (пересчёт)');
+          } else {
+            notes.push('ниша под шкаф');
+          }
+        }
+      }
+    }
+
+    const res = splitSegments !== null
+      ? computeSegmentedWall({
+          effW, H: wd.H, segments: splitSegments, cuts,
+          tw, th, grout, pattern, align, shiftX, shiftY, wallStartY
+        })
+      : computeSurface({
+          W: effW, H: wd.H, tw, th, groutMm: grout, pattern, align, shiftX, shiftY,
+          overrideStartY: pattern !== 'diag' ? wallStartY : null, cutouts: cuts
+        });
+
+    res.bathOverlay = bathOverlay;
+    return { ...wd, W: effW, shortNote: notes.join(', '), res };
+  });
+}
+
 // === js/math/calculate.js ===
 // Pure project calculation engine (0 DOM dependencies)
+
 
 
 
 function rectsOverlap(a, b, tol = 1) {
   return Math.min(a.x + a.w, b.x + b.w) - Math.max(a.x, b.x) > tol
       && Math.min(a.y + a.h, b.y + b.h) - Math.max(a.y, b.y) > tol;
-}
-
-function clampWallCut(u0, u1, offLeft, effW) {
-  const cu0 = Math.max(0, u0 - offLeft);
-  const cu1 = Math.min(effW, u1 - offLeft);
-  return (cu1 - cu0 > 0.5) ? { x: cu0, w: cu1 - cu0 } : null;
 }
 
 function calculateProject(input) {
@@ -2197,7 +2745,7 @@ function calculateProject(input) {
     const cost = packs * packPrice;
     const warns = [];
     if (res.minCut !== null && res.minCut < 5) {
-      warns.push(`⚠️ Есть узкая подрезка шириной ${res.minCut.toFixed(1)} см — попробуйте «Авто (без узких краёв)» или ручной сдвиг.`);
+      warns.push(`Подрезка: край ${res.minCut.toFixed(1)} см — включите «Авто» или сдвиньте раскладку.`);
     }
     return {
       mode: 'single',
@@ -2232,7 +2780,9 @@ function calculateProject(input) {
     type: bathType, wall: input.bath.wall,
     bLen: input.bath.len, bWid: input.bath.wid, bHei: input.bath.hei,
     pos: input.bath.pos, offset: input.bath.offset,
-    orient: input.bath.orient, freeX: input.bath.freeX, freeY: input.bath.freeY,
+    orient: input.bath.orient, angle: input.bath.angle,
+    freeZone: input.bath.freeZone, freeGap: input.bath.freeGap,
+    freeX: input.bath.freeX, freeY: input.bath.freeY,
     L, W, H
   }) : null;
   const isAlcoveBath = !!(bathOn && bathGeo && bathGeo.type === 'alcove');
@@ -2258,72 +2808,12 @@ function calculateProject(input) {
 
   const wallStartY = computeAxisStart(H, th, grout / 10, align, shiftY, true);
 
-  const wallDefs = [
-    { key: 'w1', num: 1, name: 'Стена 1 (длина)', W: L, H },
-    { key: 'w2', num: 2, name: 'Стена 2 (ширина)', W: W, H },
-    { key: 'w3', num: 3, name: 'Стена 3 (длина)', W: L, H },
-    { key: 'w4', num: 4, name: 'Стена 4 (ширина)', W: W, H }
-  ];
-
-  const walls = wallDefs.map(wd => {
-    let effW = wd.W, offLeft = 0;
-    const notes = [];
-    const cuts = cutouts.filter(c => c.wall === wd.num).map(c => ({ ...c }));
-
-    if (boxOn && boxGeo) {
-      const { attach } = boxGeo;
-      if (wd.num === attach.lWall) {
-        if (!isPartial) { effW = L - boxA; if (attach.lSide === 'left') offLeft = boxA; notes.push(`укороч. −${boxA}`); }
-        else { cuts.push({ x: attach.lSide === 'left' ? 0 : (L - boxA), y: 0, w: boxA, h: boxH, label: 'Короб', isBox: true }); notes.push('вычет короба'); }
-      } else if (wd.num === attach.wWall) {
-        if (!isPartial) { effW = W - boxB; if (attach.wSide === 'left') offLeft = boxB; notes.push(`укороч. −${boxB}`); }
-        else { cuts.push({ x: attach.wSide === 'left' ? 0 : (W - boxB), y: 0, w: boxB, h: boxH, label: 'Короб', isBox: true }); notes.push('вычет короба'); }
-      }
-    }
-
-    let bathOverlay = null;
-    if (isAlcoveBath && bathGeo.wallContacts[wd.num]) {
-      const ct = bathGeo.wallContacts[wd.num];
-      const seg = clampWallCut(ct.u0, ct.u1, offLeft, effW);
-      if (seg) {
-        if (!bathTileBehind) {
-          cuts.push({ x: seg.x, y: 0, w: seg.w, h: bathGeo.effH, label: 'Ванна', isBath: true });
-          notes.push('вычет ванны');
-        } else {
-          bathOverlay = { x: seg.x, y: 0, w: seg.w, h: bathGeo.effH };
-        }
-      }
-    }
-
-    if (partActive) {
-      if (wd.num === partGeo.wall) {
-        const seg = clampWallCut(partGeo.u0, partGeo.u1, offLeft, effW);
-        if (seg) {
-          cuts.push({ x: seg.x, y: 0, w: seg.w, h: partGeo.effH, label: 'Стенка', isPartition: true });
-          notes.push('стенка');
-        }
-        if (partGeo.isCloset && !partGeo.bathSideConflict) {
-          const nSeg = clampWallCut(partGeo.niche.u0, partGeo.niche.u1, offLeft, effW);
-          if (nSeg) {
-            cuts.push({ x: nSeg.x, y: 0, w: nSeg.w, h: partGeo.effH, label: 'Ниша (шкаф)', isNiche: true });
-            notes.push('ниша под шкаф');
-          }
-        }
-      } else if (partGeo.isCloset && !partGeo.bathSideConflict && wd.num === partGeo.niche.adjWall) {
-        const aSeg = clampWallCut(partGeo.niche.adjU0, partGeo.niche.adjU1, offLeft, effW);
-        if (aSeg) {
-          cuts.push({ x: aSeg.x, y: 0, w: aSeg.w, h: partGeo.effH, label: 'Ниша (шкаф)', isNiche: true });
-          notes.push('ниша под шкаф');
-        }
-      }
-    }
-
-    const res = computeSurface({
-      W: effW, H: wd.H, tw, th, groutMm: grout, pattern, align, shiftX, shiftY,
-      overrideStartY: pattern !== 'diag' ? wallStartY : null, cutouts: cuts
-    });
-    res.bathOverlay = bathOverlay;
-    return { ...wd, W: effW, shortNote: notes.join(', '), res };
+  const walls = computeRoomWalls({
+    L, W, H, cutouts,
+    boxOn, boxGeo, isPartial, boxA, boxB, boxH,
+    isAlcoveBath, bathGeo, bathTileBehind,
+    partActive, partGeo,
+    tw, th, grout, pattern, align, shiftX, shiftY, wallStartY
   });
 
   const boxSurfaces = [];
@@ -2331,19 +2821,19 @@ function calculateProject(input) {
   if (boxOn) {
     boxFront = {
       key: 'boxFront', shortLabel: 'Фронт',
-      name: boxFrontAlign === 'center' ? 'Короб: фронт (под люк)' : 'Короб: фронт',
+      name: boxFrontAlign === 'center' ? 'Фронт короба (под люк)' : 'Фронт короба',
       W: boxA, H: boxH, isBoxFace: true,
       res: computeSurface({ W: boxA, H: boxH, tw, th, groutMm: grout, pattern, align: boxFrontAlign, overrideStartY: pattern !== 'diag' ? wallStartY : null })
     };
     boxSide = {
-      key: 'boxSide', shortLabel: 'Бок', name: 'Короб: бок',
+      key: 'boxSide', shortLabel: 'Бок', name: 'Бок короба',
       W: boxB, H: boxH, isBoxFace: true,
       res: computeSurface({ W: boxB, H: boxH, tw, th, groutMm: grout, pattern, align, overrideStartY: pattern !== 'diag' ? wallStartY : null })
     };
     boxSurfaces.push(boxFront, boxSide);
     if (isPartial) {
       boxTop = {
-        key: 'boxTop', shortLabel: 'Полка', name: 'Короб: полка (верх)',
+        key: 'boxTop', shortLabel: 'Полка', name: 'Полка короба',
         W: boxA, H: boxB, isBoxFace: true, isShelf: true,
         res: computeSurface({ W: boxA, H: boxB, tw, th, groutMm: grout, pattern, align: boxFrontAlign, alignY: align })
       };
@@ -2414,7 +2904,7 @@ function calculateProject(input) {
   if (boxOn && boxGeo) floorCutouts.push(boxGeo.floorCutout);
   if (isAlcoveBath && !bathTileUnder) floorCutouts.push({ ...bathGeo.floorRect, label: 'Ванна', isBath: true });
   if (partActive) {
-    floorCutouts.push({ ...partGeo.floorRect, label: 'Стенка', isPartition: true });
+    floorCutouts.push({ ...partGeo.floorRect, label: 'Пристенок', isPartition: true });
     if (partGeo.isCloset && !partGeo.bathSideConflict && partGeo.niche.floorRect) {
       if (!partGeo.closetFloor) {
         floorCutouts.push({ ...partGeo.niche.floorRect, label: 'Ниша (шкаф)', isNiche: true });
@@ -2465,53 +2955,53 @@ function calculateProject(input) {
   const wallParts = ['стены'];
   if (boxOn) wallParts.push('короб');
   if (bathScreenSurfaces.length) wallParts.push('экран');
-  if (partSurfaces.length) wallParts.push('стенка');
+  if (partSurfaces.length) wallParts.push('пристенок');
 
   const warns = [];
   if (boxOn && boxGeo && bathOn && bathGeo && rectsOverlap(boxGeo.floorCutout, bathGeo.floorRect)) {
-    warns.push('⚠️ Сантехкороб и ванна пересекаются на плане — измените угол короба, стену или положение ванны.');
+    warns.push('Коллизия: короб и ванна пересекаются — смените угол короба, стену или позицию ванны.');
   }
   if (partOn && !partActive && partGeo && partGeo.reason === 'noFreeBathEnd') {
-    warns.push('⚠️ Ванна занимает всю стену — свободного торца для разделительной стенки нет. Уменьшите длину ванны или выберите «Свободный простенок».');
+    warns.push('Привязка: нет свободного торца ванны — уменьшите ванну или выберите пристенок.');
   }
   if (partActive) {
     if (partGeo.attachFallback) {
-      warns.push('ℹ️ Автопривязка стенки к ванне неактивна (встроенная ванна выключена) — стенка работает как свободный простенок.');
+      warns.push('Привязка: ванна выключена, пристенок свободный — включите ванну или смените привязку.');
     }
     if (partGeo.clampedThick) {
-      warns.push(`⚠️ Толщина стенки урезана до ${partGeo.effT.toFixed(0)} см из-за нехватки места до смежной стены.`);
+      warns.push(`Привязка: толщина пристенка урезана до ${partGeo.effT.toFixed(0)} см — сдвиньте его от стены.`);
     }
     if (partGeo.bathSideConflict) {
-      warns.push('⚠️ Сторона «ниши под шкаф» совпадает со стороной ванны — переключите сторону ниши.');
+      warns.push('Ниша: сторона шкафа совпадает с ванной — переключите сторону ниши.');
     }
     if (boxOn && boxGeo && rectsOverlap(boxGeo.floorCutout, partGeo.floorRect)) {
-      warns.push('⚠️ Разделительная стенка и сантехкороб пересекаются на плане — измените положение стенки или угол короба.');
+      warns.push('Коллизия: пристенок и короб пересекаются — сдвиньте пристенок или угол короба.');
     }
     if (bathOn && bathGeo && rectsOverlap(bathGeo.floorRect, partGeo.floorRect)) {
-      warns.push('⚠️ Разделительная стенка и ванна пересекаются на плане — измените положение стенки или ванны.');
+      warns.push('Коллизия: пристенок и ванна пересекаются — сдвиньте пристенок или ванну.');
     }
     const wallCuts = cutouts.filter(c => c.wall === partGeo.wall);
     wallCuts.forEach(c => {
       const partRect2D = { x: partGeo.u0, y: 0, w: partGeo.effT, h: partGeo.effH };
       if (rectsOverlap(partRect2D, c)) {
-        warns.push(`⚠️ Разделительная стенка попадает на проём («${c.label || 'Проём'}») на стене С${partGeo.wall}.`);
+        warns.push(`Коллизия: пристенок попадает на проём «${c.label || 'Проём'}» (С${partGeo.wall}) — сдвиньте его.`);
       }
     });
     if (partGeo.niche.width > 0 && partGeo.niche.width < 10) {
-      warns.push(`⚠️ Остаток ниши за стенкой всего ${Math.round(partGeo.niche.width)} см — проверьте размеры.`);
+      warns.push(`Ниша: за пристенком ${Math.round(partGeo.niche.width)} см — проверьте размеры.`);
     }
   }
 
-  walls.forEach(w => { if (w.res.minCut !== null && w.res.minCut < 5) warns.push(`⚠️ ${w.name}: узкая подрезка ${w.res.minCut.toFixed(1)} см.`); });
+  walls.forEach(w => { if (w.res.minCut !== null && w.res.minCut < 5) warns.push(`Подрезка: ${w.name}, ${w.res.minCut.toFixed(1)} см — сдвиньте раскладку.`); });
   if (boxFront && boxFront.res.minCut !== null && boxFront.res.minCut < 5) {
-    warns.push(`⚠️ Короб (фронт): узкая подрезка ${boxFront.res.minCut.toFixed(1)} см${boxFrontAlign === 'center' ? ' (режим «под люк» держит целую плитку в центре)' : ''}.`);
+    warns.push(`Подрезка: короб (фронт), ${boxFront.res.minCut.toFixed(1)} см — ${boxFrontAlign === 'center' ? 'снимите центровку «под люк»' : 'смените выравнивание'}.`);
   }
-  if (boxSide && boxSide.res.minCut !== null && boxSide.res.minCut < 5) warns.push(`⚠️ Короб (бок): узкая подрезка ${boxSide.res.minCut.toFixed(1)} см.`);
-  if (boxTop && boxTop.res.minCut !== null && boxTop.res.minCut < 5) warns.push(`⚠️ Короб (полка): узкая подрезка ${boxTop.res.minCut.toFixed(1)} см.`);
-  bathScreenSurfaces.forEach(bs => { if (bs.res.minCut !== null && bs.res.minCut < 5) warns.push(`⚠️ ${bs.name}: узкая подрезка ${bs.res.minCut.toFixed(1)} см.`); });
-  partSurfaces.forEach(ps => { if (!ps.isFront && !ps.isTop && ps.res.minCut !== null && ps.res.minCut < 5) warns.push(`⚠️ ${ps.name}: узкая подрезка ${ps.res.minCut.toFixed(1)} см.`); });
+  if (boxSide && boxSide.res.minCut !== null && boxSide.res.minCut < 5) warns.push(`Подрезка: короб (бок), ${boxSide.res.minCut.toFixed(1)} см — смените выравнивание.`);
+  if (boxTop && boxTop.res.minCut !== null && boxTop.res.minCut < 5) warns.push(`Подрезка: короб (полка), ${boxTop.res.minCut.toFixed(1)} см — смените выравнивание.`);
+  bathScreenSurfaces.forEach(bs => { if (bs.res.minCut !== null && bs.res.minCut < 5) warns.push(`Подрезка: ${bs.name}, ${bs.res.minCut.toFixed(1)} см — смените выравнивание экрана.`); });
+  partSurfaces.forEach(ps => { if (!ps.isFront && !ps.isTop && ps.res.minCut !== null && ps.res.minCut < 5) warns.push(`Подрезка: ${ps.name}, ${ps.res.minCut.toFixed(1)} см — смените выравнивание.`); });
   if (floorRes && floorRes.minCut !== null && floorRes.minCut < 5) {
-    warns.push(`⚠️ Пол: узкая подрезка ${floorRes.minCut.toFixed(1)} см${isAlcoveBath ? ' (видимая зона перед ванной; попробуйте сдвиг пола X/Y)' : (boxOn ? ' (попробуйте сдвиг пола X/Y)' : '')}.`);
+    warns.push(`Подрезка: пол${isAlcoveBath ? ' перед ванной' : ''}, ${floorRes.minCut.toFixed(1)} см — сдвиньте пол по X/Y.`);
   }
 
   return {
@@ -2570,7 +3060,7 @@ function createPartitionPanel(recalc, { setRoomView, updateUnfoldTabLabel }) {
     heiEl.disabled = !isPartial;
     if (!isPartial) {
       heiEl.value = roomH;
-    } else if (parseFloat(heiEl.value) >= roomH) {
+    } else if (num('partHeight', 210) >= roomH) {
       heiEl.value = Math.min(210, Math.max(80, roomH - 30));
     }
 
@@ -2615,28 +3105,35 @@ function updatePartitionHint(calc) {
   const hint = $('partHintText');
   if (!hint || calc.mode !== 'room' || !calc.partOn) return;
   if (!calc.partActive) {
-    hint.textContent = 'Свободного торца у ванны нет — уменьшите длину ванны или выберите «Свободный простенок».';
+    hint.textContent = 'Свободного торца у ванны нет — уменьшите длину ванны или выберите «Свободный пристенок»';
     return;
   }
   const pg = calc.partGeo;
   const sideRu = pg.niche.side === 'left' ? 'слева' : 'справа';
-  const bits = [`Стена С${pg.wall}: простенок ${Math.round(pg.effD)}×${Math.round(pg.effH)} см (толщ. ${pg.effT} см)`];
+  const bits = [`Стена С${pg.wall}: пристенок ${Math.round(pg.effD)}×${Math.round(pg.effH)} см (толщ. ${pg.effT} см)`];
   if (pg.niche.width > 0.5) {
     bits.push(`ниша ${sideRu} у С${pg.niche.adjWall}: ${Math.round(pg.niche.width)}×${Math.round(pg.niche.depth)} см`);
   }
   if (calc.bathCoveredEndCount > 0) {
-    bits.push('торец ванны закрыт стенкой (без доп. экрана)');
+    bits.push('торец ванны закрыт пристенком (без доп. экрана)');
   }
   if (pg.isCloset) {
     bits.push(pg.closetFloor ? 'шкаф: без плитки на стенах ниши (пол в плитке)' : 'шкаф: без плитки на стенах и полу ниши');
   }
-  hint.textContent = bits.join(' • ') + '.';
+  hint.textContent = bits.join(' • ');
 }
 
 // === js/ui/summary.js ===
 // Summary KPI cards, warnings and breakdown table rendering
 
 
+
+function renderWarn(w) {
+  const cls = w.startsWith('Коллизия:') ? 'warn warn-collision'
+    : w.startsWith('Привязка:') ? 'warn warn-info'
+    : 'warn';
+  return `<div class="${cls}">${w}</div>`;
+}
 
 function updateShiftLabels(input) {
   $('shiftXVal').textContent = (input.shiftX > 0 ? '+' : '') + input.shiftX + ' см';
@@ -2654,7 +3151,7 @@ function renderSummary(calc) {
       <div class="stat"><div class="k">Упаковок</div><div class="v">${packs} уп.</div><div class="sub">по ${perPack} шт. (${packs * perPack} шт.)</div></div>
       <div class="stat highlight"><div class="k">Ориентировочно</div><div class="v">${cost > 0 ? fmtNum(cost) + ' ₽' : '—'}</div><div class="sub">${packPrice > 0 ? fmtNum(packPrice) + ' ₽ / упак.' : 'укажите цену'}</div></div>
     `;
-    $('warningsBox').innerHTML = warns.map(w => `<div class="warn">${w}</div>`).join('');
+    $('warningsBox').innerHTML = warns.map(renderWarn).join('');
     return;
   }
 
@@ -2680,32 +3177,32 @@ function renderSummary(calc) {
     <div class="stat highlight"><div class="k">Итого смета</div><div class="v">${totalCost > 0 ? fmtNum(totalCost) + ' ₽' : '—'}</div><div class="sub">${wallParts.join('+')} ${fmtNum(wallCost)} ₽${floorRes ? ` + пол ${fmtNum(floorCost)} ₽` : ''}</div></div>
   `;
 
-  $('warningsBox').innerHTML = warns.map(w => `<div class="warn">${w}</div>`).join('');
+  $('warningsBox').innerHTML = warns.map(renderWarn).join('');
 
   let rows = walls.map(w => `
     <tr>
       <td>${w.name} (${w.W}×${w.H}${w.shortNote ? ', ' + w.shortNote : ''})</td>
-      <td>${w.res.netArea.toFixed(2)} м²</td><td>${w.res.fullCount}</td><td>${w.res.cutCount}</td><td>${w.res.totalBase} шт.</td>
+      <td>${w.res.netArea.toFixed(2)}</td><td>${w.res.fullCount}</td><td>${w.res.cutCount}</td><td>${w.res.totalBase}</td>
     </tr>`).join('');
   if (boxSurfaces.length) {
     rows += boxSurfaces.map(bs => `
       <tr class="box-row">
         <td>${bs.name} (${bs.W}×${bs.H})</td>
-        <td>${bs.res.netArea.toFixed(2)} м²</td><td>${bs.res.fullCount}</td><td>${bs.res.cutCount}</td><td>${bs.res.totalBase} шт.</td>
+        <td>${bs.res.netArea.toFixed(2)}</td><td>${bs.res.fullCount}</td><td>${bs.res.cutCount}</td><td>${bs.res.totalBase}</td>
       </tr>`).join('');
   }
   if (bathScreenSurfaces.length) {
     rows += bathScreenSurfaces.map(bs => `
       <tr class="bath-row">
         <td>${bs.name} (${Math.round(bs.W)}×${Math.round(bs.H)})</td>
-        <td>${bs.res.netArea.toFixed(2)} м²</td><td>${bs.res.fullCount}</td><td>${bs.res.cutCount}</td><td>${bs.res.totalBase} шт.</td>
+        <td>${bs.res.netArea.toFixed(2)}</td><td>${bs.res.fullCount}</td><td>${bs.res.cutCount}</td><td>${bs.res.totalBase}</td>
       </tr>`).join('');
   }
   if (partSurfaces.length) {
     rows += partSurfaces.map(ps => `
       <tr class="part-row">
         <td>${ps.name} (${Math.round(ps.W)}×${Math.round(ps.H)})</td>
-        <td>${ps.res.netArea.toFixed(2)} м²</td><td>${ps.res.fullCount}</td><td>${ps.res.cutCount}</td><td>${ps.res.totalBase} шт.</td>
+        <td>${ps.res.netArea.toFixed(2)}</td><td>${ps.res.fullCount}</td><td>${ps.res.cutCount}</td><td>${ps.res.totalBase}</td>
       </tr>`).join('');
   }
   if (floorRes) {
@@ -2714,7 +3211,7 @@ function renderSummary(calc) {
     if (isAlcoveBath && !bathTileUnder) fn.push(`−ванна ${bathGeo.effL}×${bathGeo.effW}`);
     else if (bathOn) fn.push('плитка под ванной');
     if (partActive) {
-      fn.push(`−стенка ${partGeo.effT}×${Math.round(partGeo.effD)}`);
+      fn.push(`−пристенок ${partGeo.effT}×${Math.round(partGeo.effD)}`);
       if (partGeo.isCloset && !partGeo.bathSideConflict) {
         fn.push(partGeo.closetFloor ? 'пол в нише в плитке' : `−ниша ${Math.round(partGeo.niche.width)}×${Math.round(partGeo.niche.depth)}`);
       }
@@ -2722,22 +3219,23 @@ function renderSummary(calc) {
     rows += `
       <tr>
         <td>Пол (${L}×${W}${fn.length ? ', ' + fn.join(', ') : ''})</td>
-        <td>${floorRes.netArea.toFixed(2)} м²</td><td>${floorRes.fullCount}</td><td>${floorRes.cutCount}</td><td>${floorRes.totalBase} шт.</td>
+        <td>${floorRes.netArea.toFixed(2)}</td><td>${floorRes.fullCount}</td><td>${floorRes.cutCount}</td><td>${floorRes.totalBase}</td>
       </tr>`;
   }
   rows += `
     <tr>
       <td>Итого (без запаса)</td>
-      <td>${totalArea.toFixed(2)} м²</td>
+      <td>${totalArea.toFixed(2)}</td>
       <td>${wallFull + (floorRes ? floorRes.fullCount : 0)}</td>
       <td>${wallCut + (floorRes ? floorRes.cutCount : 0)}</td>
-      <td>${wallBase + (floorRes ? floorRes.totalBase : 0)} шт.</td>
+      <td>${wallBase + (floorRes ? floorRes.totalBase : 0)}</td>
     </tr>`;
-  $('breakdownTable').innerHTML = `<thead><tr><th>Поверхность</th><th>Площадь</th><th>Целых</th><th>Подрезок</th><th>Всего</th></tr></thead><tbody>${rows}</tbody>`;
+  $('breakdownTable').innerHTML = `<thead><tr><th>Поверхность</th><th>Площадь, м²</th><th>Целых, шт.</th><th>Подрезок, шт.</th><th>Всего, шт.</th></tr></thead><tbody>${rows}</tbody>`;
 }
 
 // === js/ui/panels.js ===
 // Mode, room tabs, plumbing box, bathtub panel, cutouts CRUD and input bindings (verbatim from v6)
+
 
 
 function setupPanels(recalc) {
@@ -2767,7 +3265,7 @@ function setupPanels(recalc) {
     $('boxH').disabled = !isPartial;
     if (!isPartial) {
       $('boxH').value = Math.max(50, num('rHei', 250));
-    } else if (parseFloat($('boxH').value) >= Math.max(50, num('rHei', 250))) {
+    } else if (num('boxH', 120) >= Math.max(50, num('rHei', 250))) {
       $('boxH').value = Math.min(120, Math.max(40, Math.round(num('rHei', 250) * 0.5)));
     }
 
@@ -2785,8 +3283,8 @@ function setupPanels(recalc) {
     }
 
     $('boxHintText').textContent = isPartial
-      ? 'Стены выше полки идут на всю ширину; добавляется полка A×B (швы стыкуются с фронтом и боком). Пол — Г-образный.'
-      : 'Прилегающие стены укорачиваются на A и B; горизонтальные швы короба синхронизированы со стенами. Пол — Г-образный.';
+      ? 'Стены выше полки идут на всю ширину, добавляется полка A×B; пол — Г-образный'
+      : 'Прилегающие стены укорачиваются на A и B, швы короба совпадают со стенами; пол — Г-образный';
   }
 
   // Mode switching
@@ -2868,7 +3366,7 @@ function setupPanels(recalc) {
     const parts = [];
     if (inRoom && $('enableBox').checked) parts.push('короб');
     if (inRoom && $('enableBath').checked && $('bathType').value === 'alcove' && $('bathTileScreen').checked) parts.push('экран');
-    if (inRoom && $('enablePart').checked) parts.push('стенка');
+    if (inRoom && $('enablePart').checked) parts.push('пристенок');
     $('tabUnfold').textContent = parts.length ? `Развёртка (стены + ${parts.join(' + ')})` : 'Развёртка (4 стены)';
   }
 
@@ -2904,7 +3402,7 @@ function setupPanels(recalc) {
     recalc();
   });
 
-  ['enableBath', 'bathType', 'bathPos', 'bathTileScreen', 'bathTileUnder', 'bathTileBehind', 'bathOrient', 'bathScreenAlign'].forEach(id => {
+  ['enableBath', 'bathType', 'bathPos', 'bathTileScreen', 'bathTileUnder', 'bathTileBehind', 'bathScreenAlign'].forEach(id => {
     $(id).addEventListener('change', () => {
       syncBathUI();
       syncPartitionUI();
@@ -2912,26 +3410,66 @@ function setupPanels(recalc) {
     });
   });
 
-  ['bathLen', 'bathWid', 'bathHei', 'bathOffset', 'bathFreeX', 'bathFreeY'].forEach(id => {
+  ['bathLen', 'bathWid', 'bathHei', 'bathOffset', 'bathFreeGap'].forEach(id => {
     const onBathNum = () => { if (id === 'bathWid') syncPartitionUI(); recalc(); };
     $(id).addEventListener('input', onBathNum);
     $(id).addEventListener('change', onBathNum);
   });
 
-  ({ syncPartitionUI } = createPartitionPanel(recalc, { setRoomView, updateUnfoldTabLabel }));
+  function syncBathZoneUI() {
+    document.querySelectorAll('.bath-zone-btn').forEach(b => {
+      b.classList.toggle('active', b.dataset.zone === state.bathFreeZone);
+    });
+  }
 
-  $('btnBathCenter').addEventListener('click', () => {
-    const L = Math.max(50, num('rLen', 220));
-    const W = Math.max(50, num('rWid', 170));
-    const bLen = Math.max(80, num('bathLen', 170));
-    const bWid = Math.max(50, num('bathWid', 70));
-    const alongL = $('bathOrient').value === 'alongL';
-    const fw = Math.min(alongL ? bLen : bWid, L - 10);
-    const fh = Math.min(alongL ? bWid : bLen, W - 10);
-    $('bathFreeX').value = Math.max(0, Math.round((L - fw) / 2));
-    $('bathFreeY').value = Math.max(0, Math.round((W - fh) / 2));
+  function syncBathAngleUI(deg) {
+    const clamped = Math.max(0, Math.min(180, Math.round(deg)));
+    const norm = clamped === 180 ? 0 : clamped;
+    if (document.activeElement !== $('bathAngle')) $('bathAngle').value = clamped;
+    $('bathAngleRange').value = clamped;
+    document.querySelectorAll('.bath-angle-btn').forEach(b => {
+      b.classList.toggle('active', parseInt(b.dataset.angle, 10) === norm);
+    });
+  }
+
+  $('bathFreeZonePicker').addEventListener('click', e => {
+    const btn = e.target.closest('.bath-zone-btn');
+    if (!btn) return;
+    state.bathFreeZone = btn.dataset.zone || 'c';
+    syncBathZoneUI();
     recalc();
   });
+
+  $('bathAnglePresets').addEventListener('click', e => {
+    const btn = e.target.closest('.bath-angle-btn');
+    if (!btn) return;
+    const deg = parseInt(btn.dataset.angle, 10) || 0;
+    $('bathAngle').value = deg;
+    syncBathAngleUI(deg);
+    recalc();
+  });
+
+  const onAngleInput = () => { syncBathAngleUI(num('bathAngle', 0)); recalc(); };
+  $('bathAngle').addEventListener('input', onAngleInput);
+  $('bathAngle').addEventListener('change', onAngleInput);
+  $('bathAngleRange').addEventListener('input', () => {
+    const deg = num('bathAngleRange', 0);
+    $('bathAngle').value = deg;
+    syncBathAngleUI(deg);
+    recalc();
+  });
+
+  ['bathFreeX', 'bathFreeY'].forEach(id => {
+    const onManualXY = () => {
+      state.bathFreeZone = 'custom';
+      syncBathZoneUI();
+      recalc();
+    };
+    $(id).addEventListener('input', onManualXY);
+    $(id).addEventListener('change', onManualXY);
+  });
+
+  ({ syncPartitionUI } = createPartitionPanel(recalc, { setRoomView, updateUnfoldTabLabel }));
 
   // Cutouts CRUD
   window.addCutout = function(type) {
@@ -2954,7 +3492,7 @@ function setupPanels(recalc) {
   window.updateCutout = function(id, field, val) {
     const c = state.cutouts.find(x => x.id === id);
     if (!c) return;
-    c[field] = Math.max(0, parseFloat(val) || 0);
+    c[field] = field === 'wall' ? (parseInt(val, 10) || 1) : parseNum(val, 0, 0, 1000);
     recalc();
   };
 
@@ -2968,21 +3506,21 @@ function setupPanels(recalc) {
       <div class="cutout-item">
         <div class="cutout-head">
           <strong>${c.label}</strong>
-          <div style="display:flex;gap:6px;align-items:center;">
-            <select style="width:auto;padding:3px 6px;font-size:12px;" onchange="updateCutout(${c.id},'wall',this.value)">
+          <div class="cutout-head-controls">
+            <select class="cutout-wall-select" onchange="updateCutout(${c.id},'wall',this.value)">
               <option value="1" ${c.wall===1?'selected':''}>Стена 1</option>
               <option value="2" ${c.wall===2?'selected':''}>Стена 2</option>
               <option value="3" ${c.wall===3?'selected':''}>Стена 3</option>
               <option value="4" ${c.wall===4?'selected':''}>Стена 4</option>
             </select>
-            <button class="btn-del" type="button" onclick="removeCutout(${c.id})">✕</button>
+            <button class="btn-del" type="button" aria-label="Удалить вырез" title="Удалить вырез" onclick="removeCutout(${c.id})">✕</button>
           </div>
         </div>
         <div class="cutout-grid">
-          <div><label>Ширина (см)</label><input type="number" min="10" max="1000" value="${c.w}" oninput="updateCutout(${c.id},'w',this.value)"></div>
-          <div><label>Высота (см)</label><input type="number" min="10" max="500" value="${c.h}" oninput="updateCutout(${c.id},'h',this.value)"></div>
-          <div><label>Отступ слева</label><input type="number" min="0" max="1000" value="${c.x}" oninput="updateCutout(${c.id},'x',this.value)"></div>
-          <div><label>Отступ от пола</label><input type="number" min="0" max="500" value="${c.y}" oninput="updateCutout(${c.id},'y',this.value)"></div>
+          <div><label>Ширина (см)</label><input type="text" inputmode="decimal" spellcheck="false" autocapitalize="none" autocorrect="off" min="10" max="1000" value="${c.w}" oninput="updateCutout(${c.id},'w',this.value)"></div>
+          <div><label>Высота (см)</label><input type="text" inputmode="decimal" spellcheck="false" autocapitalize="none" autocorrect="off" min="10" max="500" value="${c.h}" oninput="updateCutout(${c.id},'h',this.value)"></div>
+          <div><label>Отступ слева</label><input type="text" inputmode="decimal" spellcheck="false" autocapitalize="none" autocorrect="off" min="0" max="1000" value="${c.x}" oninput="updateCutout(${c.id},'x',this.value)"></div>
+          <div><label>Отступ от пола</label><input type="text" inputmode="decimal" spellcheck="false" autocapitalize="none" autocorrect="off" min="0" max="500" value="${c.y}" oninput="updateCutout(${c.id},'y',this.value)"></div>
         </div>
       </div>
     `).join('');
@@ -2992,7 +3530,8 @@ function setupPanels(recalc) {
   const bathInputIds = new Set([
     'enableBath', 'bathType', 'bathLen', 'bathWid', 'bathHei',
     'bathPos', 'bathOffset', 'bathTileUnder', 'bathTileScreen',
-    'bathScreenAlign', 'bathTileBehind', 'bathOrient', 'bathFreeX', 'bathFreeY'
+    'bathScreenAlign', 'bathTileBehind', 'bathFreeGap', 'bathAngle', 'bathAngleRange',
+    'bathFreeX', 'bathFreeY'
   ]);
   document.querySelectorAll('input, select').forEach(el => {
     if (['enableBox', 'boxType', 'enableFloor'].includes(el.id) || bathInputIds.has(el.id) || PARTITION_INPUT_IDS.has(el.id)) return;
@@ -3043,7 +3582,7 @@ function renderTilesMarkup(res, offsetX, offsetY, isFloor, clipId, skipBoxOverla
       const vertical = c.h > c.w * 1.5;
       const fs = Math.max(6.5, Math.min(9.5, Math.min(c.w, c.h) * 0.62));
       const rot = vertical ? ` transform="rotate(-90 ${midX.toFixed(1)} ${midY.toFixed(1)})"` : '';
-      out += `<text x="${midX.toFixed(1)}" y="${midY.toFixed(1)}" text-anchor="middle" dominant-baseline="middle" font-size="${fs.toFixed(1)}" font-weight="700" fill="#5b21b6"${rot}>Стенка</text>`;
+      out += `<text x="${midX.toFixed(1)}" y="${midY.toFixed(1)}" text-anchor="middle" dominant-baseline="middle" font-size="${fs.toFixed(1)}" font-weight="700" fill="#5b21b6"${rot}>Пристенок</text>`;
     } else if (c.isNiche) {
       out += `<rect x="${cx.toFixed(2)}" y="${cy.toFixed(2)}" width="${c.w.toFixed(2)}" height="${c.h.toFixed(2)}" fill="url(#nicheHatch)" stroke="#78716c" stroke-width="1.5" stroke-dasharray="5 3"/>`;
       const fs = Math.max(7.5, Math.min(11, Math.min(c.w, c.h) * 0.21));
@@ -3112,13 +3651,18 @@ function renderBathFloorSVG(bf, pad, roomH) {
   const op = bf.tileUnder ? 0.80 : 0.98;
   let out = '';
 
+  const cx = sx + sw / 2, cy = sy + sh / 2;
   if (bf.type === 'freestanding') {
-    const rad = Math.min(sw, sh) * 0.48;
-    const inset = Math.min(8, Math.min(sw, sh) * 0.13);
+    const ang = Number.isFinite(bf.angle) ? bf.angle : (bf.orient === 'alongW' ? 90 : 0);
+    const bw = bf.effL, bh = bf.effW;
+    const rad = Math.min(bw, bh) * 0.48;
+    const inset = Math.min(8, Math.min(bw, bh) * 0.13);
     const irad = Math.max(4, rad - inset * 0.85);
-    out += `<rect x="${sx.toFixed(2)}" y="${sy.toFixed(2)}" width="${sw.toFixed(2)}" height="${sh.toFixed(2)}" rx="${rad.toFixed(1)}" ry="${rad.toFixed(1)}" fill="#f8fafc" fill-opacity="${op}" stroke="#0284c7" stroke-width="2"/>`;
-    out += `<rect x="${(sx + inset).toFixed(2)}" y="${(sy + inset).toFixed(2)}" width="${(sw - inset * 2).toFixed(2)}" height="${(sh - inset * 2).toFixed(2)}" rx="${irad.toFixed(1)}" ry="${irad.toFixed(1)}" fill="#e0f2fe" fill-opacity="${op}" stroke="#38bdf8" stroke-width="1.2"/>`;
-    out += `<circle cx="${(sx + sw / 2).toFixed(1)}" cy="${(sy + sh / 2).toFixed(1)}" r="3.2" fill="#fff" stroke="#0284c7" stroke-width="1.2"/>`;
+    out += `<g transform="translate(${cx.toFixed(2)} ${cy.toFixed(2)}) rotate(${(-ang).toFixed(1)})">`;
+    out += `<rect x="${(-bw / 2).toFixed(2)}" y="${(-bh / 2).toFixed(2)}" width="${bw.toFixed(2)}" height="${bh.toFixed(2)}" rx="${rad.toFixed(1)}" ry="${rad.toFixed(1)}" fill="#f8fafc" fill-opacity="${op}" stroke="#0284c7" stroke-width="2"/>`;
+    out += `<rect x="${(-bw / 2 + inset).toFixed(2)}" y="${(-bh / 2 + inset).toFixed(2)}" width="${(bw - inset * 2).toFixed(2)}" height="${(bh - inset * 2).toFixed(2)}" rx="${irad.toFixed(1)}" ry="${irad.toFixed(1)}" fill="#e0f2fe" fill-opacity="${op}" stroke="#38bdf8" stroke-width="1.2"/>`;
+    out += `<circle cx="0" cy="0" r="3.2" fill="#fff" stroke="#0284c7" stroke-width="1.2"/>`;
+    out += `</g>`;
   } else {
     const rim = Math.min(7.5, Math.min(sw, sh) * 0.12);
     const horiz = sw >= sh;
@@ -3131,10 +3675,10 @@ function renderBathFloorSVG(bf, pad, roomH) {
     out += `<circle cx="${dx.toFixed(1)}" cy="${dy.toFixed(1)}" r="3.2" fill="#fff" stroke="#0284c7" stroke-width="1.2"/>`;
   }
 
-  const bfs = Math.max(8, Math.min(11.5, Math.min(sw, sh) * 0.17));
-  const cx = sx + sw / 2, cy = sy + sh / 2;
+  const bfs = Math.max(8, Math.min(11.5, Math.min(bf.effL, bf.effW) * 0.17));
+  const angTag = (bf.type === 'freestanding' && bf.angle && Math.abs(bf.angle % 90) > 0.5) ? ` · ${Math.round(bf.angle)}°` : '';
   out += `<text x="${cx.toFixed(1)}" y="${(cy - bfs * 0.45).toFixed(1)}" text-anchor="middle" dominant-baseline="middle" font-size="${bfs.toFixed(1)}" font-weight="700" fill="#0369a1">Ванна</text>`;
-  out += `<text x="${cx.toFixed(1)}" y="${(cy + bfs * 0.72).toFixed(1)}" text-anchor="middle" dominant-baseline="middle" font-size="${(bfs * 0.86).toFixed(1)}" font-weight="600" fill="#0284c7">${Math.round(bf.effL)}×${Math.round(bf.effW)}${bf.tileUnder && bf.type === 'alcove' ? ' (плитка под)' : ''}</text>`;
+  out += `<text x="${cx.toFixed(1)}" y="${(cy + bfs * 0.72).toFixed(1)}" text-anchor="middle" dominant-baseline="middle" font-size="${(bfs * 0.86).toFixed(1)}" font-weight="600" fill="#0284c7">${Math.round(bf.effL)}×${Math.round(bf.effW)}${angTag}${bf.tileUnder && bf.type === 'alcove' ? ' (плитка под)' : ''}</text>`;
   return out;
 }
 
@@ -3181,6 +3725,10 @@ function drawSingleSVG(res, isFloor, title, opts = {}) {
   }
   svg.innerHTML = html;
 }
+
+// === js/render/svg2d-room.js ===
+// 2D SVG multi-panel room renderers: bath screens, dividing partition & room unfold
+
 
 function drawBathScreenSVG(surfaces, effH) {
   const gap = 18, padX = 34, padTop = 36, padBot = 24;
@@ -3316,7 +3864,7 @@ function drawUnfoldSVG(walls, H, boxInfo, bathInfo = null, partInfo = null) {
 
   if (boxStartX !== null && boxEndX !== null) body += `<text x="${((boxStartX + boxEndX) / 2).toFixed(1)}" y="${padTop - 16}" text-anchor="middle" font-size="${fs.toFixed(1)}" font-weight="700" fill="#4338ca">Короб / инсталляция</text>`;
   if (bathStartX !== null && bathEndX !== null) body += `<text x="${((bathStartX + bathEndX) / 2).toFixed(1)}" y="${padTop - 16}" text-anchor="middle" font-size="${fs.toFixed(1)}" font-weight="700" fill="#0369a1">Экран ванны</text>`;
-  if (partStartX !== null && partEndX !== null) body += `<text x="${((partStartX + partEndX) / 2).toFixed(1)}" y="${(padTop - fs * 2.6 - 6).toFixed(1)}" text-anchor="middle" font-size="${fs.toFixed(1)}" font-weight="700" fill="#6d28d9">Стенка</text>`;
+  if (partStartX !== null && partEndX !== null) body += `<text x="${((partStartX + partEndX) / 2).toFixed(1)}" y="${(padTop - fs * 2.6 - 6).toFixed(1)}" text-anchor="middle" font-size="${fs.toFixed(1)}" font-weight="700" fill="#6d28d9">Пристенок</text>`;
 
   body += `<text x="${padX - 10}" y="${padTop + H / 2}" text-anchor="middle" font-size="${fs}" font-weight="600" fill="#334155" transform="rotate(-90 ${padX - 10} ${padTop + H / 2})">${H} см</text>`;
   svg.innerHTML = `<defs>${defs}</defs>${body}`;
@@ -3542,7 +4090,7 @@ function buildScene3D({ L, W, H, walls, floorRes, floorOn, boxOn, isPartial, box
   if (bath3d && bath3d.bounds) {
     bathBounds = bath3d.bounds;
     bathSpec = {
-      type: bath3d.type, wall: bath3d.wall || 3, orient: bath3d.orient || 'alongL',
+      type: bath3d.type, wall: bath3d.wall || 3, orient: bath3d.orient || 'alongL', angle: bath3d.angle || 0,
       effL: bath3d.effL, effW: bath3d.effW, effH: bath3d.effH,
       bounds: bath3d.bounds, tileScreen: !!bath3d.tileScreen
     };
@@ -3822,14 +4370,15 @@ function createSurface3DRenderer({ ctx, proj, tracePts2D, localTo3D }) {
 
 function createBath3DRenderer({ ctx, proj, tracePts2D, localTo3D, isFaceVisible, cx3, cy3, cz3, fx, fy, fz }) {
   // Bathtub 3D helpers: acrylic screen panel, recessed alcove basin, sculpted freestanding oval
-  const makeOvalRing = (cx, y, cz, rx, rz, nPts, exp) => {
+  const makeOvalRing = (cx, y, cz, rx, rz, nPts, exp, angleRad = 0) => {
     const pts = [];
+    const c = Math.cos(angleRad), s = Math.sin(angleRad);
     for (let i = 0; i < nPts; i++) {
       const a = (i / nPts) * Math.PI * 2;
       const ca = Math.cos(a), sa = Math.sin(a);
-      const sx = Math.sign(ca) * Math.pow(Math.abs(ca), 2 / exp);
-      const sz = Math.sign(sa) * Math.pow(Math.abs(sa), 2 / exp);
-      pts.push([cx + rx * sx, y, cz + rz * sz]);
+      const lx = rx * Math.sign(ca) * Math.pow(Math.abs(ca), 2 / exp);
+      const lz = rz * Math.sign(sa) * Math.pow(Math.abs(sa), 2 / exp);
+      pts.push([cx + lx * c + lz * s, y, cz - lx * s + lz * c]);
     }
     return pts;
   };
@@ -3988,21 +4537,24 @@ function createBath3DRenderer({ ctx, proj, tracePts2D, localTo3D, isFaceVisible,
   const drawFreestandingBath = (spec) => {
     const b = spec.bounds;
     const cx = (b.x0 + b.x1) * 0.5, cz = (b.z0 + b.z1) * 0.5;
-    const rx = (b.x1 - b.x0) * 0.5, rz = (b.z1 - b.z0) * 0.5;
+    const angDeg = Number.isFinite(spec.angle) ? spec.angle : (spec.orient === 'alongW' ? 90 : 0);
+    const angRad = (angDeg * Math.PI) / 180;
+    const rx = (spec.effL || (b.x1 - b.x0)) * 0.5;
+    const rz = (spec.effW || (b.z1 - b.z0)) * 0.5;
     const yTop = b.y1;
     const yBot = Math.max(8, yTop * 0.24);
     const N = 32;
 
     // Soft floor shadow under freestanding tub
-    const shRing = makeOvalRing(cx, 0.2, cz, rx * 0.94, rz * 0.94, N, 2.35).map(p => proj(p[0], p[1], p[2]));
+    const shRing = makeOvalRing(cx, 0.2, cz, rx * 0.94, rz * 0.94, N, 2.35, angRad).map(p => proj(p[0], p[1], p[2]));
     ctx.save();
     tracePts2D(shRing);
     ctx.fillStyle = 'rgba(15, 23, 42, 0.15)';
     ctx.fill();
     ctx.restore();
 
-    const botOuter = makeOvalRing(cx, 0, cz, rx * 0.84, rz * 0.84, N, 2.35);
-    const topOuter = makeOvalRing(cx, yTop, cz, rx, rz, N, 2.35);
+    const botOuter = makeOvalRing(cx, 0, cz, rx * 0.84, rz * 0.84, N, 2.35, angRad);
+    const topOuter = makeOvalRing(cx, yTop, cz, rx, rz, N, 2.35, angRad);
 
     // Outer sculptural shell: collect front-facing quads and sort back-to-front
     const quads = [];
@@ -4066,8 +4618,8 @@ function createBath3DRenderer({ ctx, proj, tracePts2D, localTo3D, isFaceVisible,
       ctx.stroke();
       ctx.restore();
 
-      const rimInner = makeOvalRing(cx, yTop, cz, rx * 0.85, rz * 0.82, N, 2.35);
-      const botInner = makeOvalRing(cx, yBot, cz, rx * 0.65, rz * 0.60, N, 2.3);
+      const rimInner = makeOvalRing(cx, yTop, cz, rx * 0.85, rz * 0.82, N, 2.35, angRad);
+      const botInner = makeOvalRing(cx, yBot, cz, rx * 0.65, rz * 0.60, N, 2.3, angRad);
       const drainPos = [cx, yBot, cz];
       drawRecessedBowl(rimInner, botInner, drainPos, null);
     }
@@ -4498,7 +5050,7 @@ function render3D() {
     const bp = proj(px, b.y1 + 12, pz);
     ctx.save();
     ctx.font = '700 10.5px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
-    const txt = 'Стенка';
+    const txt = 'Пристенок';
     const w = ctx.measureText(txt).width + 12;
     const h = 19;
     ctx.fillStyle = 'rgba(245, 243, 255, 0.94)';
@@ -4693,6 +5245,7 @@ function setup3DControls(recalc) {
 
 
 
+
 function renderActiveView(calc) {
   if (calc.mode === 'single') {
     $('viewInfo').textContent = `Поверхность ${calc.W} × ${calc.H} см • плитка ${calc.tw} × ${calc.th} см`;
@@ -4737,15 +5290,15 @@ function renderActiveView(calc) {
     const projLbl = state.cam3d.proj === 'iso' ? 'изометрия' : 'перспектива';
     const bits = [`3D-вид (${projLbl})`, `${L}×${W}×${H} см`];
     if (boxOn) bits.push(isPartial ? `инсталляция ${boxA}×${boxB}×${boxH}` : `короб ${boxA}×${boxB}`);
-    if (bathOn && bathGeo) bits.push(bathGeo.type === 'freestanding' ? `ванна отд. ${bathGeo.effL}×${bathGeo.effW}` : `ванна С${bathGeo.wall} ${bathGeo.effL}×${bathGeo.effW}`);
-    if (partActive) bits.push(`стенка С${partGeo.wall} ${Math.round(partGeo.effD)}×${Math.round(partGeo.effH)}${partGeo.isCloset ? ' (шкаф)' : ''}`);
+    if (bathOn && bathGeo) bits.push(bathGeo.type === 'freestanding' ? `ванна отд. ${Math.round(bathGeo.effL)}×${Math.round(bathGeo.effW)}${bathGeo.angle ? ` (${Math.round(bathGeo.angle)}°)` : ''}` : `ванна С${bathGeo.wall} ${bathGeo.effL}×${bathGeo.effW}`);
+    if (partActive) bits.push(`пристенок С${partGeo.wall} ${Math.round(partGeo.effD)}×${Math.round(partGeo.effH)}${partGeo.isCloset ? ' (шкаф)' : ''}`);
     $('viewInfo').textContent = bits.join(' • ');
     render3D();
   } else if (state.roomView === 'unfold') {
     const bits = [`Развёртка стен • периметр ${2 * (L + W)} × ${H} см`];
     if (boxOn) bits.push(`короб ${boxA}×${boxB} (${boxGeo.attach.cornerName})`);
     if (bathScreenSurfaces.length) bits.push(`экран ванны (${bathScreenSurfaces.length} пов.)`);
-    if (partSurfaces.length) bits.push(`стенка (${partSurfaces.length} пов.${partGeo.isCloset ? ', шкаф' : ''})`);
+    if (partSurfaces.length) bits.push(`пристенок (${partSurfaces.length} пов.${partGeo.isCloset ? ', шкаф' : ''})`);
     $('viewInfo').textContent = bits.join(' • ');
     drawUnfoldSVG(
       walls, H,
@@ -4758,7 +5311,7 @@ function renderActiveView(calc) {
     drawBathScreenSVG(bathScreenSurfaces, bathGeo.effH);
   } else if (state.roomView === 'partition' && partActive && partSurfaces.length) {
     const pBits = [
-      `Разделительная стенка (С${partGeo.wall})`,
+      `Пристенок (С${partGeo.wall})`,
       partSurfaces.map(s => `${s.shortLabel} ${Math.round(s.W)}×${Math.round(s.H)}`).join(' + ') + ' см'
     ];
     if (partGeo.isCloset) pBits.push('обратная сторона без плитки (шкаф)');
@@ -4768,9 +5321,9 @@ function renderActiveView(calc) {
     const flBits = [`Пол ${L} × ${W} см`];
     if (boxOn) flBits.push(`вычет короба ${boxA}×${boxB}`);
     if (isAlcoveBath) flBits.push(bathTileUnder ? 'плитка под ванной' : `вычет ванны ${bathGeo.effL}×${bathGeo.effW}`);
-    else if (bathOn) flBits.push(`отд. ванна ${bathGeo.effL}×${bathGeo.effW}`);
+    else if (bathOn) flBits.push(`отд. ванна ${Math.round(bathGeo.effL)}×${Math.round(bathGeo.effW)}${bathGeo.angle ? ` (${Math.round(bathGeo.angle)}°)` : ''}`);
     if (partActive) {
-      flBits.push(`стенка ${partGeo.effT}×${Math.round(partGeo.effD)}`);
+      flBits.push(`пристенок ${partGeo.effT}×${Math.round(partGeo.effD)}`);
       if (partGeo.isCloset && !partGeo.bathSideConflict) {
         flBits.push(partGeo.closetFloor ? 'ниша (пол в плитке)' : `вычет ниши ${Math.round(partGeo.niche.width)}×${Math.round(partGeo.niche.depth)}`);
       }
@@ -4801,6 +5354,11 @@ function recalc() {
   const input = readInputFromDOM();
   updateShiftLabels(input);
   const calc = calculateProject(input);
+  if (calc.mode === 'room' && calc.bathOn && calc.bathGeo && calc.bathGeo.type === 'freestanding' && calc.bathGeo.freeZone !== 'custom') {
+    const { x, y } = calc.bathGeo.floorRect;
+    if (document.activeElement !== $('bathFreeX')) $('bathFreeX').value = Math.round(x);
+    if (document.activeElement !== $('bathFreeY')) $('bathFreeY').value = Math.round(y);
+  }
   renderSummary(calc);
   renderActiveView(calc);
 }
